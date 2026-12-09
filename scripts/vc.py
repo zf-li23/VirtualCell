@@ -17,16 +17,31 @@ vc.py — VirtualCell 唯一的维护脚本。
         基于 notes/_template.md 与 _template.zh.md 为树上的节点创建中英文 draft 笔记
   python scripts/vc.py todo
         列出还没有笔记的节点
+  python scripts/vc.py fetch [节点名 ...] [--all]
+        把论文全文与代码准备到 cache/（不入库）：
+          cache/papers/<id>.txt       论文全文（arXiv / 开放获取 / Europe PMC / 手动放入的 <id>.pdf）
+          cache/papers/<id>.abs.txt   拿不到全文时的摘要
+          cache/repos/<id>/           代码浅克隆
+        拿不到全文的论文列入 cache/MANUAL.md：在浏览器中下载 PDF，存为 cache/papers/<id>.pdf 后重跑即可。
+        论文正文中找到的代码仓库会写回 evo_tree.json 的 code 字段。
 """
 
 from __future__ import annotations
 
 import argparse
+import html
+import os
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import re
 import subprocess
 import sys
+import threading
+import time
+from difflib import SequenceMatcher
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -39,6 +54,7 @@ UPSTREAM_DIR = ROOT / "awesome-foundation-model-single-cell-papers"
 UPSTREAM_URL = "https://github.com/OmicsML/awesome-foundation-model-single-cell-papers"
 CATALOG_OUT = ROOT / "docs-viewer" / "src" / "generated" / "catalog.json"
 PLAN_OUT = ROOT / "PLAN.md"
+CACHE = ROOT / "cache"
 
 def template_markers() -> list[str]:
     """模板里的占位文字（提示语、占位标题、示例表格行）；出现在 done 笔记里说明没填完。"""
@@ -137,6 +153,11 @@ class Node:
     @property
     def name(self) -> str:
         return self.raw["name"]
+
+
+def node_id(name: str) -> str:
+    """节点名 → 笔记 id / 文件名，如 'Cell-GraphCompass' → 'cell-graphcompass'。"""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 def _alnum(s: str) -> str:
@@ -282,7 +303,7 @@ def by_modality(evo: dict, nodes: list[Node]):
 def build_catalog(evo: dict, nodes: list[Node]) -> dict:
     out = []
     for n in nodes:
-        d = {k: n.raw[k] for k in ("name", "x", "y", "mod", "ay") if k in n.raw}
+        d = {k: n.raw[k] for k in ("name", "x", "y", "mod", "ay", "code") if k in n.raw}
         d["peer"] = bool(n.raw.get("peer"))
         if n.entry:
             d["paper"] = {"title": n.entry.title, "venue": n.entry.venue, "year": n.entry.year, "links": n.entry.links}
@@ -293,7 +314,7 @@ def build_catalog(evo: dict, nodes: list[Node]) -> dict:
         "upstream": {"url": UPSTREAM_URL, "commit": upstream_commit()},
         "evo": {k: evo[k] for k in ("viewBox", "axis", "branches", "modalities")} | {"nodes": out},
         "notes": [{"id": n.note.id, "node": n.name, "zh": n.note.zh is not None, "status": n.note.fm.get("status", ""),
-                   "code": n.note.fm.get("code_url", ""), "filled": n.note.fm.get("filled", "")}
+                   "filled": n.note.fm.get("filled", "")}
                   for n in nodes if n.note],
     }
 
@@ -312,8 +333,8 @@ def build_plan(evo: dict, nodes: list[Node]) -> str:
             name = f"[{n.name}](notes/{n.note.id}.md)" if n.note else n.name
             e = n.entry
             paper = f"[{e.year} {e.venue}]({e.url})" if e else "上游未收录"
-            code = n.note.fm.get("code_url", "") if n.note else ""
-            lines.append(f"| {st} | {name} | {paper} | {f'[GitHub]({code})' if code else ''} |")
+            code = n.raw.get("code", "")
+            lines.append(f"| {st} | {name} | {paper} | {f'[{code.split("/")[2]}]({code})' if code else ''} |")
         lines.append("")
     return "\n".join(lines)
 
@@ -361,7 +382,7 @@ def cmd_new(a) -> int:
     node = hits[0]
     if node.note:
         sys.exit(f"❌ 节点 {node.name} 已有笔记 notes/{node.note.id}.md")
-    nid = a.id or re.sub(r"[^a-z0-9]+", "-", node.name.lower()).strip("-")
+    nid = a.id or node_id(node.name)
     dest, dest_zh = NOTES / f"{nid}.md", NOTES / f"{nid}.zh.md"
     if dest.exists() or dest_zh.exists():
         sys.exit(f"❌ notes/{nid}.md 或 .zh.md 已存在，请用 --id 换一个")
@@ -370,6 +391,271 @@ def cmd_new(a) -> int:
     dest_zh.write_text(TEMPLATE_ZH.read_text(encoding="utf-8").replace("[模型名称]", node.name), encoding="utf-8")
     print(f"✅ 写入 notes/{nid}.md 与 notes/{nid}.zh.md（{node.name} · {evo['modalities'][node.raw['mod']]['en']}）")
     return cmd_sync(argparse.Namespace(check=False, accept_tree=False))
+
+
+# ---------------------------------------------------------------- fetch
+
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
+MIN_WORDS = 3000       # 网页抓取的正文少于这个词数视为没拿到全文
+MIN_PDF_WORDS = 1500   # PDF 本身就是完整论文，只排除下载到错误文件的情况（workshop 论文可能很短）
+
+
+def http_get(url: str, timeout: int = 40) -> tuple[bytes, str, str]:
+    """返回 (内容, content-type, 最终 URL)；失败抛异常。"""
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(), r.headers.get("Content-Type", ""), r.geturl()
+
+
+def pdf_to_text(data: bytes) -> str:
+    r = subprocess.run(["pdftotext", "-q", "-", "-"], input=data, capture_output=True)
+    return r.stdout.decode("utf-8", "replace")
+
+
+def html_to_text(page: str) -> str:
+    page = re.sub(r"(?is)<(script|style|nav|header|footer|noscript)\b.*?</\1>", " ", page)
+    page = re.sub(r"(?i)<(br|p|div|h\d|li|tr|section)\b[^>]*>", "\n", page)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page))
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
+
+
+def meta(page: str, name: str) -> str:
+    m = re.search(r'<meta[^>]+(?:name|property)="' + re.escape(name) + r'"[^>]+content="([^"]+)"', page, re.I) \
+        or re.search(r'<meta[^>]+content="([^"]+)"[^>]+(?:name|property)="' + re.escape(name) + r'"', page, re.I)
+    return html.unescape(m.group(1)) if m else ""
+
+
+def is_full(text: str) -> bool:
+    """参考文献之前的正文足够长才算全文（付费墙页面通常只有摘要和可用性声明）。"""
+    cut = [m.start() for m in re.finditer(r"(?im)^\s*(references|bibliography)\s*$", text) if m.start() > len(text) * 0.2]
+    body = text[:cut[0]] if cut else text
+    return len(body.split()) >= MIN_WORDS
+
+
+def pdf_ok(data: bytes) -> str:
+    """是 PDF 且有足够文字时返回文本，否则返回空串。"""
+    if data[:4] != b"%PDF":
+        return ""
+    text = pdf_to_text(data)
+    return text if len(text.split()) >= MIN_PDF_WORDS else ""
+
+
+_arxiv_lock = threading.Lock()
+
+
+def arxiv_by_title(title: str) -> str:
+    """按标题在 arXiv 找同一篇论文的预印本（会议、期刊论文常有），返回全文。"""
+    norm = lambda t: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", t.lower())).strip()
+    q = urllib.parse.quote(f'ti:"{re.sub(r"[^A-Za-z0-9 ]", " ", title)[:200]}"')
+    with _arxiv_lock:   # arXiv API 要求请求间隔约 3 秒
+        data, _, _ = http_get(f"https://export.arxiv.org/api/query?search_query={q}&max_results=5")
+        time.sleep(3)
+    for entry in re.findall(r"<entry>(.*?)</entry>", data.decode("utf-8", "replace"), re.S):
+        t = re.search(r"<title>(.*?)</title>", entry, re.S)
+        aid = re.search(r"<id>https?://arxiv\.org/abs/([^<]+?)(?:v\d+)?</id>", entry)
+        if t and aid and SequenceMatcher(None, norm(t.group(1)), norm(title)).ratio() > 0.9:
+            pdf, _, _ = http_get(f"https://arxiv.org/pdf/{aid.group(1)}", timeout=120)
+            return pdf_ok(pdf)
+    return ""
+
+
+def epmc_fulltext(doi: str) -> str:
+    """Europe PMC：已收录到 PMC 的开放全文（含作者手稿）。"""
+    q = urllib.parse.quote(f'DOI:"{doi}"')
+    data, _, _ = http_get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={q}&format=json&resultType=lite")
+    for r in json.loads(data)["resultList"]["result"]:
+        if r.get("pmcid"):
+            xml, _, _ = http_get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{r['pmcid']}/fullTextXML")
+            return html_to_text(xml.decode("utf-8", "replace"))
+    return ""
+
+
+def fetch_direct(url: str) -> tuple[str, str, str, str]:
+    """返回 (全文, 摘要, 失败原因, 页面文字)。全文非空即成功；页面文字用于找代码仓库。"""
+    abstract, why = "", ""
+    m = re.search(r"10\.(?:1101|64898)/[\d.]+", url) if "biorxiv" in url else None
+    if m:   # bioRxiv 拒绝脚本访问，只能通过官方 API 拿摘要
+        data, _, _ = http_get(f"https://api.biorxiv.org/details/biorxiv/{m.group(0)}")
+        col = json.loads(data).get("collection") or [{}]
+        pub = col[-1].get("published", "NA")
+        if pub and pub != "NA":
+            try:
+                if (t := epmc_fulltext(pub)) and is_full(t):
+                    return t, "", "", ""
+            except Exception:
+                pass
+        return "", col[-1].get("abstract", ""), "bioRxiv 禁止脚本下载", ""
+    m = re.search(r"arxiv\.org/(?:abs|pdf|html)/([\w.]+?)(?:v\d+)?(?:\.pdf)?$", url)
+    if m:
+        data, _, _ = http_get(f"https://arxiv.org/pdf/{m.group(1)}", timeout=120)
+        return pdf_ok(data), "", "" if pdf_ok(data) else "arXiv PDF 无法解析", ""
+    if "openreview.net/forum" in url:
+        url = url.replace("/forum", "/pdf")
+    url_doi = (re.search(r"10\.\d{4,}/[^\s?#]+", url) or [""])[0]
+    try:
+        data, _, final = http_get(url)
+    except Exception as e:  # 出版商拒绝脚本访问时，按链接里的 DOI 去 Europe PMC 找开放全文
+        if url_doi and (t := epmc_fulltext(url_doi)) and is_full(t):
+            return t, "", "", ""
+        return "", "", f"下载失败：{e}", ""
+    if data[:4] == b"%PDF":
+        return pdf_ok(data), "", "", ""
+    page = data.decode("utf-8", "replace")
+    abstract = meta(page, "citation_abstract") or meta(page, "dc.description") or meta(page, "description")
+    pdf = meta(page, "citation_pdf_url")
+    if pdf:   # PDF 最完整，优先使用
+        try:
+            d, _, _ = http_get(urllib.parse.urljoin(final, pdf), timeout=120)
+            if t := pdf_ok(d):
+                return t, "", "", ""
+        except Exception:
+            pass
+    text = html_to_text(page)
+    if is_full(text) and re.search(r"(?i)\bmethods?\b", text) and re.search(r"(?i)\breferences\b", text):
+        return text, "", "", ""
+    doi = meta(page, "citation_doi") or meta(page, "dc.identifier") or url_doi
+    doi = re.sub(r"^(doi:|https?://doi\.org/)", "", doi, flags=re.I)
+    if doi.startswith("10."):
+        try:
+            if (t := epmc_fulltext(doi)) and is_full(t):
+                return t, "", "", ""
+        except Exception:
+            pass
+    return "", abstract, "付费墙或页面不含全文", text
+
+
+def fetch_paper(url: str, title: str) -> tuple[str, str, str, str]:
+    """先按链接直接下载，失败时按标题找 arXiv 预印本。"""
+    try:
+        full, abstract, why, hint = fetch_direct(url)
+    except Exception as e:  # noqa: BLE001
+        full, abstract, why, hint = "", "", f"下载失败：{e}", ""
+    if not full:
+        try:
+            if t := arxiv_by_title(title):
+                return t, "", "", hint
+        except Exception:
+            pass
+    return full, abstract, why, hint
+
+
+def find_code(name: str, text: str) -> str:
+    """在论文正文里找名字与模型相符、且确实存在的 GitHub 仓库。"""
+    key = _alnum(name)
+    for owner, repo in re.findall(r"github\.com/([\w.-]+)/([\w.-]+)", text):
+        repo = repo.rstrip(".").removesuffix(".git")
+        if key in _alnum(repo) or _alnum(repo) in key and len(_alnum(repo)) >= 4:
+            url = f"https://github.com/{owner}/{repo}"
+            try:
+                http_get(url, timeout=20)   # PDF 换行可能把地址拼错，404 时跳过
+                return url
+            except Exception:
+                continue
+    return ""
+
+
+def set_node_code(name: str, url: str) -> None:
+    text = EVO_FILE.read_text(encoding="utf-8")
+    pat = re.compile(r'(\{ "name": "' + re.escape(name) + r'",[^\n]*?) \}')
+    EVO_FILE.write_text(pat.sub(lambda m: f'{m.group(1)}, "code": "{url}" }}', text, 1), encoding="utf-8")
+
+
+# 只检出代码与文档（notebook、数据、权重写笔记用不上，常占数百 MB）
+SPARSE = ["*.py", "*.md", "*.rst", "*.toml", "*.cfg", "*.yaml", "*.yml", "*.sh", "*.R", "*.jl",
+          "requirements*.txt", "LICENSE*"]
+
+
+def clone(url: str, dest: Path) -> str:
+    if dest.exists():
+        return ""
+    env = os.environ | {"GIT_TERMINAL_PROMPT": "0", "GIT_LFS_SKIP_SMUDGE": "1"}
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], capture_output=True, text=True, env=env, timeout=600)
+    r = git("clone", "--depth", "1", "--filter=blob:none", "--no-checkout", "--quiet", url, str(dest))
+    if r.returncode == 0:
+        git("-C", str(dest), "sparse-checkout", "set", "--no-cone", *SPARSE)
+        r = git("-C", str(dest), "checkout", "--quiet")
+    if r.returncode:   # 不支持部分克隆的托管方（如 Hugging Face）：退回普通浅克隆，大文件仍不下载
+        subprocess.run(["rm", "-rf", str(dest)])
+        r = git("clone", "--depth", "1", "--quiet", url, str(dest))
+    return r.stderr.strip().splitlines()[-1] if r.returncode else ""
+
+
+def fetch_one(n: Node) -> dict:
+    nid = node_id(n.name)
+    papers = CACHE / "papers"
+    txt, pdf, abs_ = papers / f"{nid}.txt", papers / f"{nid}.pdf", papers / f"{nid}.abs.txt"
+    why_f = papers / f"{nid}.why"
+    res = {"node": n, "id": nid, "paper": "", "why": "", "code": n.raw.get("code", ""), "clone": ""}
+    if txt.exists():
+        res["paper"] = "cached"
+    elif pdf.exists():
+        txt.write_text(pdf_to_text(pdf.read_bytes()), encoding="utf-8")
+        res["paper"] = "pdf"
+    elif n.entry is None:
+        res["why"] = "上游未收录，没有论文链接"
+    else:
+        full, abstract, why, hint = fetch_paper(n.entry.url, n.entry.title)
+        if full:
+            txt.write_text(full, encoding="utf-8")
+            res["paper"] = "downloaded"
+        else:
+            res["why"] = why or "下载内容过短，可能不是全文"
+            if abstract:
+                abs_.write_text(abstract, encoding="utf-8")
+            if not res["code"]:
+                res["code"] = res["found"] = find_code(n.name, hint)
+    if res["paper"]:
+        why_f.unlink(missing_ok=True)
+    else:
+        why_f.write_text(res["why"], encoding="utf-8")
+    if not res["code"] and txt.exists():
+        res["code"] = res["found"] = find_code(n.name, txt.read_text(encoding="utf-8"))
+    if res["code"]:
+        res["clone"] = clone(res["code"], CACHE / "repos" / nid)
+    return res
+
+
+def cmd_fetch(a) -> int:
+    evo, _, nodes, _, _ = load()
+    if a.all:
+        targets = nodes
+    else:
+        want = {q.lower() for q in a.nodes}
+        targets = [n for n in nodes if n.name.lower() in want]
+        if missing := want - {n.name.lower() for n in targets}:
+            sys.exit(f"❌ 演化树上没有这些节点：{', '.join(sorted(missing))}")
+    (CACHE / "papers").mkdir(parents=True, exist_ok=True)
+    (CACHE / "repos").mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(fetch_one, targets))
+    for r in results:
+        if r.get("found"):
+            set_node_code(r["node"].name, r["found"])
+    print(f"本次：论文全文 {sum(1 for r in results if r['paper'])} / {len(results)}"
+          f" · 代码仓库 {sum(1 for r in results if r['code'])} 个（从论文中新找到 {sum(1 for r in results if r.get('found'))} 个）")
+    for r in results:
+        if r["clone"]:
+            print(f"  ⚠️ {r['node'].name} 克隆失败：{r['clone']}")
+    # 清单按全部节点的当前状态生成（不只本次处理的节点）
+    papers = CACHE / "papers"
+    manual = [(n, node_id(n.name)) for n in nodes if not (papers / f"{node_id(n.name)}.txt").exists()]
+    lines = ["# 需要手动下载的论文", "",
+             "> 由 `python scripts/vc.py fetch` 生成。在浏览器中打开链接下载 PDF，"
+             "存为 `cache/papers/<文件名>`，然后运行 `python scripts/vc.py fetch --all`。", "",
+             f"共 {len(manual)} 篇。", "",
+             "| 模型 | 文件名 | 原因 | 链接 |", "|---|---|---|---|"]
+    for n, nid in sorted(manual, key=lambda x: x[0].name.lower()):
+        why_f = papers / f"{nid}.why"
+        why = why_f.read_text(encoding="utf-8") if why_f.exists() else "尚未运行 fetch"
+        link = f"[{n.entry.year} {n.entry.venue}]({n.entry.url})" if n.entry else "—"
+        lines.append(f"| {n.name} | `{nid}.pdf` | {why} | {link} |")
+    (CACHE / "MANUAL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"全部节点：论文全文 {len(nodes) - len(manual)} / {len(nodes)}"
+          + (f"；{len(manual)} 篇需要手动下载，清单见 cache/MANUAL.md" if manual else ""))
+    if any(r.get("found") for r in results):
+        cmd_sync(argparse.Namespace(check=False, accept_tree=False))
+    return 0
 
 
 def main() -> int:
@@ -384,6 +670,10 @@ def main() -> int:
     s.add_argument("--id")
     s.set_defaults(func=cmd_new)
     sub.add_parser("todo", help="列出待写节点").set_defaults(func=cmd_todo)
+    s = sub.add_parser("fetch", help="下载论文全文与代码到 cache/")
+    s.add_argument("nodes", nargs="*")
+    s.add_argument("--all", action="store_true")
+    s.set_defaults(func=cmd_fetch)
     a = ap.parse_args()
     return a.func(a)
 

@@ -1,5 +1,5 @@
-# 本地参考代码仓库（不入库）
-repos/
+# vc.py fetch 下载的论文全文与代码（不入库）
+cache/
 
 # 生成物
 docs-viewer/src/generated/

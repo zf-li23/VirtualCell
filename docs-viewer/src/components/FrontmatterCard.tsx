@@ -38,12 +38,12 @@ export function FrontmatterCard({ note, navigate }: { note: NoteMeta; navigate: 
           </span>
         </div>
       )}
-      {note.code && (
+      {node?.code && (
         <div className="fm-row">
           <span className="fm-label">{t.code}</span>
           <span className="fm-value">
-            <a href={note.code} target="_blank" rel="noopener noreferrer" className="fm-link">
-              {note.code.replace(/^https?:\/\//, '')}
+            <a href={node.code} target="_blank" rel="noopener noreferrer" className="fm-link">
+              {node.code.replace(/^https?:\/\//, '')}
             </a>
           </span>
         </div>

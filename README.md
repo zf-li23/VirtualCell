@@ -23,8 +23,9 @@ docs-viewer/                                   网站（React + Vite），push �
 
 ```bash
 python scripts/vc.py todo            # 列出待写节点
+python scripts/vc.py fetch GenePT    # 下载论文全文与代码到 cache/（--all 处理全部节点）
 python scripts/vc.py new GenePT      # 基于模板创建 notes/genept.md 与 genept.zh.md（draft）
-# 写完后把 frontmatter 的 status 改为 done，并补上 filled 日期和 code_url
+# 写完后把 frontmatter 的 status 改为 done，并补上 filled 日期
 python scripts/vc.py sync            # 校验 + 更新 PLAN.md
 ```
 
@@ -39,6 +40,12 @@ python scripts/vc.py sync            # 校验 + 更新 PLAN.md
 - 中文版没有 frontmatter，一级章节的数量和顺序与英文版一致；专有名词保留英文。
 - 标成 `done` 的笔记必须有中文版，且两个版本都不能有空章节或模板占位文字，`vc.py sync` 会检查。
 
+写之前先运行 `fetch` 准备材料，所有内容都放在 `cache/` 下，不入库：
+- 论文全文存为 `cache/papers/<id>.txt`，来源可以是 arXiv、开放获取页面、Europe PMC，或你手动放进去的 PDF。
+- 代码浅克隆到 `cache/repos/<id>/`。
+
+bioRxiv 和付费墙后的论文无法自动下载，会列进 `cache/MANUAL.md`。在浏览器中下载 PDF，存为 `cache/papers/<id>.pdf`，再运行一次 `fetch`。论文里找到的代码仓库地址会自动写回 `evo_tree.json` 的 `code` 字段，网站据此显示代码链接。
+
 笔记 frontmatter：
 
 ```yaml
@@ -46,7 +53,6 @@ python scripts/vc.py sync            # 校验 + 更新 PLAN.md
 node: scGPT          # 演化树节点名（必须与 evo_tree.json 中的 name 一致）
 status: done         # draft | done
 filled: 2026-05-27
-code_url: https://github.com/bowang-lab/scGPT
 ---
 ```
 

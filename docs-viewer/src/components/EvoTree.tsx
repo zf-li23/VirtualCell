@@ -267,6 +267,11 @@ function NodeCard({
                 {k} ↗
               </a>
             ))}
+            {node.code && (
+              <a href={node.code} target="_blank" rel="noopener noreferrer">
+                code ↗
+              </a>
+            )}
           </div>
         </>
       ) : (

@@ -18,6 +18,7 @@ export interface EvoNode {
   mod: string
   peer: boolean
   ay?: number
+  code?: string
   paper?: Paper
   note?: string
 }
@@ -44,7 +45,6 @@ export interface NoteMeta {
   node: string // 演化树节点名，即笔记标题
   zh: boolean // 是否有中文版 notes/<id>.zh.md
   status: string
-  code: string
   filled: string
 }
 

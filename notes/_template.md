@@ -1,7 +1,6 @@
 ---
 node:
 status: draft
-code_url:
 ---
 
 <!--
