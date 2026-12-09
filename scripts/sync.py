@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-sync.py — 把上游论文清单与本地笔记合并，生成前端数据并做校验。
+sync.py — 合并 演化树(evo_tree.json) + 上游论文清单 + 本地笔记，生成前端数据并校验。
 
 输出:
-  docs-viewer/src/generated/catalog.json   前端使用的分类树 + 全量论文 + 笔记索引
+  docs-viewer/src/generated/catalog.json   演化树（含每个节点的论文信息与笔记）+ 笔记索引
   REPO_MAP.md                              笔记 ↔ 论文 ↔ 代码仓库 对照表
 
 用法:
-  python scripts/sync.py            # 生成 + 打印校验问题
-  python scripts/sync.py --check    # 有问题时以非零状态退出（适合 CI）
-  python scripts/sync.py --fix      # 上游调整了论文分类时，自动 git mv 笔记到新分类
+  python scripts/sync.py                 # 生成 + 打印校验问题
+  python scripts/sync.py --check         # 有问题时以非零状态退出（CI 使用）
+  python scripts/sync.py --fix           # 笔记目录与节点模态不一致时，自动 git mv 到正确分类
+  python scripts/sync.py --accept-tree   # 已按上游新版 evo_tree.png 更新 evo_tree.json 后，记录新图的哈希
 """
 
 from __future__ import annotations
@@ -17,10 +18,9 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from datetime import date
 
 import vclib
-from vclib import NOTES_DIR, ROOT, UPSTREAM_DIR
+from vclib import EVO_FILE, NOTES_DIR, ROOT, UPSTREAM_DIR
 
 CATALOG_OUT = ROOT / "docs-viewer" / "src" / "generated" / "catalog.json"
 REPO_MAP_OUT = ROOT / "REPO_MAP.md"
@@ -35,77 +35,92 @@ def upstream_commit() -> str:
         return ""
 
 
-def build_catalog(tops, entries, notes) -> dict:
-    tree = []
-    for t in tops:
-        node = {"slug": t["slug"], "zh": t["zh"], "en": t["heading"], "children": []}
-        if not t["children"]:
-            node["path"] = t["slug"]
-        for c in t["children"]:
-            node["children"].append({"path": f'{t["slug"]}/{c["slug"]}', "zh": c["zh"], "en": c["heading"]})
-        tree.append(node)
+def note_node_map(notes, nodes) -> dict[str, vclib.EvoNode]:
+    """笔记 id → 演化树节点（优先按论文匹配，上游未收录的节点按标题匹配）。"""
+    by_entry = {id(n.entry): n for n in nodes if n.entry is not None}
+    by_name = {n.name.lower(): n for n in nodes}
+    out = {}
+    for nt in notes:
+        node = by_entry.get(id(nt.entry)) if nt.entry is not None else None
+        if node is None and nt.fm.get("upstream", "").lower() == "false":
+            node = by_name.get(nt.title.lower())
+        if node is not None:
+            out[nt.id] = node
+    return out
 
-    entry_index = {id(e): i for i, e in enumerate(entries)}
-    note_by_entry = {id(n.entry): n.id for n in notes if n.entry is not None}
+
+def build_catalog(evo, nodes, notes, n2node) -> dict:
+    node_note = {n2node[nt.id].name: nt for nt in notes if nt.id in n2node}
+    out_nodes = []
+    for n in nodes:
+        d = {k: n.raw[k] for k in ("name", "x", "y", "mod") if k in n.raw}
+        d["peer"] = bool(n.raw.get("peer"))
+        if "ay" in n.raw:
+            d["ay"] = n.raw["ay"]
+        if n.entry is not None:
+            d["paper"] = {"title": n.entry.title, "venue": n.entry.venue, "year": n.entry.year, "links": n.entry.links}
+        if n.name in node_note:
+            d["note"] = node_note[n.name].id
+        out_nodes.append(d)
     return {
         "upstream": {"url": UPSTREAM_URL, "commit": upstream_commit()},
-        "tree": tree,
-        "entries": [
-            {"s": e.section, "y": e.year, "v": e.venue, "t": e.title, "l": e.links,
-             **({"n": note_by_entry[id(e)]} if id(e) in note_by_entry else {})}
-            for e in entries
-        ],
+        "evo": {k: evo[k] for k in ("viewBox", "axis", "branches", "modalities")} | {"nodes": out_nodes},
         "notes": [
-            {"id": n.id, "title": n.title, "section": n.section, "path": n.rel,
-             "status": n.fm.get("status", ""), "paper": n.fm.get("paper", ""),
-             "code": n.fm.get("code_url", ""), "filled": n.fm.get("filled", ""),
-             "entry": entry_index[id(n.entry)] if n.entry is not None else None}
-            for n in notes
+            {"id": nt.id, "title": nt.title, "node": n2node[nt.id].name, "path": nt.rel,
+             "status": nt.fm.get("status", ""), "paper": nt.fm.get("paper", ""),
+             "code": nt.fm.get("code_url", ""), "filled": nt.fm.get("filled", "")}
+            for nt in notes if nt.id in n2node
         ],
     }
 
 
-def build_repo_map(by_heading, notes) -> str:
-    zh = {s.path: s.zh for s in by_heading.values()}
-    order = [s.path for s in by_heading.values()]
+def build_repo_map(evo, notes, n2node) -> str:
     lines = [
         "# 笔记 ↔ 论文 ↔ 代码仓库",
         "",
         "> ⚠️ 本文件由 `scripts/sync.py` 自动生成，请勿手动修改。",
-        "> 修改笔记 frontmatter（`paper` / `code_url`）后重新运行 `python scripts/sync.py`。",
-        f"> 分类与论文清单来自上游 [{UPSTREAM_URL.split('/')[-1]}]({UPSTREAM_URL})。",
+        f"> 笔记只覆盖上游 [{UPSTREAM_URL.split('/')[-1]}]({UPSTREAM_URL}) 演化树（`figs/evo_tree.png`）上的模型。",
         "",
-        f"共 {len(notes)} 篇笔记。",
+        f"共 {len(n2node)} / {len(evo['nodes'])} 个节点已有笔记。",
         "",
     ]
-    for sec in order:
-        ns = [n for n in notes if n.section == sec]
-        if not ns:
-            continue
-        lines += [f"## {zh[sec]}", "", f"`notes/{sec}/`", "", "| 笔记 | 论文 | 代码 |", "|---|---|---|"]
-        for n in sorted(ns, key=lambda n: n.id):
-            paper = n.fm.get("paper", "")
-            label = (n.entry.venue + " " + n.entry.year) if n.entry else "上游未收录"
-            p = f"[{label}]({paper})" if paper else label
-            code = n.fm.get("code_url", "")
-            c = f"[{code.split('//')[-1]}]({code})" if code else "—"
-            lines.append(f"| [{n.title}](notes/{n.rel}) | {p} | {c} |")
-        lines.append("")
+    for bkey, b in evo["branches"].items():
+        for mkey, m in evo["modalities"].items():
+            if m["branch"] != bkey:
+                continue
+            ns = [nt for nt in notes if nt.id in n2node and n2node[nt.id].mod == mkey]
+            if not ns:
+                continue
+            lines += [f"## {b['en']} · {m['en']}", "", f"`notes/{m['section']}/`", "",
+                      "| 笔记 | 论文 | 代码 |", "|---|---|---|"]
+            for nt in sorted(ns, key=lambda x: x.title.lower()):
+                e = n2node[nt.id].entry
+                paper = nt.fm.get("paper", "")
+                label = f"{e.venue} {e.year}" if e else "上游未收录"
+                p = f"[{label}]({paper})" if paper else label
+                code = nt.fm.get("code_url", "")
+                c = f"[{code.split('//')[-1]}]({code})" if code else "—"
+                lines.append(f"| [{nt.title}](notes/{nt.rel}) | {p} | {c} |")
+            lines.append("")
     return "\n".join(lines)
 
 
-def fix_sections(notes) -> int:
+def fix_sections(evo, notes, n2node) -> int:
     moved = 0
-    for n in notes:
-        if n.entry is None or n.entry.section == n.section:
+    for nt in notes:
+        node = n2node.get(nt.id)
+        if node is None:
             continue
-        dest = NOTES_DIR / n.entry.section / n.id
+        want = evo["modalities"][node.mod]["section"]
+        if nt.section == want:
+            continue
+        dest = NOTES_DIR / want / nt.id
         if dest.exists():
-            print(f"  ⚠️ 跳过 {n.rel}：目标 {dest.relative_to(ROOT)} 已存在")
+            print(f"  ⚠️ 跳过 {nt.rel}：目标已存在")
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["git", "mv", str(n.path.parent), str(dest)], cwd=ROOT, check=True)
-        print(f"  📦 {n.section}/{n.id} → {n.entry.section}/{n.id}")
+        subprocess.run(["git", "mv", str(nt.path.parent), str(dest)], cwd=ROOT, check=True)
+        print(f"  📦 {nt.section}/{nt.id} → {want}/{nt.id}")
         moved += 1
     for d in sorted(NOTES_DIR.rglob("*"), reverse=True):
         if d.is_dir() and not any(d.iterdir()):
@@ -113,42 +128,69 @@ def fix_sections(notes) -> int:
     return moved
 
 
+def load_all():
+    entries = vclib.parse_upstream()
+    evo = vclib.load_evo()
+    nodes = vclib.match_evo(evo, entries)
+    notes, stray = vclib.scan_notes()
+    vclib.link_notes(notes, entries)
+    return entries, evo, nodes, notes, stray
+
+
 def main() -> int:
     check = "--check" in sys.argv
     try:
-        tops, by_heading = vclib.load_taxonomy()
-        entries = vclib.parse_upstream()
+        entries, evo, nodes, notes, stray = load_all()
     except vclib.UpstreamError as e:
         print(f"❌ {e}")
         return 1
-    notes, stray = vclib.scan_notes()
-    vclib.link_notes(notes, entries)
 
-    if "--fix" in sys.argv and fix_sections(notes):
-        notes, stray = vclib.scan_notes()
-        vclib.link_notes(notes, entries)
+    sha = vclib.evo_source_sha256(evo)
+    if "--accept-tree" in sys.argv:
+        text = EVO_FILE.read_text(encoding="utf-8")
+        text = text.replace(f'"source_sha256": "{evo["source_sha256"]}"', f'"source_sha256": "{sha}"', 1)
+        EVO_FILE.write_text(text, encoding="utf-8")
+        evo["source_sha256"] = sha
+        print(f"✅ 已记录上游演化树哈希 {sha[:12]}")
 
-    ids = [n.id for n in notes]
-    dup_ids = sorted({i for i in ids if ids.count(i) > 1})
+    n2node = note_node_map(notes, nodes)
+    if "--fix" in sys.argv and fix_sections(evo, notes, n2node):
+        entries, evo, nodes, notes, stray = load_all()
+        n2node = note_node_map(notes, nodes)
 
     CATALOG_OUT.parent.mkdir(parents=True, exist_ok=True)
-    CATALOG_OUT.write_text(json.dumps(build_catalog(tops, entries, notes), ensure_ascii=False,
+    CATALOG_OUT.write_text(json.dumps(build_catalog(evo, nodes, notes, n2node), ensure_ascii=False,
                                       separators=(",", ":")) + "\n", encoding="utf-8")
-    REPO_MAP_OUT.write_text(build_repo_map(by_heading, notes) + "\n", encoding="utf-8")
+    REPO_MAP_OUT.write_text(build_repo_map(evo, notes, n2node) + "\n", encoding="utf-8")
 
-    linked = sum(1 for n in notes if n.entry)
-    print(f"上游论文 {len(entries)} 篇 · 本地笔记 {len(notes)} 篇（{linked} 篇对应上游条目）")
+    done = sum(1 for nt in notes if nt.id in n2node and nt.fm.get("status") == "done")
+    print(f"演化树 {len(nodes)} 个节点 · 已有笔记 {len(n2node)}（done {done}）· 上游论文 {len(entries)} 篇")
     print(f"✅ 写入 {CATALOG_OUT.relative_to(ROOT)}、{REPO_MAP_OUT.relative_to(ROOT)}")
 
-    problems = [(n.rel, p) for n in notes for p in n.problems]
+    problems: list[tuple[str, str]] = []
+    if sha and sha != evo.get("source_sha256"):
+        problems.append(("evo_tree.json", "上游 figs/evo_tree.png 已变化：请对照新图更新 scripts/evo_tree.json，"
+                                          "然后运行 python scripts/sync.py --accept-tree"))
+    problems += [(f"节点 {n.name}", p) for n in nodes for p in n.problems]
+    for nt in notes:
+        node = n2node.get(nt.id)
+        if node is None:
+            problems.append((nt.rel, "不对应演化树上的任何节点（本仓库只为树上的模型写笔记）"))
+            continue
+        want = evo["modalities"][node.mod]["section"]
+        if nt.section != want:
+            problems.append((nt.rel, f"节点 {node.name} 的模态对应分类 {want}，笔记却在 {nt.section}（--fix 可自动移动）"))
+        problems += [(nt.rel, p) for p in nt.problems if not p.startswith("上游已将该论文归入")]
     problems += [(s, "README.md 不在合法分类目录 notes/<分类>/<id>/ 下") for s in stray]
-    problems += [(i, "笔记 id（目录名）重复") for i in dup_ids]
+    ids = [nt.id for nt in notes]
+    problems += [(i, "笔记 id（目录名）重复") for i in sorted({i for i in ids if ids.count(i) > 1})]
+    names = [n.name for n in n2node.values()]
+    problems += [(f"节点 {nm}", "有多篇笔记") for nm in sorted({nm for nm in names if names.count(nm) > 1})]
+
     if problems:
         print(f"\n⚠️ {len(problems)} 个问题：")
         for where, what in problems:
             print(f"  - {where}: {what}")
-        if any("上游已将该论文归入" in p for _, p in problems):
-            print("\n提示：运行 python scripts/sync.py --fix 可自动移动到上游的新分类。")
     return 1 if (check and problems) else 0
 
 

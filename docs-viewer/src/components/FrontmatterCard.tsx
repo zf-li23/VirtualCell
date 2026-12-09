@@ -1,4 +1,4 @@
-import { entryOfNote, sectionTitle, type NoteMeta } from '../lib/catalog'
+import { evo, nodeOfNote, type NoteMeta } from '../lib/catalog'
 import type { Route } from '../hooks/useRoute'
 
 const STATUS: Record<string, string> = {
@@ -6,23 +6,22 @@ const STATUS: Record<string, string> = {
   draft: '🟡 撰写中',
 }
 
-function host(url: string) {
-  return url.replace(/^https?:\/\//, '').split('/')[0]
-}
-
 export function FrontmatterCard({ note, navigate }: { note: NoteMeta; navigate: (r: Route) => void }) {
-  const entry = entryOfNote(note)
+  const node = nodeOfNote(note)
+  const mod = node ? evo.modalities[node.mod] : undefined
+  const branch = mod ? evo.branches[mod.branch] : undefined
+  const paper = node?.paper
   return (
     <div className="frontmatter-card">
-      {entry ? (
+      {paper ? (
         <div className="fm-row">
           <span className="fm-label">论文</span>
           <span className="fm-value">
-            <a href={entry.links.paper ?? note.paper} target="_blank" rel="noopener noreferrer" className="fm-link">
-              {entry.title}
+            <a href={paper.links.paper ?? note.paper} target="_blank" rel="noopener noreferrer" className="fm-link">
+              {paper.title}
             </a>
             <span className="fm-sub">
-              {entry.venue} · {entry.year}
+              {paper.venue} · {paper.year}
             </span>
           </span>
         </div>
@@ -32,21 +31,28 @@ export function FrontmatterCard({ note, navigate }: { note: NoteMeta; navigate: 
             <span className="fm-label">论文</span>
             <span className="fm-value">
               <a href={note.paper} target="_blank" rel="noopener noreferrer" className="fm-link">
-                {host(note.paper)}
+                {note.paper.replace(/^https?:\/\//, '').split('/')[0]}
               </a>
               <span className="fm-sub">上游清单未收录</span>
             </span>
           </div>
         )
       )}
-      <div className="fm-row">
-        <span className="fm-label">分类</span>
-        <span className="fm-value">
-          <button className="fm-link fm-link-btn" onClick={() => navigate({ kind: 'section', path: note.section })}>
-            {sectionTitle(note.section)}
-          </button>
-        </span>
-      </div>
+      {node && mod && branch && (
+        <div className="fm-row">
+          <span className="fm-label">演化树</span>
+          <span className="fm-value">
+            <button
+              className="fm-link fm-link-btn"
+              onClick={() => navigate({ kind: 'overview', node: node.name })}
+              title="在演化树中定位"
+            >
+              <span className="fm-swatch" style={{ background: mod.color }} />
+              {branch.en} · {mod.en}
+            </button>
+          </span>
+        </div>
+      )}
       {note.code && (
         <div className="fm-row">
           <span className="fm-label">代码</span>

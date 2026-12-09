@@ -235,3 +235,76 @@ def link_notes(notes: list[Note], entries: list[Entry]) -> None:
 def slugify(s: str) -> str:
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
     return s[:40].strip("-")
+
+
+# ---------------------------------------------------------------- evo tree
+
+EVO_FILE = ROOT / "scripts" / "evo_tree.json"
+
+
+def _alnum(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+@dataclass
+class EvoNode:
+    raw: dict
+    entry: Entry | None = None
+    problems: list[str] = field(default_factory=list)
+
+    @property
+    def name(self) -> str:
+        return self.raw["name"]
+
+    @property
+    def mod(self) -> str:
+        return self.raw["mod"]
+
+
+def load_evo() -> dict:
+    return json.loads(EVO_FILE.read_text(encoding="utf-8"))
+
+
+def evo_source_sha256(evo: dict) -> str:
+    import hashlib
+    p = ROOT / evo["source"]
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else ""
+
+
+def match_evo(evo: dict, entries: list[Entry]) -> list[EvoNode]:
+    """把演化树节点匹配到上游条目，并检查节点模态与上游分类是否一致。"""
+    mods = evo["modalities"]
+    out: list[EvoNode] = []
+    for raw in evo["nodes"]:
+        n = EvoNode(raw)
+        if raw["mod"] not in mods:
+            n.problems.append(f"未知模态 {raw['mod']}")
+            out.append(n)
+            continue
+        want = mods[raw["mod"]]["section"]
+        if raw.get("upstream") is False:
+            out.append(n)
+            continue
+        if raw.get("match"):
+            cands = [e for e in entries if e.title.startswith(raw["match"])]
+        else:
+            key = _alnum(raw["name"])
+            cands = [e for e in entries if _alnum(e.short) == key]
+            if not cands:
+                pat = re.compile(r"(?<![\w-])" + re.escape(raw["name"].lower()) + r"(?![\w-])")
+                cands = [e for e in entries if e.section.startswith("scfm/") and pat.search(e.title.lower())]
+        if not cands:
+            n.problems.append("在上游清单中找不到对应论文（可设置 match 或 upstream: false）")
+        else:
+            same = [e for e in cands if e.section == want]
+            n.entry = same[0] if same else cands[0]
+            if not same:
+                n.problems.append(f"模态 {raw['mod']} 对应 {want}，但上游将其归入 {n.entry.section}")
+        out.append(n)
+    seen: dict[int, str] = {}
+    for n in out:
+        if n.entry is not None:
+            if id(n.entry) in seen:
+                n.problems.append(f"与节点 {seen[id(n.entry)]} 匹配到同一篇论文")
+            seen[id(n.entry)] = n.name
+    return out

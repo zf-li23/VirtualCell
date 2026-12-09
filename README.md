@@ -1,8 +1,9 @@
-# 🧬 VirtualCell — 单细胞基础模型论文笔记
+# 🧬 VirtualCell — 单细胞基础模型演化树笔记
 
 > [OmicsML/awesome-foundation-model-single-cell-papers](https://github.com/OmicsML/awesome-foundation-model-single-cell-papers) 的配套中文学习文档
 >
-> 论文清单与分类**完全跟随上游**；本仓库为重点论文撰写深度笔记，并提供浏览网站。
+> 以上游的**单细胞基础模型演化树**（`figs/evo_tree.png`）为主线：网站把这棵树重建为可交互的 SVG，
+> 树上 85 个模型每个对应一篇深度笔记（点击节点即可阅读）。树之外的论文不写笔记，需要时直接查上游清单。
 > Python · conda env: `zf-li23` · ❌ 无 GPU
 
 ---
@@ -11,87 +12,73 @@
 
 ```
 VirtualCell/
-├── awesome-foundation-model-single-cell-papers/  # 上游论文清单（git submodule，唯一权威来源）
-├── notes/                 # 📗 笔记，目录结构 = 上游分类
-│   ├── _template.md       #    笔记模板
-│   ├── scfm/              #    Single-Cell Foundation Models
-│   │   ├── unimodal-scrna/geneformer/README.md
-│   │   ├── unimodal-scatac/  multimodal-perturbation/  multimodal-spatial/
-│   │   └── multimodal-omics/  llm-based/  applications/
-│   ├── perturbation/      #    models/ atlases/ benchmarks/
-│   ├── virtual-cell/      #    perspectives/ models/
-│   ├── datasets/          #    atlases/ multimodal/ formats/
-│   ├── benchmarks/        #    evaluations/ privacy/
-│   ├── infra/             #    platforms/ agents/ agent-benchmarks/ lab-in-the-loop/
-│   ├── surveys/  pathology/  bulk/
+├── awesome-foundation-model-single-cell-papers/  # 上游（git submodule）：论文清单 + 演化树原图
 ├── scripts/
-│   ├── taxonomy.json      #    上游标题 ↔ 本地目录 ↔ 中文名 映射
-│   ├── vclib.py           #    公共库：解析上游清单、扫描/匹配笔记
-│   ├── sync.py            #    生成前端数据 + REPO_MAP.md + 校验
-│   └── new_note.py        #    为上游论文创建笔记（自动放到对应分类）
+│   ├── evo_tree.json      #    演化树的结构化重建：85 个节点的位置 / 模态 / 是否同行评审，三条主干，时间轴
+│   ├── taxonomy.json      #    上游 README 标题 ↔ 本地目录 映射（解析上游清单用）
+│   ├── vclib.py           #    公共库：解析上游清单、匹配演化树节点、扫描笔记
+│   ├── sync.py            #    生成网站数据 + REPO_MAP.md + 校验
+│   └── new_note.py        #    为树上的节点创建笔记
+├── notes/                 # 📗 笔记：notes/<上游分类>/<id>/README.md，只包含树上的模型
+│   └── scfm/{unimodal-scrna, unimodal-scatac, multimodal-perturbation,
+│             multimodal-omics, multimodal-spatial, llm-based}/
+├── PLAN.md                # 待写节点清单
 ├── REPO_MAP.md            # 笔记 ↔ 论文 ↔ 代码仓库（自动生成）
-├── PLAN.md                # 笔记撰写计划
-├── docs-viewer/           # 🖥️ 浏览网站 (React + Vite)，GitHub Pages 自动部署
-├── repos/                 # 第三方代码仓库（不入库）
-└── data/ publications/    # 数据集 / 论文 PDF（不入库）
+├── docs-viewer/           # 🖥️ 网站 (React + Vite)，GitHub Pages 自动部署
+└── repos/ data/ publications/   # 第三方代码 / 数据 / PDF（不入库）
 ```
 
-分类对照（与上游 README 的 `##`/`###`/`####` 标题一一对应，见 [scripts/taxonomy.json](scripts/taxonomy.json)）：
+### 演化树 ↔ 分类
 
-| 上游分类 | 本地目录 |
-|---|---|
-| Single-Cell Foundation Models | `scfm/{unimodal-scrna, unimodal-scatac, multimodal-perturbation, multimodal-spatial, multimodal-omics, llm-based, applications}` |
-| Genetic Perturbation: Models, Atlases and Benchmarks | `perturbation/{models, atlases, benchmarks}` |
-| Virtual Cell, World Models and Digital Human | `virtual-cell/{perspectives, models}` |
-| Pretraining Datasets and Resources | `datasets/{atlases, multimodal, formats}` |
-| Benchmarks and Evaluation | `benchmarks/{evaluations, privacy}` |
-| Infrastructure, Platforms and AI Agents | `infra/{platforms, agents, agent-benchmarks, lab-in-the-loop}` |
-| Surveys and Perspectives | `surveys` |
-| Foundation Models for Pathology (related work) | `pathology` |
-| Foundation Models for Bulk Transcriptome | `bulk` |
+树的三条主干与节点颜色，恰好对应上游 *Single-Cell Foundation Models* 一节的子分类，笔记目录据此存放（`sync.py` 会校验每个节点在上游的分类与其颜色一致）：
+
+| 主干 | 节点颜色（模态） | 上游分类 → 笔记目录 |
+|---|---|---|
+| LLM Enhanced | scRNA-seq + Text、Spatial Transcriptomics + Text | LLM-based scFMs → `scfm/llm-based` |
+| Multi Modality | scRNA-seq + Perturbation | Transcriptomics and Perturbation → `scfm/multimodal-perturbation` |
+| Multi Modality | scRNA-seq + scATAC-seq / + Proteomics / 三者 | Multi-omics: RNA, ATAC and Protein → `scfm/multimodal-omics` |
+| Multi Modality | Spatial Transcriptomics、Spatial Proteomics | Spatial, Proteomics and Histology → `scfm/multimodal-spatial` |
+| Unimodality | scRNA-seq | scRNA-seq → `scfm/unimodal-scrna` |
+| Unimodality | scATAC-seq | scATAC-seq → `scfm/unimodal-scatac` |
 
 ---
 
 ## 🔗 同步上游
 
 ```bash
-# 首次克隆本仓库后拉取 submodule
-git submodule update --init
-
-# 拉取上游最新清单，重新生成前端数据并校验
-git submodule update --remote awesome-foundation-model-single-cell-papers
-python scripts/sync.py          # 上游若调整了某篇论文的分类，会提示；加 --fix 自动移动笔记
-git add -A && git commit -m "chore: bump upstream paper list"
+git submodule update --init                                                  # 首次克隆后
+git submodule update --remote awesome-foundation-model-single-cell-papers    # 拉取上游最新
+python scripts/sync.py
+git add -A && git commit -m "chore: bump upstream"
 ```
 
-`sync.py` 会报告：上游新增了 `taxonomy.json` 未覆盖的分类、笔记的论文在上游找不到（改链接/删除）、上游把论文换了分类、done 笔记残留模板文字。
+`sync.py` 会报告：演化树节点在上游找不到 / 模态与上游分类不一致、笔记不对应树上任何节点、笔记残留模板文字，
+以及**上游演化树图片已更新**——此时对照新图修改 `scripts/evo_tree.json`（增删节点、调整坐标），再运行 `python scripts/sync.py --accept-tree`。
 
 ---
 
 ## 📝 写笔记
 
 ```bash
-python scripts/new_note.py scGPT                      # 按模型名/标题关键词在上游清单中查找并建笔记
-python scripts/new_note.py "virtual cell" --list      # 列出所有候选，再用 --pick N 选择
-python scripts/new_note.py --json data/x.json         # 从结构化 JSON 生成完整笔记（字段见 --example）
-python scripts/new_note.py --json data/x.json --section benchmarks/evaluations   # 上游未收录的论文
+python scripts/new_note.py --todo          # 查看待写节点（同 PLAN.md）
+python scripts/new_note.py GenePT          # 为节点建 draft 笔记，自动放到对应分类、填好论文信息
+python scripts/new_note.py --json data/genept.json   # 从结构化 JSON 生成完整笔记（字段见 --example）
+python scripts/sync.py                     # 写完后更新网站数据
 ```
 
 笔记 frontmatter：
 
 ```yaml
 ---
-id: scgpt                 # = 目录名，全站唯一
-title: scGPT
+id: scgpt                 # = 目录名，全站唯一，网站 URL 为 ?note=scgpt
+title: scGPT              # = 演化树节点名
 status: done              # draft（撰写中）| done（已完成）
 filled: 2026-05-27
-paper: https://www.nature.com/articles/s41592-024-02201-0   # 与上游条目匹配的关键字段
+paper: https://www.nature.com/articles/s41592-024-02201-0   # 上游条目链接，用于匹配节点
 code_url: https://github.com/bowang-lab/scGPT
-upstream: false           # 仅当上游未收录该论文时添加
+upstream: false           # 仅当上游清单未收录该模型时添加（如 SQUALL）
 ---
 ```
-
-笔记通过 `paper` 链接与上游条目对应；笔记所在目录必须是该论文在上游的分类。
 
 ---
 
@@ -113,7 +100,7 @@ upstream: false           # 仅当上游未收录该论文时添加
 
 ```
 第1步（1-2周）：读论文 + 写笔记
-  ├─ 在网站上按上游分类浏览论文，挑选要精读的
+  ├─ 在网站的演化树上挑选要精读的模型
   └─ 用 scripts/new_note.py 建笔记
 
 第2步（2-3周）：跑代码

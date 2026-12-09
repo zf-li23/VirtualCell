@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 """
-new_note.py — 为上游清单中的一篇论文创建笔记，自动放到对应分类目录。
+new_note.py — 为演化树（scripts/evo_tree.json）上的一个节点创建笔记，自动放到对应分类目录。
+
+本仓库只为上游演化树上的模型写笔记，因此这里按节点名查找（大小写不敏感）。
 
 用法:
-  # 1) 按关键词在上游清单中搜索，创建空白笔记（基于 notes/_template.md）
-  python scripts/new_note.py scGPT
-  python scripts/new_note.py "virtual cell" --list       # 列出所有标题含关键词的论文
-  python scripts/new_note.py "virtual cell" --list --pick 3
-  python scripts/new_note.py Tabula --id tabula          # 自定义笔记 id（目录名）
-
-  # 2) 从结构化 JSON 生成完整笔记（字段见 --example）
-  python scripts/new_note.py --json data/scgpt.json
-
-  # 3) 上游未收录的论文：手动指定分类
-  python scripts/new_note.py --json data/x.json --section benchmarks/evaluations
+  python scripts/new_note.py GenePT                     # 基于 notes/_template.md 创建 draft 笔记
+  python scripts/new_note.py GenePT --id genept         # 自定义笔记 id（目录名）
+  python scripts/new_note.py --todo                     # 列出还没有笔记的节点
+  python scripts/new_note.py --json data/genept.json    # 从结构化 JSON 生成完整笔记（JSON 需含 title=节点名）
+  python scripts/new_note.py --example                  # 打印 JSON 字段示例
 
 完成后会自动运行 scripts/sync.py 更新前端数据。
 """
@@ -28,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 import vclib
-from vclib import NOTES_DIR, ROOT, TEMPLATE_FILE, TEMPLATE_MARKERS, norm_url
+from vclib import NOTES_DIR, ROOT, TEMPLATE_FILE, TEMPLATE_MARKERS
 
 EXAMPLE = {
     "id": "scgpt",
@@ -149,30 +145,6 @@ code_url: {code_url}
 """
 
 
-def search(entries: list[vclib.Entry], query: str, list_all: bool = False) -> list[vclib.Entry]:
-    """模型名（冒号前）完全一致时直接命中；否则按标题子串匹配。"""
-    q = query.lower()
-    exact = [e for e in entries if e.short.lower() == q]
-    if exact and not list_all:
-        return exact
-    return [e for e in entries if q in e.title.lower()]
-
-
-def choose(entries, query, pick, list_all=False) -> vclib.Entry:
-    hits = search(entries, query, list_all)
-    if not hits:
-        sys.exit(f"❌ 上游清单中没有包含 “{query}” 的论文。上游未收录的论文请用 --json + --section。")
-    if (len(hits) > 1 or list_all) and pick is None:
-        print(f"找到 {len(hits)} 篇，请用 --pick N 选择：")
-        for i, e in enumerate(hits, 1):
-            print(f"  {i:>2}. [{e.year} {e.venue}] {e.title[:90]}  ({e.section})")
-        sys.exit(2)
-    idx = (pick or 1) - 1
-    if not 0 <= idx < len(hits):
-        sys.exit(f"❌ --pick 超出范围 1..{len(hits)}")
-    return hits[idx]
-
-
 def fill(data: dict) -> str:
     keys = ["paper_url", "code_url", "summary", "arch", "task", "input", "output", "vocab",
             "params", "data", "license", "architecture", "innovation", "preprocessing",
@@ -181,14 +153,25 @@ def fill(data: dict) -> str:
     return TEMPLATE.format(**merged)
 
 
+def find_node(nodes: list[vclib.EvoNode], query: str) -> vclib.EvoNode:
+    q = query.lower()
+    exact = [n for n in nodes if n.name.lower() == q]
+    if exact:
+        return exact[0]
+    hits = [n for n in nodes if q in n.name.lower()]
+    if len(hits) == 1:
+        return hits[0]
+    if hits:
+        sys.exit("❌ 匹配到多个节点，请写全名：" + "、".join(n.name for n in hits))
+    sys.exit(f"❌ 演化树上没有名为 “{query}” 的节点（python scripts/new_note.py --todo 查看待写节点）")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("query", nargs="?", help="在上游清单标题中搜索的关键词")
+    ap.add_argument("node", nargs="?", help="演化树节点名，如 GenePT")
     ap.add_argument("--json", type=Path, help="结构化 JSON，生成完整笔记")
-    ap.add_argument("--pick", type=int, help="搜索结果有多个时选择第 N 个")
-    ap.add_argument("--list", action="store_true", help="列出所有标题包含关键词的论文（不只模型名精确匹配）")
-    ap.add_argument("--id", help="笔记 id（目录名），默认取模型名")
-    ap.add_argument("--section", help="上游未收录时手动指定分类，如 benchmarks/evaluations")
+    ap.add_argument("--id", help="笔记 id（目录名），默认取节点名的小写形式")
+    ap.add_argument("--todo", action="store_true", help="列出还没有笔记的节点")
     ap.add_argument("--example", action="store_true", help="打印 JSON 字段示例")
     ap.add_argument("--force", action="store_true", help="覆盖已存在的笔记")
     a = ap.parse_args()
@@ -196,29 +179,39 @@ def main() -> None:
     if a.example:
         print(json.dumps(EXAMPLE, ensure_ascii=False, indent=2))
         return
-    if not a.query and not a.json:
-        ap.print_help()
-        sys.exit(1)
 
     entries = vclib.parse_upstream()
+    evo = vclib.load_evo()
+    nodes = vclib.match_evo(evo, entries)
+
+    if a.todo:
+        notes, _ = vclib.scan_notes()
+        vclib.link_notes(notes, entries)
+        done_entries = {id(n.entry) for n in notes if n.entry is not None}
+        done_titles = {n.title.lower() for n in notes}
+        todo = [n for n in nodes if not ((n.entry is not None and id(n.entry) in done_entries)
+                                         or n.name.lower() in done_titles)]
+        for bkey, b in evo["branches"].items():
+            for mkey, m in evo["modalities"].items():
+                ns = sorted((n for n in todo if n.mod == mkey and m["branch"] == bkey), key=lambda n: -n.raw["y"])
+                if ns:
+                    print(f"{b['en']} · {m['en']}  ({len(ns)})")
+                    for n in ns:
+                        e = n.entry
+                        print(f"   {n.name:<18} {(e.year + ' ' + e.venue) if e else '上游未收录'}")
+        print(f"\n共 {len(todo)} / {len(nodes)} 个节点待写")
+        return
+
     data = json.loads(a.json.read_text(encoding="utf-8")) if a.json else {}
+    query = a.node or data.get("title")
+    if not query:
+        ap.print_help()
+        sys.exit(1)
+    node = find_node(nodes, query)
+    entry = node.entry
+    section = evo["modalities"][node.mod]["section"]
 
-    # 定位上游条目：优先 JSON 中的 paper_url，其次关键词
-    entry = None
-    if data.get("paper_url"):
-        u = norm_url(data["paper_url"])
-        entry = next((e for e in entries if any(norm_url(x) == u for x in e.links.values())), None)
-    if entry is None and (a.query or (not a.section and data.get("title"))):
-        entry = choose(entries, a.query or data["title"], a.pick, a.list)
-
-    if entry is None and not a.section:
-        sys.exit("❌ 未在上游找到该论文；如确认上游未收录，请用 --section 指定分类。")
-    section = entry.section if entry else a.section
-    if section not in vclib.section_paths():
-        sys.exit(f"❌ 无效分类 {section}，可选：{sorted(vclib.section_paths())}")
-
-    title = data.get("title") or (entry.short if entry and entry.short else (entry.title if entry else ""))
-    nid = a.id or data.get("id") or vclib.slugify(title)
+    nid = a.id or data.get("id") or vclib.slugify(node.name)
     dest = NOTES_DIR / section / nid / "README.md"
     taken = [p for p in NOTES_DIR.glob(f"**/{nid}/README.md") if p != dest]
     if taken:
@@ -227,29 +220,30 @@ def main() -> None:
         sys.exit(f"❌ {dest.relative_to(ROOT)} 已存在（--force 覆盖）")
 
     if entry:
-        data.setdefault("paper_url", entry.url)
+        data["paper_url"] = entry.url
         data.setdefault("year", entry.year)
         data.setdefault("venue", entry.venue)
-    data["id"], data["title"] = nid, title
+    data["id"], data["title"] = nid, node.name
 
     if a.json:
         content = fill(data)
     else:
-        fm, body = vclib.parse_frontmatter(TEMPLATE_FILE.read_text(encoding="utf-8"))
-        body = body.replace("[模型名称]", title)
+        _, body = vclib.parse_frontmatter(TEMPLATE_FILE.read_text(encoding="utf-8"))
+        body = body.replace("[模型名称]", node.name)
         if entry:
             body = body.replace("[标题](链接)", f"[{entry.title}]({entry.url})")
             body = body.replace("| YYYY-MM |", f"| {entry.year} |").replace("| 期刊/会议 |", f"| {entry.venue} |")
         content = vclib.dump_frontmatter(
-            {"id": nid, "title": title, "status": "draft", "paper": data.get("paper_url", "")}, body)
+            {"id": nid, "title": node.name, "status": "draft", "paper": data.get("paper_url", "")}, body)
     if entry is None:
         content = content.replace("\n---\n", "\nupstream: false\n---\n", 1)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(content, encoding="utf-8")
     print(f"✅ 写入 {dest.relative_to(ROOT)}")
+    print(f"   节点: {node.name}（{evo['modalities'][node.mod]['en']}）")
     if entry:
-        print(f"   上游: [{entry.year} {entry.venue}] {entry.title}")
+        print(f"   论文: [{entry.year} {entry.venue}] {entry.title}")
 
     if a.json:
         left = [m for m in TEMPLATE_MARKERS if m in content]

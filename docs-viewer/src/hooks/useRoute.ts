@@ -1,21 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
-import { notesById, sectionsByPath } from '../lib/catalog'
+import { nodesByName, notesById } from '../lib/catalog'
 
 export type Route =
-  | { kind: 'overview' }
-  | { kind: 'section'; path: string; focus?: number }
+  | { kind: 'overview'; node?: string } // node：在演化树上选中的节点
   | { kind: 'note'; id: string }
 
 function parse(): Route {
   const p = new URLSearchParams(window.location.search)
   const note = p.get('note')
   if (note && notesById.has(note)) return { kind: 'note', id: note }
-  const section = p.get('section')
-  if (section && sectionsByPath.has(section)) {
-    const focus = Number(p.get('paper'))
-    return { kind: 'section', path: section, focus: Number.isFinite(focus) && p.has('paper') ? focus : undefined }
-  }
-  return { kind: 'overview' }
+  const node = p.get('node')
+  return { kind: 'overview', node: node && nodesByName.has(node) ? node : undefined }
 }
 
 function toUrl(r: Route): string {
@@ -23,10 +18,7 @@ function toUrl(r: Route): string {
   url.search = ''
   url.hash = ''
   if (r.kind === 'note') url.searchParams.set('note', r.id)
-  if (r.kind === 'section') {
-    url.searchParams.set('section', r.path)
-    if (r.focus != null) url.searchParams.set('paper', String(r.focus))
-  }
+  if (r.kind === 'overview' && r.node) url.searchParams.set('node', r.node)
   return url.toString()
 }
 
@@ -40,8 +32,9 @@ export function useRoute() {
     return () => window.removeEventListener('popstate', onPop)
   }, [])
 
-  const navigate = useCallback((r: Route) => {
-    window.history.pushState(null, '', toUrl(r))
+  const navigate = useCallback((r: Route, replace = false) => {
+    if (replace) window.history.replaceState(null, '', toUrl(r))
+    else window.history.pushState(null, '', toUrl(r))
     setRoute(r)
   }, [])
 

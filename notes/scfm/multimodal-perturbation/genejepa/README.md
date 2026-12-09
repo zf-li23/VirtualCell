@@ -1,6 +1,6 @@
 ---
 id: genejepa
-title: GeneJEPA
+title: GeneJepa
 status: done
 filled: 2026-05-28
 paper: https://www.biorxiv.org/content/10.1101/2025.10.14.682378v1

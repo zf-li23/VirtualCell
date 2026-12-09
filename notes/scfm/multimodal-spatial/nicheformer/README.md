@@ -1,6 +1,6 @@
 ---
 id: nicheformer
-title: NicheFormer
+title: Nicheformer
 status: done
 filled: 2026-05-27
 paper: https://www.nature.com/articles/s41592-025-02814-z
