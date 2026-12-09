@@ -1,9 +1,7 @@
 ---
-id: 
-title: 
+node:
 status: draft
-paper: 
-code_url: 
+code_url:
 ---
 
 # [模型名称] 学习笔记

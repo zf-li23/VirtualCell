@@ -13,11 +13,11 @@ export function FrontmatterCard({ note, navigate }: { note: NoteMeta; navigate: 
   const paper = node?.paper
   return (
     <div className="frontmatter-card">
-      {paper ? (
+      {paper && (
         <div className="fm-row">
           <span className="fm-label">论文</span>
           <span className="fm-value">
-            <a href={paper.links.paper ?? note.paper} target="_blank" rel="noopener noreferrer" className="fm-link">
+            <a href={paper.links.paper ?? Object.values(paper.links)[0]} target="_blank" rel="noopener noreferrer" className="fm-link">
               {paper.title}
             </a>
             <span className="fm-sub">
@@ -25,18 +25,6 @@ export function FrontmatterCard({ note, navigate }: { note: NoteMeta; navigate: 
             </span>
           </span>
         </div>
-      ) : (
-        note.paper && (
-          <div className="fm-row">
-            <span className="fm-label">论文</span>
-            <span className="fm-value">
-              <a href={note.paper} target="_blank" rel="noopener noreferrer" className="fm-link">
-                {note.paper.replace(/^https?:\/\//, '').split('/')[0]}
-              </a>
-              <span className="fm-sub">上游清单未收录</span>
-            </span>
-          </div>
-        )
       )}
       {node && mod && branch && (
         <div className="fm-row">

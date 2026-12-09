@@ -1,5 +1,5 @@
 // 演化树 + 笔记索引。
-// 数据由 scripts/sync.py 生成到 src/generated/catalog.json（源头：scripts/evo_tree.json + 上游清单 + notes/），请勿手动修改该 JSON。
+// 数据由 scripts/vc.py sync 生成到 src/generated/catalog.json（不入库；npm run dev/build 前自动生成）。
 import raw from '../generated/catalog.json'
 
 export type Point = [number, number]
@@ -33,19 +33,16 @@ export interface Branch {
 
 export interface Modality {
   branch: string
-  section: string
+  upstream: string
   en: string
   zh: string
   color: string
 }
 
 export interface NoteMeta {
-  id: string
-  title: string
-  node: string
-  path: string
+  id: string // 文件名 notes/<id>.md
+  node: string // 演化树节点名，即笔记标题
   status: string
-  paper: string
   code: string
   filled: string
 }
@@ -99,10 +96,8 @@ export function nodeOfNote(note: NoteMeta): EvoNode | undefined {
   return nodesByName.get(note.node)
 }
 
-/** 解析笔记 Markdown 中指向其他笔记的相对链接，例如 ../scgpt/README.md */
+/** 解析笔记 Markdown 中指向其他笔记的相对链接，例如 ./scgpt.md */
 export function resolveNoteLink(href: string): string | null {
-  const clean = href.split('#')[0].split('?')[0].replace(/^(\.\.?\/)+/, '')
-  if (!clean) return null
-  const hit = notes.find((n) => n.path === clean || n.path.endsWith('/' + clean))
-  return hit?.id ?? null
+  const m = href.split('#')[0].split('?')[0].match(/^(?:\.\.?\/)*([\w-]+)\.md$/)
+  return m && notesById.has(m[1]) ? m[1] : null
 }

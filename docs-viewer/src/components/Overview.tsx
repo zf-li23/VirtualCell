@@ -53,7 +53,7 @@ export function Overview({ selected, navigate }: OverviewProps) {
                   key={m.key}
                   className={`legend-item ${active ? 'active' : ''}`}
                   onClick={() => setHighlight(active ? null : m.key)}
-                  title={`上游分类：${m.mod.section}`}
+                  title={`上游分类：${m.mod.upstream}`}
                 >
                   <span className="legend-swatch" style={{ background: m.mod.color }} />
                   {m.mod.en}

@@ -17,7 +17,7 @@ interface State {
 
 export function useNoteContent(note: NoteMeta | null) {
   const id = note?.id ?? null
-  const path = note?.path ?? null
+  const path = note ? `${note.id}.md` : null
   const [state, setState] = useState<State>({ id: null, content: '', error: null })
 
   useEffect(() => {

@@ -16,7 +16,7 @@ export default function App() {
       <Sidebar route={route} navigate={navigate} />
       <main className="main">
         <header className="main-header">
-          <h2>{note ? note.title : '单细胞基础模型演化树'}</h2>
+          <h2>{note ? note.node : '单细胞基础模型演化树'}</h2>
           {note && node && mod && (
             <button
               className="badge"

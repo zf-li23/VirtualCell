@@ -4,8 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "sync": "python3 ../scripts/vc.py sync",
+    "predev": "npm run sync",
     "dev": "vite",
-    "sync": "python3 ../scripts/sync.py",
+    "prebuild": "npm run sync",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

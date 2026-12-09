@@ -1,5 +1,5 @@
 {
-  "_comment": "上游 figs/evo_tree.png 的结构化重建。坐标系与原图一致（1575×1614 像素），x/y 为节点标签中心。节点通过 name（或 match 标题前缀）与上游条目匹配；upstream:false 表示上游清单未收录。ay 为细枝在主干上的起点 y（缺省为 y+45）。上游更新该图后，sync.py 会因 source_sha256 不一致而提醒核对本文件。",
+  "_comment": "上游 figs/evo_tree.png 的结构化重建，网站演化树的唯一数据源。坐标系与原图一致（1575×1614），节点 x/y 为标签中心；ay 为细枝在主干上的起点高度（缺省 y+45）。节点按 name（或 match 标题前缀）与上游条目匹配，modalities[].upstream 为该模态在上游 README 中的标题路径，vc.py 会校验两者一致；upstream:false 表示上游未收录。上游更新该图后 vc.py sync 会提醒核对本文件。",
   "source": "awesome-foundation-model-single-cell-papers/figs/evo_tree.png",
   "source_sha256": "592c21ea66982dcc3ee5fe56b3afe176d47b494b401a885817c67498053808d6",
   "viewBox": [0, 60, 1575, 1420],
@@ -27,16 +27,16 @@
     }
   },
   "modalities": {
-    "rna_text":      { "branch": "llm",   "section": "scfm/llm-based",               "en": "scRNA-seq + Text",                        "zh": "scRNA-seq + 文本",         "color": "#e3a8ae" },
-    "st_text":       { "branch": "llm",   "section": "scfm/llm-based",               "en": "Spatial Transcriptomics + Text",          "zh": "空间转录组 + 文本",         "color": "#eeb3e0" },
-    "rna_pert":      { "branch": "multi", "section": "scfm/multimodal-perturbation", "en": "scRNA-seq + Perturbation",                "zh": "scRNA-seq + 扰动",         "color": "#9cc6ba" },
-    "rna_atac":      { "branch": "multi", "section": "scfm/multimodal-omics",        "en": "scRNA-seq + scATAC-seq",                  "zh": "scRNA-seq + scATAC-seq",   "color": "#a6d18c" },
-    "rna_prot":      { "branch": "multi", "section": "scfm/multimodal-omics",        "en": "scRNA-seq + Proteomics",                  "zh": "scRNA-seq + 蛋白组",        "color": "#6cc59f" },
-    "rna_atac_prot": { "branch": "multi", "section": "scfm/multimodal-omics",        "en": "scRNA-seq + scATAC-seq + Proteomics",     "zh": "scRNA + ATAC + 蛋白",       "color": "#40a535" },
-    "st":            { "branch": "multi", "section": "scfm/multimodal-spatial",      "en": "Spatial Transcriptomics",                 "zh": "空间转录组",                "color": "#567f31" },
-    "sp":            { "branch": "multi", "section": "scfm/multimodal-spatial",      "en": "Spatial Proteomics",                      "zh": "空间蛋白组",                "color": "#87a983" },
-    "rna":           { "branch": "uni",   "section": "scfm/unimodal-scrna",          "en": "scRNA-seq",                               "zh": "scRNA-seq",                "color": "#8597b4" },
-    "atac":          { "branch": "uni",   "section": "scfm/unimodal-scatac",         "en": "scATAC-seq",                              "zh": "scATAC-seq",               "color": "#9bc2e8" }
+    "rna_text":      { "branch": "llm",   "upstream": "Single-Cell Foundation Models > LLM-based scFMs",               "en": "scRNA-seq + Text",                        "zh": "scRNA-seq + 文本",         "color": "#e3a8ae" },
+    "st_text":       { "branch": "llm",   "upstream": "Single-Cell Foundation Models > LLM-based scFMs",               "en": "Spatial Transcriptomics + Text",          "zh": "空间转录组 + 文本",         "color": "#eeb3e0" },
+    "rna_pert":      { "branch": "multi", "upstream": "Single-Cell Foundation Models > Multimodal scFMs > Transcriptomics and Perturbation", "en": "scRNA-seq + Perturbation",                "zh": "scRNA-seq + 扰动",         "color": "#9cc6ba" },
+    "rna_atac":      { "branch": "multi", "upstream": "Single-Cell Foundation Models > Multimodal scFMs > Multi-omics: RNA, ATAC and Protein",        "en": "scRNA-seq + scATAC-seq",                  "zh": "scRNA-seq + scATAC-seq",   "color": "#a6d18c" },
+    "rna_prot":      { "branch": "multi", "upstream": "Single-Cell Foundation Models > Multimodal scFMs > Multi-omics: RNA, ATAC and Protein",        "en": "scRNA-seq + Proteomics",                  "zh": "scRNA-seq + 蛋白组",        "color": "#6cc59f" },
+    "rna_atac_prot": { "branch": "multi", "upstream": "Single-Cell Foundation Models > Multimodal scFMs > Multi-omics: RNA, ATAC and Protein",        "en": "scRNA-seq + scATAC-seq + Proteomics",     "zh": "scRNA + ATAC + 蛋白",       "color": "#40a535" },
+    "st":            { "branch": "multi", "upstream": "Single-Cell Foundation Models > Multimodal scFMs > Spatial, Proteomics and Histology",      "en": "Spatial Transcriptomics",                 "zh": "空间转录组",                "color": "#567f31" },
+    "sp":            { "branch": "multi", "upstream": "Single-Cell Foundation Models > Multimodal scFMs > Spatial, Proteomics and Histology",      "en": "Spatial Proteomics",                      "zh": "空间蛋白组",                "color": "#87a983" },
+    "rna":           { "branch": "uni",   "upstream": "Single-Cell Foundation Models > Unimodal scFMs > scRNA-seq",          "en": "scRNA-seq",                               "zh": "scRNA-seq",                "color": "#8597b4" },
+    "atac":          { "branch": "uni",   "upstream": "Single-Cell Foundation Models > Unimodal scFMs > scATAC-seq",         "en": "scATAC-seq",                              "zh": "scATAC-seq",               "color": "#9bc2e8" }
   },
   "nodes": [
     { "name": "Cell2Sentence",  "x": 168,  "y": 1029, "mod": "rna_text", "peer": true },
