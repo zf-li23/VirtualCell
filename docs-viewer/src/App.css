@@ -142,7 +142,7 @@
 .main-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   padding: 16px 28px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-soft);
@@ -151,7 +151,7 @@
 .main-header h2 {
   font-size: 20px;
   font-weight: 700;
-  margin: 0;
+  margin: 0 auto 0 0;
   color: var(--text-h);
 }
 
@@ -170,6 +170,31 @@
   color: var(--text-muted);
   font-size: 14px;
 }
+.lang-toggle {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+.lang-toggle:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.status.notice {
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  text-align: left;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .status.error {
   color: #ef4444;
 }
@@ -379,9 +404,12 @@ button.badge {
 }
 
 .nav button.todo span:first-child::after {
-  content: ' ·待写';
+  content: ' · todo';
   font-size: 11px;
   opacity: 0.7;
+}
+:root:lang(zh-CN) .nav button.todo span:first-child::after {
+  content: ' ·待写';
 }
 
 .nav-year {

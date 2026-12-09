@@ -42,6 +42,7 @@ export interface Modality {
 export interface NoteMeta {
   id: string // 文件名 notes/<id>.md
   node: string // 演化树节点名，即笔记标题
+  zh: boolean // 是否有中文版 notes/<id>.zh.md
   status: string
   code: string
   filled: string

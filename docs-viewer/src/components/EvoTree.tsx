@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { useLang } from '../lib/i18n'
 import { evo, nodesByName, type EvoNode, type Point } from '../lib/catalog'
 
 interface Props {
@@ -48,6 +49,7 @@ function twigPath(n: EvoNode): string {
 }
 
 function Trunk({ id }: { id: string }) {
+  const { name } = useLang()
   const b = evo.branches[id]
   const pts = b.trunk
   const segs = pts.length - 1
@@ -76,7 +78,7 @@ function Trunk({ id }: { id: string }) {
         fill={b.color}
         stroke="none"
       >
-        {b.en}
+        {name(b)}
       </text>
     </g>
   )
@@ -85,6 +87,7 @@ function Trunk({ id }: { id: string }) {
 export function EvoTree({ selected, highlightMod, onSelect, onOpenNote }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const sel = selected ? nodesByName.get(selected) : undefined
+  const { t } = useLang()
 
   // 从侧边栏选中节点时，把它滚动到可视区域
   useEffect(() => {
@@ -103,7 +106,7 @@ export function EvoTree({ selected, highlightMod, onSelect, onOpenNote }: Props)
           viewBox={`${VX} ${VY} ${VW} ${VH}`}
           className="evo-svg"
           role="img"
-          aria-label="单细胞基础模型演化树"
+          aria-label={t.siteTitle}
           onClick={(e) => {
             if (e.target === e.currentTarget) onSelect(undefined)
           }}
@@ -186,7 +189,7 @@ export function EvoTree({ selected, highlightMod, onSelect, onOpenNote }: Props)
                 opacity={dim ? 0.18 : 1}
                 tabIndex={0}
                 role="button"
-                aria-label={`${n.name}${n.note ? '（打开笔记）' : '（笔记待写）'}`}
+                aria-label={n.name + (n.note ? t.openNote : t.pendingNote)}
                 onClick={activate}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -228,6 +231,7 @@ function NodeCard({
   onClose: () => void
   onOpenNote: (id: string) => void
 }) {
+  const { t, name } = useLang()
   const m = evo.modalities[node.mod]
   const b = evo.branches[m.branch]
   const left = ((node.x - VX) / VW) * 100
@@ -240,7 +244,7 @@ function NodeCard({
       role="dialog"
       aria-label={node.name}
     >
-      <button className="evo-card-close" onClick={onClose} aria-label="关闭">
+      <button className="evo-card-close" onClick={onClose} aria-label={t.close}>
         ×
       </button>
       <div className="evo-card-title">
@@ -249,7 +253,7 @@ function NodeCard({
         {node.peer && <span className="evo-card-peer">peer-reviewed</span>}
       </div>
       <div className="evo-card-mod">
-        {b.en} · {m.en}
+        {name(b)} · {name(m)}
       </div>
       {node.paper ? (
         <>
@@ -266,15 +270,15 @@ function NodeCard({
           </div>
         </>
       ) : (
-        <div className="evo-card-venue">上游论文清单暂未收录</div>
+        <div className="evo-card-venue">{t.notInUpstream}</div>
       )}
       <div className="evo-card-foot">
         {node.note ? (
           <button className="evo-card-btn" onClick={() => onOpenNote(node.note!)}>
-            阅读笔记 →
+            {t.readNote}
           </button>
         ) : (
-          <span className="evo-card-todo">📝 笔记待写</span>
+          <span className="evo-card-todo">{t.todo}</span>
         )}
       </div>
     </div>

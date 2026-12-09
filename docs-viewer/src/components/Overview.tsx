@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { branchGroups, evo, upstream } from '../lib/catalog'
 import type { Route } from '../hooks/useRoute'
 import { EvoTree } from './EvoTree'
+import { useLang } from '../lib/i18n'
 
 interface OverviewProps {
   selected?: string
@@ -10,17 +11,18 @@ interface OverviewProps {
 
 export function Overview({ selected, navigate }: OverviewProps) {
   const [highlight, setHighlight] = useState<string | null>(null)
+  const { t, name } = useLang()
   const total = evo.nodes.length
   const written = evo.nodes.filter((n) => n.note).length
 
   return (
     <div className="overview">
       <p className="overview-intro">
-        上游{' '}
+        {t.introBefore}
         <a href={upstream.url} target="_blank" rel="noopener noreferrer">
           awesome-foundation-model-single-cell-papers
-        </a>{' '}
-        的单细胞基础模型演化树。三条主干对应上游的三类 scFM，节点颜色对应数据模态。点击实心节点阅读笔记，虚线节点表示笔记待写。
+        </a>
+        {t.introAfter}
       </p>
 
       <div className="progress">
@@ -28,7 +30,7 @@ export function Overview({ selected, navigate }: OverviewProps) {
           <div className="progress-fill" style={{ width: `${(written / total) * 100}%` }} />
         </div>
         <span className="progress-text">
-          笔记 <b>{written}</b> / {total}
+          {t.notes} <b>{written}</b> / {total}
         </span>
       </div>
 
@@ -43,7 +45,7 @@ export function Overview({ selected, navigate }: OverviewProps) {
         {branchGroups.map((g) => (
           <div key={g.key} className="legend-group">
             <div className="legend-branch" style={{ color: g.branch.color }}>
-              {g.branch.en}
+              {name(g.branch)}
             </div>
             {g.mods.map((m) => {
               const done = m.nodes.filter((n) => n.note).length
@@ -53,10 +55,10 @@ export function Overview({ selected, navigate }: OverviewProps) {
                   key={m.key}
                   className={`legend-item ${active ? 'active' : ''}`}
                   onClick={() => setHighlight(active ? null : m.key)}
-                  title={`上游分类：${m.mod.upstream}`}
+                  title={t.upstreamSection + m.mod.upstream}
                 >
                   <span className="legend-swatch" style={{ background: m.mod.color }} />
-                  {m.mod.en}
+                  {name(m.mod)}
                   <span className="legend-count">
                     {done}/{m.nodes.length}
                   </span>
@@ -66,12 +68,12 @@ export function Overview({ selected, navigate }: OverviewProps) {
           </div>
         ))}
         <div className="legend-group legend-key">
-          <span className="legend-chip filled">已有笔记</span>
-          <span className="legend-chip dashed">笔记待写</span>
-          <span>* 已同行评审</span>
+          <span className="legend-chip filled">{t.hasNote}</span>
+          <span className="legend-chip dashed">{t.noNote}</span>
+          <span>{t.peer}</span>
           {upstream.commit && (
             <span className="legend-commit">
-              上游 <code>{upstream.commit}</code>
+              {t.upstream} <code>{upstream.commit}</code>
             </span>
           )}
         </div>

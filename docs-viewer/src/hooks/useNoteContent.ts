@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { NoteMeta } from '../lib/catalog'
+import type { Lang } from '../lib/i18n'
 
-/** 去掉 YAML frontmatter（元数据已在 catalog 中） */
+/** Strip YAML frontmatter (metadata lives in the catalog). */
 function stripFrontmatter(text: string): string {
   const m = text.match(/^---\s*\n[\s\S]*?\n---\s*\n/)
   return m ? text.slice(m[0].length) : text
@@ -15,9 +16,11 @@ interface State {
   error: string | null
 }
 
-export function useNoteContent(note: NoteMeta | null) {
-  const id = note?.id ?? null
-  const path = note ? `${note.id}.md` : null
+/** English source is notes/<id>.md; the Chinese version is notes/<id>.zh.md (falls back to English if missing). */
+export function useNoteContent(note: NoteMeta | null, lang: Lang) {
+  const fallback = lang === 'zh' && !!note && !note.zh
+  const path = note ? (lang === 'zh' && note.zh ? `${note.id}.zh.md` : `${note.id}.md`) : null
+  const id = path
   const [state, setState] = useState<State>({ id: null, content: '', error: null })
 
   useEffect(() => {
@@ -25,7 +28,7 @@ export function useNoteContent(note: NoteMeta | null) {
     let cancelled = false
     fetch(`${import.meta.env.BASE_URL}notes/${path}`)
       .then((r) => {
-        if (!r.ok) throw new Error(`加载失败：${r.status} ${r.statusText}`)
+        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`)
         return r.text()
       })
       .then((text) => {
@@ -41,9 +44,9 @@ export function useNoteContent(note: NoteMeta | null) {
     }
   }, [id, path])
 
-  if (!id) return { content: '', loading: false, error: null }
+  if (!id) return { content: '', loading: false, error: null, fallback }
   const cached = cache.get(id)
-  if (cached != null) return { content: cached, loading: false, error: null }
-  if (state.id === id && state.error) return { content: '', loading: false, error: state.error }
-  return { content: '', loading: true, error: null }
+  if (cached != null) return { content: cached, loading: false, error: null, fallback }
+  if (state.id === id && state.error) return { content: '', loading: false, error: state.error, fallback }
+  return { content: '', loading: true, error: null, fallback }
 }

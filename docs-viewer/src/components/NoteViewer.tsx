@@ -5,6 +5,7 @@ import { useNoteContent } from '../hooks/useNoteContent'
 import { Markdown } from './Markdown'
 import { TableOfContents } from './TableOfContents'
 import { FrontmatterCard } from './FrontmatterCard'
+import { useLang } from '../lib/i18n'
 
 interface NoteViewerProps {
   note: NoteMeta
@@ -12,7 +13,8 @@ interface NoteViewerProps {
 }
 
 export function NoteViewer({ note, navigate }: NoteViewerProps) {
-  const { content, loading, error } = useNoteContent(note)
+  const { lang, t } = useLang()
+  const { content, loading, error, fallback } = useNoteContent(note, lang)
 
   // 笔记加载完成后，若 URL 带 #anchor 则滚动到对应标题
   useEffect(() => {
@@ -27,8 +29,9 @@ export function NoteViewer({ note, navigate }: NoteViewerProps) {
     <div className="content-with-toc">
       <article className="markdown-body">
         <FrontmatterCard note={note} navigate={navigate} />
-        {loading && <div className="status">加载中...</div>}
-        {error && <div className="status error">{error}</div>}
+        {loading && <div className="status">{t.loading}</div>}
+        {fallback && <div className="status notice">{t.noZh}</div>}
+        {error && <div className="status error">{t.loadFailed}: {error}</div>}
         {!loading && !error && (
           <Markdown content={content} onNavigate={(id) => navigate({ kind: 'note', id })} />
         )}

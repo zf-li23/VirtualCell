@@ -10,8 +10,9 @@
 awesome-foundation-model-single-cell-papers/   上游（git submodule）：论文清单 + 演化树原图
 scripts/evo_tree.json                          演化树的结构化重建（节点坐标、模态、主干、时间轴）
 scripts/vc.py                                  唯一的维护脚本：sync / new / todo
-notes/<id>.md                                  笔记，frontmatter 的 node 指向树上的节点
-notes/_template.md                             笔记模板
+notes/<id>.md                                  英文笔记（源语言），frontmatter 的 node 指向树上的节点
+notes/<id>.zh.md                               对应的中文版，章节与英文版一一对应
+notes/_template.md, _template.zh.md            中英文模板
 PLAN.md                                        进度表（自动生成）
 docs-viewer/                                   网站（React + Vite），push 到 main 后自动部署到 GitHub Pages
 ```
@@ -22,18 +23,21 @@ docs-viewer/                                   网站（React + Vite），push �
 
 ```bash
 python scripts/vc.py todo            # 列出待写节点
-python scripts/vc.py new GenePT      # 基于模板创建 notes/genept.md（draft）
+python scripts/vc.py new GenePT      # 基于模板创建 notes/genept.md 与 genept.zh.md（draft）
 # 写完后把 frontmatter 的 status 改为 done，并补上 filled 日期和 code_url
 python scripts/vc.py sync            # 校验 + 更新 PLAN.md
 ```
 
-模板（`notes/_template.md`）有 6 个一级章节：问题与动机、核心思路、方法、实验与结论、相关工作、局限与思考。几点约定：
+这些论文都以英文发表，因此笔记以英文为源语言，中英文一次写成。网站默认显示英文，右上角按钮切换到中文（也可以在链接后加 `?lang=zh`）。
+
+模板有 6 个一级章节：问题与动机、核心思路、方法、实验与结论、相关工作、局限与思考。几点约定：
 
 - 论文、期刊、年份由网站从上游自动显示，正文不重复。
 - 以论文为主要信息来源，代码只在帮助理解方法时再读，不写文件路径和行号。
 - "方法"的子节按模型自定，没有内容的小节直接删掉。
 - "相关工作"只写有明显继承或对照关系的几篇。
-- 标成 `done` 的笔记不能有空章节或模板占位文字，`vc.py sync` 会检查。
+- 中文版没有 frontmatter，一级章节的数量和顺序与英文版一致；专有名词保留英文。
+- 标成 `done` 的笔记必须有中文版，且两个版本都不能有空章节或模板占位文字，`vc.py sync` 会检查。
 
 笔记 frontmatter：
 

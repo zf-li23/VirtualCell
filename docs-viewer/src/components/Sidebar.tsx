@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { branchGroups, evo, notesById, upstream, type EvoNode } from '../lib/catalog'
 import type { Route } from '../hooks/useRoute'
+import { useLang } from '../lib/i18n'
 
 interface SidebarProps {
   route: Route
@@ -9,6 +10,7 @@ interface SidebarProps {
 
 export function Sidebar({ route, navigate }: SidebarProps) {
   const [search, setSearch] = useState('')
+  const { lang, t, name } = useLang()
   const q = search.trim().toLowerCase()
   const activeNode =
     route.kind === 'note' ? notesById.get(route.id)?.node : route.kind === 'overview' ? route.node : undefined
@@ -31,14 +33,14 @@ export function Sidebar({ route, navigate }: SidebarProps) {
       <button className="sidebar-header" onClick={() => navigate({ kind: 'overview' })}>
         <h1>🧬 VirtualCell</h1>
         <p className="subtitle">
-          单细胞基础模型演化树 · 笔记 {written}/{evo.nodes.length}
+          {t.siteTitle} · {t.notesCount} {written}/{evo.nodes.length}
         </p>
       </button>
       <div className="search-wrap">
         <input
           type="search"
           className="search-input"
-          placeholder="搜索模型…"
+          placeholder={t.search}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -49,14 +51,14 @@ export function Sidebar({ route, navigate }: SidebarProps) {
           return (
             <div key={g.key} className="nav-group">
               <div className="nav-category" style={{ color: g.branch.color }}>
-                {g.branch.en} · {g.branch.zh}
+                {lang === 'en' ? g.branch.en : `${g.branch.en} · ${g.branch.zh}`}
               </div>
               {mods.map((m) => {
                 return (
                   <div key={m.key} className="nav-mod">
                     <div className="nav-mod-title">
                       <span className="nav-swatch" style={{ background: m.mod.color }} />
-                      {m.mod.en}
+                      {name(m.mod)}
                     </div>
                     <ul>
                       {m.nodes.map((n) => (
@@ -77,10 +79,10 @@ export function Sidebar({ route, navigate }: SidebarProps) {
             </div>
           )
         })}
-        {groups.length === 0 && <div className="empty">没有匹配的模型</div>}
+        {groups.length === 0 && <div className="empty">{t.noMatch}</div>}
       </nav>
       <a className="sidebar-foot" href={upstream.url} target="_blank" rel="noopener noreferrer">
-        上游完整论文清单 ↗
+        {t.upstreamList}
       </a>
     </aside>
   )

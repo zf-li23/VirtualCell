@@ -5,60 +5,62 @@ code_url:
 ---
 
 <!--
-写作说明（这段注释会被网站忽略，提交前可保留）：
-- 论文、期刊、年份由网站从上游清单自动显示，正文不再重复。
-- 以论文为主要信息来源，代码只在帮助理解方法时再读，不必给出文件路径和行号。
-- 第 3 节的子标题按模型自定：不是每个模型都有 tokenization、位置编码或预训练。
-- 没有内容的小节直接删掉，不要留空；6 个一级标题都要写。
-- 提到其他笔记时写成 [scGPT](scgpt.md)，网站会解析为站内跳转。
+Writing guide (HTML comments are not rendered on the site):
+- English is the source language. Every note has a Chinese counterpart notes/<id>.zh.md with the same structure.
+- Paper title, venue and year are shown by the site from the upstream list; do not repeat them here.
+- The paper is the primary source. Read code only when it clarifies the method; no file paths or line numbers.
+- Choose the subsections of "Method" to fit the model: not every model has tokenization or pretraining.
+- Delete any subsection you have nothing to say about; never leave one empty. All six top-level sections are required.
+- Link other notes as [scGPT](scgpt.md); the site turns it into an in-site link.
+- If something could not be verified, say so in "Limitations and open questions" rather than guessing.
 -->
 
-# [模型名称]
+# [Model name]
 
-> 一句话说清：它解决什么问题、用了什么关键办法。
+> One sentence: what problem it solves and the key idea it uses.
 
-| 速览 | |
+| At a glance | |
 |---|---|
-| 架构 | 如 Transformer encoder / GNN / LLM 微调 / 对比学习双塔 |
-| 输入 | 如 基因 token + 表达值分箱；细胞句子；空间邻域图 |
-| 训练目标 | 如 掩码表达预测 / 自回归生成 / 对比对齐 |
-| 规模 | 参数量 · 训练数据（细胞数、物种、来源） |
+| Architecture | e.g. Transformer encoder / GNN / fine-tuned LLM / contrastive dual encoder |
+| Input | e.g. gene tokens + binned expression; cell sentences; spatial neighbourhood graph |
+| Objective | e.g. masked expression prediction / autoregressive generation / contrastive alignment |
+| Scale | parameters · training data (cells, species, sources) |
 
-## 1. 问题与动机
+## 1. Problem and motivation
 
-之前的方法卡在哪里？作者想做到什么？
+Where did earlier methods fall short, and what did the authors set out to achieve?
 
-## 2. 核心思路
+## 2. Core idea
 
-用几段话讲清最关键的一两个想法，以及为什么它们能奏效。
+Explain the one or two ideas that matter most, and why they work.
 
-## 3. 方法
+## 3. Method
 
-### 3.1 整体流程
+### 3.1 Overview
 
 ```text
-用 ASCII 图画出从输入到输出的数据流，标出关键模块。
+Draw the data flow from input to output as an ASCII diagram, labelling the key modules.
 ```
 
-### 3.2 [关键模块或设计]
+### 3.2 [Key module or design choice]
 
-### 3.3 [训练方式]
+### 3.3 [Training]
 
-## 4. 实验与结论
+## 4. Results
 
-| 任务 | 设置 | 主要结果 |
+| Task | Setting | Main result |
 |---|---|---|
 | | | |
 
-论文最值得记住的发现是什么？哪些结论要打折扣（对比基线不充分、只在少数数据集上验证等）？
+What is the finding most worth remembering? Which conclusions deserve caution (weak baselines, few datasets, etc.)?
 
-## 5. 相关工作
+## 5. Related work
 
-只写有明显继承或对照关系的几篇，说清关系是什么：
+Only the few works with a clear lineage or contrast, and what the relationship is:
 
-- **[模型A](a.md)**：本模型沿用了它的 ……，改进了 ……
-- **模型B**：同期的另一种思路，区别在于 ……
+- **[Model A](a.md)**: this model inherits its …, and improves …
+- **Model B**: a contemporaneous alternative; the difference is …
 
-## 6. 局限与思考
+## 6. Limitations and open questions
 
-已知的局限、适用场景，以及读完后仍然没搞懂或值得追问的问题。
+Known limitations, where the model fits, and questions that remain unclear after reading.

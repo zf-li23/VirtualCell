@@ -5,7 +5,8 @@ vc.py — VirtualCell 唯一的维护脚本。
 数据源：
   scripts/evo_tree.json                              演化树（上游 figs/evo_tree.png 的结构化重建）
   awesome-foundation-model-single-cell-papers/       上游论文清单（git submodule）
-  notes/<id>.md                                      笔记，frontmatter 的 node 字段指向树上的节点
+  notes/<id>.md                                      英文笔记（源语言），frontmatter 的 node 字段指向树上的节点
+  notes/<id>.zh.md                                   对应的中文版（无 frontmatter，章节与英文版一致）
 
 用法：
   python scripts/vc.py sync [--check] [--accept-tree]
@@ -13,7 +14,7 @@ vc.py — VirtualCell 唯一的维护脚本。
         --check        有问题时非零退出（CI 用）
         --accept-tree  已按上游新版 evo_tree.png 更新 evo_tree.json 后，记录新图的哈希
   python scripts/vc.py new <节点名> [--id <id>]
-        基于 notes/_template.md 为树上的节点创建 draft 笔记
+        基于 notes/_template.md 与 _template.zh.md 为树上的节点创建中英文 draft 笔记
   python scripts/vc.py todo
         列出还没有笔记的节点
 """
@@ -32,25 +33,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NOTES = ROOT / "notes"
 TEMPLATE = NOTES / "_template.md"
+TEMPLATE_ZH = NOTES / "_template.zh.md"
 EVO_FILE = ROOT / "scripts" / "evo_tree.json"
 UPSTREAM_DIR = ROOT / "awesome-foundation-model-single-cell-papers"
 UPSTREAM_URL = "https://github.com/OmicsML/awesome-foundation-model-single-cell-papers"
 CATALOG_OUT = ROOT / "docs-viewer" / "src" / "generated" / "catalog.json"
 PLAN_OUT = ROOT / "PLAN.md"
 
-# 模板残留标记：出现在 done 笔记里说明没填完
-TEMPLATE_MARKERS = [
-    "一句话说清：它解决什么问题",
-    "如 Transformer encoder / GNN",
-    "之前的方法卡在哪里？",
-    "用几段话讲清最关键的一两个想法",
-    "用 ASCII 图画出从输入到输出的数据流",
-    "[关键模块或设计]",
-    "[训练方式]",
-    "论文最值得记住的发现是什么？",
-    "本模型沿用了它的 ……",
-    "已知的局限、适用场景",
-]
+def template_markers() -> list[str]:
+    """模板里的占位文字（提示语、占位标题、示例表格行）；出现在 done 笔记里说明没填完。"""
+    out = []
+    for t in (TEMPLATE, TEMPLATE_ZH):
+        body = re.sub(r"<!--.*?-->", "", parse_note(t).body, flags=re.S)
+        for ln in body.splitlines():
+            ln = ln.strip()
+            if not ln or ln.startswith(("```", "|---")) or ln.startswith("# "):
+                continue
+            if ln.startswith("#") and "[" not in ln:
+                continue
+            if ln.startswith("|") and not re.search(r"e\.g\. |\| 如 |parameters ·|参数量 ·", ln):
+                continue
+            out.append(ln)
+    return out
 
 
 def empty_sections(body: str) -> list[str]:
@@ -190,6 +194,7 @@ class Note:
     id: str
     fm: dict[str, str]
     body: str
+    zh: str | None = None   # 中文版正文
 
 
 def parse_note(p: Path) -> Note:
@@ -204,8 +209,19 @@ def parse_note(p: Path) -> Note:
     return Note(p.stem, fm, text[m.end():] if m else text)
 
 
-def scan_notes() -> list[Note]:
-    return [parse_note(p) for p in sorted(NOTES.glob("*.md")) if p.name != TEMPLATE.name]
+def scan_notes() -> tuple[list[Note], list[str]]:
+    """返回 (笔记, 没有对应英文版的中文文件)。"""
+    notes = [parse_note(p) for p in sorted(NOTES.glob("*.md"))
+             if not p.name.startswith("_") and not p.name.endswith(".zh.md")]
+    ids = {n.id: n for n in notes}
+    orphans = []
+    for p in sorted(NOTES.glob("[!_]*.zh.md")):
+        nid = p.name[:-len(".zh.md")]
+        if nid in ids:
+            ids[nid].zh = parse_note(p).body
+        else:
+            orphans.append(p.name)
+    return notes, orphans
 
 
 def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, str]]]:
@@ -213,9 +229,11 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
     evo = json.loads(EVO_FILE.read_text(encoding="utf-8"))
     entries = parse_upstream()
     nodes = match_nodes(evo, entries)
-    notes = scan_notes()
+    notes, orphans = scan_notes()
     by_name = {n.name: n for n in nodes}
+    markers = template_markers()
     problems = [(f"节点 {n.name}", p) for n in nodes for p in n.problems]
+    problems += [(f"notes/{o}", "没有对应的英文版") for o in orphans]
     for nt in notes:
         where = f"notes/{nt.id}.md"
         node = by_name.get(nt.fm.get("node", ""))
@@ -226,13 +244,23 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
             problems.append((where, f"节点 {node.name} 已有笔记 notes/{node.note.id}.md"))
             continue
         node.note = nt
-        if nt.fm.get("status") == "done":
-            left = [m for m in TEMPLATE_MARKERS if m in nt.body]
+        if nt.fm.get("status") != "done":
+            continue
+        if nt.zh is None:
+            problems.append((where, f"status 为 done 但缺少中文版 notes/{nt.id}.zh.md"))
+        for path, body in ((where, nt.body), (f"notes/{nt.id}.zh.md", nt.zh)):
+            if body is None:
+                continue
+            left = [m for m in markers if m in body]
             if left:
-                problems.append((where, f"status 为 done 但存在模板残留: {left[:3]}"))
-            empty = empty_sections(nt.body)
+                problems.append((path, f"存在模板占位文字: {left[:2]}"))
+            empty = empty_sections(body)
             if empty:
-                problems.append((where, f"status 为 done 但有空章节: {empty[:4]}"))
+                problems.append((path, f"有空章节: {empty[:4]}"))
+        if nt.zh is not None:
+            h_en, h_zh = (len(re.findall(r"^## ", b, re.M)) for b in (nt.body, nt.zh))
+            if h_en != h_zh:
+                problems.append((where, f"中英文一级章节数不一致（英文 {h_en}，中文 {h_zh}）"))
     sha = tree_sha(evo)
     if sha and sha != evo.get("source_sha256"):
         problems.insert(0, ("evo_tree.json", "上游 figs/evo_tree.png 已变化：请对照新图更新 scripts/evo_tree.json，"
@@ -264,7 +292,7 @@ def build_catalog(evo: dict, nodes: list[Node]) -> dict:
     return {
         "upstream": {"url": UPSTREAM_URL, "commit": upstream_commit()},
         "evo": {k: evo[k] for k in ("viewBox", "axis", "branches", "modalities")} | {"nodes": out},
-        "notes": [{"id": n.note.id, "node": n.name, "status": n.note.fm.get("status", ""),
+        "notes": [{"id": n.note.id, "node": n.name, "zh": n.note.zh is not None, "status": n.note.fm.get("status", ""),
                    "code": n.note.fm.get("code_url", ""), "filled": n.note.fm.get("filled", "")}
                   for n in nodes if n.note],
     }
@@ -334,13 +362,13 @@ def cmd_new(a) -> int:
     if node.note:
         sys.exit(f"❌ 节点 {node.name} 已有笔记 notes/{node.note.id}.md")
     nid = a.id or re.sub(r"[^a-z0-9]+", "-", node.name.lower()).strip("-")
-    dest = NOTES / f"{nid}.md"
-    if dest.exists():
-        sys.exit(f"❌ {dest.relative_to(ROOT)} 已存在，请用 --id 换一个")
+    dest, dest_zh = NOTES / f"{nid}.md", NOTES / f"{nid}.zh.md"
+    if dest.exists() or dest_zh.exists():
+        sys.exit(f"❌ notes/{nid}.md 或 .zh.md 已存在，请用 --id 换一个")
     text = TEMPLATE.read_text(encoding="utf-8")
-    text = text.replace("node:", f"node: {node.name}", 1).replace("[模型名称]", node.name)
-    dest.write_text(text, encoding="utf-8")
-    print(f"✅ 写入 {dest.relative_to(ROOT)}（{node.name} · {evo['modalities'][node.raw['mod']]['en']}）")
+    dest.write_text(text.replace("node:", f"node: {node.name}", 1).replace("[Model name]", node.name), encoding="utf-8")
+    dest_zh.write_text(TEMPLATE_ZH.read_text(encoding="utf-8").replace("[模型名称]", node.name), encoding="utf-8")
+    print(f"✅ 写入 notes/{nid}.md 与 notes/{nid}.zh.md（{node.name} · {evo['modalities'][node.raw['mod']]['en']}）")
     return cmd_sync(argparse.Namespace(check=False, accept_tree=False))
 
 

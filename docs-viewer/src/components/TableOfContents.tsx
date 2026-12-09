@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useReducer } from 'react'
+import { useLang } from '../lib/i18n'
 
 interface TocItem {
   id: string
@@ -65,6 +66,7 @@ export function TableOfContents({
   containerSelector = '.markdown-body',
 }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('')
+  const { t } = useLang()
   const [{ items }, dispatch] = useReducer(tocReducer, { items: [] })
   const observerRef = useRef<IntersectionObserver | null>(null)
 
@@ -114,7 +116,7 @@ export function TableOfContents({
 
   return (
     <nav className="toc">
-      <div className="toc-header">目录</div>
+      <div className="toc-header">{t.toc}</div>
       <ul className="toc-list">
         {items.map((item) => (
           <li
