@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: transformers-sc-omics-review
 title: Transformers in Single-Cell Omics: A Review and New Perspectives
-category: surveys
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41592-024-02353-z
 ---
 # Transformers in Single-Cell Omics: A Review and New Perspectives 学习笔记
 

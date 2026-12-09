@@ -1,42 +1,12 @@
-# 🧬 VirtualCell 笔记浏览器
+# 📗 notes
 
-> 单细胞基础模型 | 空间组学 | 世界模型 | 虚拟细胞 | 深度学习
+笔记目录与上游 [awesome-foundation-model-single-cell-papers](https://github.com/OmicsML/awesome-foundation-model-single-cell-papers) 的分类一一对应（映射见 [../scripts/taxonomy.json](../scripts/taxonomy.json)）：
 
-欢迎来到 VirtualCell 笔记浏览器！本站收录了单细胞基础模型、空间转录组学、遗传扰动预测、虚拟细胞等方向的**深度技术笔记**。
+```
+notes/<一级分类>/<二级分类>/<笔记 id>/README.md     # 如 scfm/unimodal-scrna/scgpt/
+notes/<一级分类>/<笔记 id>/README.md                # 无二级分类时，如 surveys/
+```
 
-**使用指南**：
-- 左侧边栏按分类浏览所有笔记
-- 总览页面的交互式路线图可追踪学习进度
-- 点击技术谱系或课题组卡片可快速跳转到对应笔记
-
----
-
-## 关于这个项目
-
-本项目旨在系统性地梳理单细胞组学 + 深度学习领域的核心论文，每篇笔记包含：
-- 模型架构的详细解析（含代码结构和伪代码）
-- 核心创新点分析
-- 预处理、Tokenization、训练流程的深入理解
-- 与同类模型的对比和延伸阅读
-
-所有笔记均基于对官方代码仓库的深入阅读和分析。
-
-
-## 📝 笔记状态
-
-每篇笔记文件头包含 frontmatter 标签：
-
-- `status: template` — 空白模板
-- `status: metadata` — 仅有论文元数据
-- `status: done` — 已撰写深度内容
-
-只有 `status: done` 的笔记会自动出现在侧边栏中。
-
-## 🔧 工具脚本
-
-| 脚本 | 用途 |
-|------|------|
-| `scripts/generate_note.py` | 从结构化数据生成完整笔记 |
-| `scripts/fill_repo_links.py` | 填充仓库链接和元数据 |
-| `scripts/sync_notes_config.py` | 自动发现笔记 + 模板残留检测 |
-| `scripts/copy_template.sh` | 初始化笔记模板 |
+- 新建笔记：`python scripts/new_note.py <模型名或关键词>`（自动选择目录，基于 [_template.md](_template.md)）
+- 修改后：`python scripts/sync.py`（更新网站数据与 [REPO_MAP.md](../REPO_MAP.md)，并检查问题）
+- frontmatter 约定见根目录 [README.md](../README.md#-写笔记)

@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: whole-slide-fm
 title: Prov-GigaPath / Whole-Slide Foundation Model
-category: pathology
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41586-024-07441-w
 code_url: https://github.com/prov-gigapath/prov-gigapath
 ---
 # Prov-GigaPath / Whole-Slide Foundation Model 学习笔记

@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: uni
 title: UNI
-category: pathology
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41591-024-02857-3
 code_url: https://github.com/mahmoodlab/UNI
 ---
 # UNI 学习笔记
@@ -31,7 +31,7 @@ code_url: https://github.com/mahmoodlab/UNI
 
 | 属性 | 描述 |
 |------|------|
-| **论文** | [UNI](https://www.nature.com/articles/s41591-024-02856-4) |
+| **论文** | [UNI](https://www.nature.com/articles/s41591-024-02857-3) |
 | **发布日期** | 2024 |
 | **出版** | Nature Medicine |
 | **架构** | ViT + 自监督学习（DINOv2风格） |

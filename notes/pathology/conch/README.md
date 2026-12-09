@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: conch
 title: CONCH
-category: pathology
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41591-024-02856-4
 code_url: https://github.com/mahmoodlab/CONCH
 ---
 # CONCH 学习笔记

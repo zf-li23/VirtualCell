@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: harnessing-fm-omics
 title: Harnessing the Deep Learning Power of Foundation Models in Single-Cell Omics
-category: surveys
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41580-024-00756-6
 ---
 # Harnessing the Deep Learning Power of Foundation Models in Single-Cell Omics 学习笔记
 

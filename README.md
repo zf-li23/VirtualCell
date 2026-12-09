@@ -1,6 +1,9 @@
-# 🧬 VirtualCell — 虚拟细胞大模型学习
+# 🧬 VirtualCell — 单细胞基础模型论文笔记
 
-> 单细胞基础模型 | 虚拟细胞 | 空间组学 | Python | conda env: `zf-li23` | ❌ 无 GPU
+> [OmicsML/awesome-foundation-model-single-cell-papers](https://github.com/OmicsML/awesome-foundation-model-single-cell-papers) 的配套中文学习文档
+>
+> 论文清单与分类**完全跟随上游**；本仓库为重点论文撰写深度笔记，并提供浏览网站。
+> Python · conda env: `zf-li23` · ❌ 无 GPU
 
 ---
 
@@ -8,88 +11,87 @@
 
 ```
 VirtualCell/
-├── README.md              ← 项目说明
-├── papers.md              # 论文清单（~180 篇，7 大分类）
-├── REPO_MAP.md            # 论文 ↔ GitHub 仓库映射（含验证状态）
-├── PLAN.md                # 笔记收集计划
-│
-├── notes/                 # 📗 论文笔记（7 大分类，~180 篇）
-│   ├── _template.md       #    笔记模板（含 frontmatter 标签）
-│   ├── fm/                #    单细胞基础模型（核心）
-│   ├── fm-llm/            #    FM + LLM
-│   ├── perturbation/      #    遗传扰动预测
-│   ├── virtual-cell/      #    虚拟细胞
-│   ├── benchmarks/        #    评估与 Benchmark
-│   ├── pathology/         #    病理基础模型
-│   └── surveys/           #    综述与展望
-│
-├── scripts/               # 🐍 工具脚本
-│   ├── generate_note.py   #    从结构化数据生成笔记
-│   ├── fill_repo_links.py #    填充仓库链接 + 元数据
-│   ├── sync_notes_config.py #  自动发现笔记 + 模板残留检测
-│   ├── copy_template.sh   #    模板初始化
-│   ├── benchmarks/        #    基准测试
-│   ├── tutorials/         #    教程
-│   └── utils/             #    工具函数
-│
-├── repos/                 # 第三方仓库（已 clone 31 个）
-├── data/                  # 公开数据集 (PBMC 3k 等)
-└── docs-viewer/           # 🖥️ 笔记浏览器 (React + Vite)
-
-当前状态：**26 篇深度笔记** | 31 个已克隆仓库 | 自动部署 GitHub Pages
+├── awesome-foundation-model-single-cell-papers/  # 上游论文清单（git submodule，唯一权威来源）
+├── notes/                 # 📗 笔记，目录结构 = 上游分类
+│   ├── _template.md       #    笔记模板
+│   ├── scfm/              #    Single-Cell Foundation Models
+│   │   ├── unimodal-scrna/geneformer/README.md
+│   │   ├── unimodal-scatac/  multimodal-perturbation/  multimodal-spatial/
+│   │   └── multimodal-omics/  llm-based/  applications/
+│   ├── perturbation/      #    models/ atlases/ benchmarks/
+│   ├── virtual-cell/      #    perspectives/ models/
+│   ├── datasets/          #    atlases/ multimodal/ formats/
+│   ├── benchmarks/        #    evaluations/ privacy/
+│   ├── infra/             #    platforms/ agents/ agent-benchmarks/ lab-in-the-loop/
+│   ├── surveys/  pathology/  bulk/
+├── scripts/
+│   ├── taxonomy.json      #    上游标题 ↔ 本地目录 ↔ 中文名 映射
+│   ├── vclib.py           #    公共库：解析上游清单、扫描/匹配笔记
+│   ├── sync.py            #    生成前端数据 + REPO_MAP.md + 校验
+│   └── new_note.py        #    为上游论文创建笔记（自动放到对应分类）
+├── REPO_MAP.md            # 笔记 ↔ 论文 ↔ 代码仓库（自动生成）
+├── PLAN.md                # 笔记撰写计划
+├── docs-viewer/           # 🖥️ 浏览网站 (React + Vite)，GitHub Pages 自动部署
+├── repos/                 # 第三方代码仓库（不入库）
+└── data/ publications/    # 数据集 / 论文 PDF（不入库）
 ```
 
----
+分类对照（与上游 README 的 `##`/`###`/`####` 标题一一对应，见 [scripts/taxonomy.json](scripts/taxonomy.json)）：
 
-## 📊 笔记进度
-
-| 状态 | 数量 | 含义 |
-|------|:----:|------|
-| `✅ done` | **26** | 已撰写深度内容（含完整架构、创新分析、代码速览） |
-| `🔶 metadata` | **24** | 仅有论文元数据（标题/年份/期刊等） |
-| `⬜ template` | **128** | 空白模板，等待填写 |
-
-### 已完成的 26 篇笔记一览
-
-| 分类 | 笔记 | 
-|------|------|
-| **FM (16)** | Geneformer, scGPT, scFoundation, scBERT, scPoli, scPRINT, Nicheformer, Novae, UCE, SATURN, LangCell, GeneCompass, EpiAgent, Visual-Omics FM, xTrimoGene, scLong, CellFM |
-| **FM+LLM (4)** | Cell2Sentence, CELLama, CASSIA, scChat |
-| **Perturbation (3)** | Tahoe-100M/x1, STATE, PertAdapt |
-| **Virtual Cell (2)** | Virtual Cell Challenge, The Virtual Cell |
-| **Benchmark (1)** | Virtual Cell Challenge |
+| 上游分类 | 本地目录 |
+|---|---|
+| Single-Cell Foundation Models | `scfm/{unimodal-scrna, unimodal-scatac, multimodal-perturbation, multimodal-spatial, multimodal-omics, llm-based, applications}` |
+| Genetic Perturbation: Models, Atlases and Benchmarks | `perturbation/{models, atlases, benchmarks}` |
+| Virtual Cell, World Models and Digital Human | `virtual-cell/{perspectives, models}` |
+| Pretraining Datasets and Resources | `datasets/{atlases, multimodal, formats}` |
+| Benchmarks and Evaluation | `benchmarks/{evaluations, privacy}` |
+| Infrastructure, Platforms and AI Agents | `infra/{platforms, agents, agent-benchmarks, lab-in-the-loop}` |
+| Surveys and Perspectives | `surveys` |
+| Foundation Models for Pathology (related work) | `pathology` |
+| Foundation Models for Bulk Transcriptome | `bulk` |
 
 ---
 
-## 🏗️ 笔记系统
+## 🔗 同步上游
 
-### Frontmatter 标签
+```bash
+# 首次克隆本仓库后拉取 submodule
+git submodule update --init
 
-每篇笔记文件头包含 YAML frontmatter，用于自动发现和管理：
+# 拉取上游最新清单，重新生成前端数据并校验
+git submodule update --remote awesome-foundation-model-single-cell-papers
+python scripts/sync.py          # 上游若调整了某篇论文的分类，会提示；加 --fix 自动移动笔记
+git add -A && git commit -m "chore: bump upstream paper list"
+```
+
+`sync.py` 会报告：上游新增了 `taxonomy.json` 未覆盖的分类、笔记的论文在上游找不到（改链接/删除）、上游把论文换了分类、done 笔记残留模板文字。
+
+---
+
+## 📝 写笔记
+
+```bash
+python scripts/new_note.py scGPT                      # 按模型名/标题关键词在上游清单中查找并建笔记
+python scripts/new_note.py "virtual cell" --list      # 列出所有候选，再用 --pick N 选择
+python scripts/new_note.py --json data/x.json         # 从结构化 JSON 生成完整笔记（字段见 --example）
+python scripts/new_note.py --json data/x.json --section benchmarks/evaluations   # 上游未收录的论文
+```
+
+笔记 frontmatter：
 
 ```yaml
 ---
-status: done    # template | metadata | done
+id: scgpt                 # = 目录名，全站唯一
+title: scGPT
+status: done              # draft（撰写中）| done（已完成）
 filled: 2026-05-27
+paper: https://www.nature.com/articles/s41592-024-02201-0   # 与上游条目匹配的关键字段
+code_url: https://github.com/bowang-lab/scGPT
+upstream: false           # 仅当上游未收录该论文时添加
 ---
 ```
 
-### 撰写新笔记
-
-```bash
-# 1. 准备结构化数据 (JSON)
-# 2. 一条命令生成完整笔记（自动校验残留 + 更新前端配置）
-python scripts/generate_note.py data/note.json
-
-# 3. 构建验证
-cd docs-viewer && npm run build
-```
-
-### 模板残留检测
-
-```bash
-python scripts/sync_notes_config.py --validate
-```
+笔记通过 `paper` 链接与上游条目对应；笔记所在目录必须是该论文在上游的分类。
 
 ---
 
@@ -111,8 +113,8 @@ python scripts/sync_notes_config.py --validate
 
 ```
 第1步（1-2周）：读论文 + 写笔记
-  ├─ 浏览 REPO_MAP.md 了解可用仓库
-  └─ 用 generate_note.py 撰写笔记
+  ├─ 在网站上按上游分类浏览论文，挑选要精读的
+  └─ 用 scripts/new_note.py 建笔记
 
 第2步（2-3周）：跑代码
   ├─ scGPT → repos/scGPT/ 下跑通 Tutorial
@@ -212,4 +214,4 @@ BASE=/VirtualCell/ npm run build && npx vite preview  # 预览生产构建
 
 ---
 
-*有问题随时在工作区记录。最后更新：2026-05-18*
+*最后更新：2026-12-09*

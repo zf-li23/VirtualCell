@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: interpretation-perturbation-sc
 title: Interpretation, Extrapolation and Perturbation of Single Cells
-category: surveys
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41576-025-00920-4
 ---
 # Interpretation, Extrapolation and Perturbation of Single Cells 学习笔记
 

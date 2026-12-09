@@ -3,7 +3,10 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
 import 'highlight.js/styles/github-dark.css'
-import { resolveNoteId, isExternalLink, isAnchorLink } from '../lib/linkResolver'
+import { resolveNoteLink } from '../lib/catalog'
+
+const isExternalLink = (href: string) => /^https?:\/\//.test(href)
+const isAnchorLink = (href: string) => href.startsWith('#')
 
 interface MarkdownProps {
   content: string
@@ -132,7 +135,7 @@ export function Markdown({ content, onNavigate }: MarkdownProps) {
           }
 
           // 笔记间相对链接 → 调用 onNavigate
-          const noteId = resolveNoteId(href)
+          const noteId = resolveNoteLink(href)
           if (noteId && onNavigate) {
             return (
               <a

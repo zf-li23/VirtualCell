@@ -1,68 +1,92 @@
 import { labGroups, type LabGroup } from '../config/researchGroups'
 import { techLineage, type TechNode } from '../config/techLineage'
-import { roadmapRoutes } from '../config/roadmap'
-import { noteMetas, categories } from '../config/notes'
+import { entries, entriesBySection, notes, notesById, notesBySection, tree, upstream } from '../lib/catalog'
+import type { Route } from '../hooks/useRoute'
 import { LearningRoadmap } from './Roadmap'
 
 interface OverviewProps {
-  onNavigate: (id: string) => void
+  navigate: (r: Route) => void
 }
 
-/** 统计各分类的笔记数量 */
-function categoryCounts() {
-  const counts: Record<string, number> = {}
-  for (const meta of noteMetas) {
-    if (meta.id === 'overview') continue
-    counts[meta.category] = (counts[meta.category] || 0) + 1
-  }
-  return counts
-}
-
-
-
-export function Overview({ onNavigate }: OverviewProps) {
-  const counts = categoryCounts()
-  const total = Object.values(counts).reduce((a, b) => a + b, 0)
+export function Overview({ navigate }: OverviewProps) {
+  const onNavigate = (id: string) => navigate({ kind: 'note', id })
+  const linked = notes.filter((n) => n.entry != null).length
+  const done = notes.filter((n) => n.status === 'done').length
+  const coverage = ((linked / entries.length) * 100).toFixed(1)
 
   return (
     <div className="overview">
-      {/* ===== ① 统计总览卡 ===== */}
+      {/* ===== ① 统计总览 ===== */}
       <section className="overview-section">
-        <h2 className="overview-section-title">📊 统计总览</h2>
+        <p className="overview-section-desc">
+          本站是{' '}
+          <a href={upstream.url} target="_blank" rel="noopener noreferrer">
+            awesome-foundation-model-single-cell-papers
+          </a>{' '}
+          的配套学习笔记：论文清单与分类完全跟随上游
+          {upstream.commit && (
+            <>
+              （同步于 <code>{upstream.commit}</code>）
+            </>
+          )}
+          ，在其基础上为重点论文撰写中文深度笔记。
+        </p>
         <div className="stats-grid">
           <div className="stat-card">
-            <span className="stat-value">{total}</span>
-            <span className="stat-label">总计笔记</span>
+            <span className="stat-value">{entries.length}</span>
+            <span className="stat-label">上游论文</span>
           </div>
           <div className="stat-card">
-            <span className="stat-value">{categories.length}</span>
-            <span className="stat-label">分类数</span>
+            <span className="stat-value">{notes.length}</span>
+            <span className="stat-label">笔记（{done} 篇已完成）</span>
           </div>
           <div className="stat-card">
-            <span className="stat-value">{labGroups.length}</span>
-            <span className="stat-label">课题组</span>
+            <span className="stat-value">{coverage}%</span>
+            <span className="stat-label">笔记覆盖率</span>
           </div>
           <div className="stat-card">
-            <span className="stat-value">{techLineage.length}</span>
-            <span className="stat-label">技术谱系</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-value">{roadmapRoutes.length}</span>
-            <span className="stat-label">学习路线</span>
+            <span className="stat-value">{tree.length}</span>
+            <span className="stat-label">一级分类</span>
           </div>
         </div>
-        <div className="category-stats">
-          {categories.map((cat) => {
-            const count = counts[cat] || 0
-            if (count === 0) return null
+      </section>
+
+      {/* ===== 分类覆盖 ===== */}
+      <section className="overview-section">
+        <h2 className="overview-section-title">🗂️ 分类与笔记覆盖</h2>
+        <p className="overview-section-desc">分类结构与上游一致。数字为「笔记数 / 论文数」，点击进入该分类的论文列表。</p>
+        <div className="coverage-grid">
+          {tree.map((top) => {
+            const total = top.sections.reduce((a, s) => a + (entriesBySection.get(s.path)?.length ?? 0), 0)
+            const nn = top.sections.reduce((a, s) => a + (notesBySection.get(s.path)?.length ?? 0), 0)
             return (
-              <span key={cat} className="category-pill" onClick={() => {
-                const first = noteMetas.find((n) => n.category === cat)
-                if (first) onNavigate(first.id)
-              }}>
-                {cat}
-                <span className="category-pill-count">{count}</span>
-              </span>
+              <div key={top.slug} className="coverage-card">
+                <div className="coverage-card-header">
+                  <h4>{top.zh}</h4>
+                  <span className="coverage-count">
+                    {nn} / {total}
+                  </span>
+                </div>
+                <div className="coverage-card-en">{top.en}</div>
+                <div className="coverage-items">
+                  {top.sections.map((sec) => {
+                    const t = entriesBySection.get(sec.path)?.length ?? 0
+                    const n = notesBySection.get(sec.path)?.length ?? 0
+                    return (
+                      <button
+                        key={sec.path}
+                        className="category-pill"
+                        onClick={() => navigate({ kind: 'section', path: sec.path })}
+                      >
+                        {sec.path === top.slug ? '全部论文' : sec.zh}
+                        <span className="category-pill-count">
+                          {n} / {t}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
             )
           })}
         </div>
@@ -135,7 +159,7 @@ function LineageCard({ tree, onNavigate }: { tree: TechNode; onNavigate: (id: st
       </div>
       <div className="lineage-items">
         {tree.children?.map((child) => {
-          const noteId = child.noteId
+          const noteId = child.noteId && notesById.has(child.noteId) ? child.noteId : undefined
           return noteId ? (
             <button
               key={noteId}
@@ -167,7 +191,7 @@ function LabCard({ group, onNavigate }: { group: LabGroup; onNavigate: (id: stri
       <h4 className="lab-card-name">{group.name}</h4>
       <div className="lab-card-members">
         {group.members.map((id) => {
-          const meta = noteMetas.find((n) => n.id === id)
+          const meta = notesById.get(id)
           return meta ? (
             <button key={id} className="lab-member" onClick={() => onNavigate(id)}>
               {meta.title}

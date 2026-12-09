@@ -1,0 +1,3 @@
+[submodule "awesome-foundation-model-single-cell-papers"]
+	path = awesome-foundation-model-single-cell-papers
+	url = https://github.com/OmicsML/awesome-foundation-model-single-cell-papers.git

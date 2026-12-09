@@ -15,6 +15,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Check notes & generated catalog are in sync with upstream
+        working-directory: .
+        run: |
+          python3 scripts/sync.py --check
+          git diff --exit-code -- docs-viewer/src/generated REPO_MAP.md || {
+            echo "::error::catalog.json / REPO_MAP.md 未更新，请本地运行 python scripts/sync.py 后提交"; exit 1; }
 
       - uses: actions/setup-node@v4
         with:

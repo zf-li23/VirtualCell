@@ -1,43 +1,39 @@
-import type { LoadedNote } from '../hooks/useNotes'
-import { Overview } from './Overview'
+import { useEffect } from 'react'
+import type { NoteMeta } from '../lib/catalog'
+import type { Route } from '../hooks/useRoute'
+import { useNoteContent } from '../hooks/useNoteContent'
 import { Markdown } from './Markdown'
 import { TableOfContents } from './TableOfContents'
 import { FrontmatterCard } from './FrontmatterCard'
 
 interface NoteViewerProps {
-  note: LoadedNote | null
-  loading: boolean
-  error: string | null
-  onNavigate?: (id: string) => void
+  note: NoteMeta
+  navigate: (r: Route) => void
 }
 
-export function NoteViewer({ note, loading, error, onNavigate }: NoteViewerProps) {
+export function NoteViewer({ note, navigate }: NoteViewerProps) {
+  const { content, loading, error } = useNoteContent(note)
+
+  // 笔记加载完成后，若 URL 带 #anchor 则滚动到对应标题
+  useEffect(() => {
+    if (loading || error || !content) return
+    const hash = window.location.hash
+    if (hash.length <= 1) return
+    const id = decodeURIComponent(hash.slice(1))
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }, [loading, error, content])
+
   return (
-    <main className="main">
-      <header className="main-header">
-        <h2>{note?.title ?? '未选择'}</h2>
-        {note && <span className="badge">{note.category}</span>}
-      </header>
-      <div className={`content-with-toc ${note?.id === 'overview' ? 'overview-layout' : ''}`}>
-        <article className="markdown-body">
-          {loading && <div className="status">加载中...</div>}
-          {error && <div className="status error">{error}</div>}
-          {!loading && !error && note && (
-            <>
-              {note.id === 'overview' && onNavigate && <Overview onNavigate={onNavigate} />}
-              {note.id !== 'overview' && (
-                <>
-                  <FrontmatterCard frontmatter={note.frontmatter} />
-                  <Markdown content={note.content} onNavigate={onNavigate} />
-                </>
-              )}
-            </>
-          )}
-        </article>
-        {!loading && !error && note && note.id !== 'overview' && (
-          <TableOfContents key={note.id} />
+    <div className="content-with-toc">
+      <article className="markdown-body">
+        <FrontmatterCard note={note} navigate={navigate} />
+        {loading && <div className="status">加载中...</div>}
+        {error && <div className="status error">{error}</div>}
+        {!loading && !error && (
+          <Markdown content={content} onNavigate={(id) => navigate({ kind: 'note', id })} />
         )}
-      </div>
-    </main>
+      </article>
+      {!loading && !error && <TableOfContents key={note.id} />}
+    </div>
   )
 }

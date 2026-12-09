@@ -1,9 +1,9 @@
 ---
-status: done
-filled: 2026-05-28
 id: multimodal-fm-cell-biology
 title: Towards Multimodal Foundation Models in Molecular Cell Biology
-category: surveys
+status: done
+filled: 2026-05-28
+paper: https://www.nature.com/articles/s41586-025-08710-y#Abs1
 ---
 # Towards Multimodal Foundation Models in Molecular Cell Biology 学习笔记
 

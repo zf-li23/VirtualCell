@@ -1,5 +1,9 @@
 ---
-status: template
+id: 
+title: 
+status: draft
+paper: 
+code_url: 
 ---
 
 # [模型名称] 学习笔记

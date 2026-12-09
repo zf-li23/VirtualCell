@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sync": "python3 ../scripts/sync.py",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
