@@ -2,7 +2,7 @@
 
 > 本文件由 `python scripts/vc.py sync` 自动生成，请勿手动修改。
 
-演化树共 85 个节点：已完成 31，草稿 0，待写 54。
+演化树共 85 个节点：已完成 26，草稿 5，待写 54。
 
 ## LLM 增强 · scRNA-seq + 文本
 
@@ -17,7 +17,7 @@
 | ⬜ | CellWhisperer | [2025 Nature Biotechnology](https://www.nature.com/articles/s41587-025-02857-9) |  |
 | ⬜ | scMMGPT | [2026 KDD](https://doi.org/10.1145/3770855.3819031) |  |
 | ⬜ | C2S-Scale | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.04.14.648850) |  |
-| ✅ | [CellTok](notes/celltok.md) | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.10.22.684047v1) | [GitHub](https://github.com/sunnsset/CellTok) |
+| 📝 | [CellTok](notes/celltok.md) | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.10.22.684047v1) | [GitHub](https://github.com/sunnsset/CellTok) |
 | ⬜ | CellHermes | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.11.07.687322v1) |  |
 | ⬜ | RVQ-Alpha | [2026 bioRxiv](https://www.biorxiv.org/content/10.64898/2026.04.20.719773v1) |  |
 
@@ -75,7 +75,7 @@
 | ⬜ | HEIST | [2026 ICLR](https://openreview.net/forum?id=lK82jpa8jr) |  |
 | ⬜ | AIDO.Tissue | [2025 ICML Workshop](https://openreview.net/forum?id=ywMEiJyV0m) |  |
 | ⬜ | SpaFoundation | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.08.07.669202v1) |  |
-| ✅ | [OmniCell](notes/omnicell.md) | [2025 bioRxiv](https://www.biorxiv.org/content/10.64898/2025.12.29.696804v1) | [GitHub](https://github.com/BGIResearch/omnicell) |
+| 📝 | [OmniCell](notes/omnicell.md) | [2025 bioRxiv](https://www.biorxiv.org/content/10.64898/2025.12.29.696804v1) | [GitHub](https://github.com/BGIResearch/omnicell) |
 | ⬜ | STORM | [2026 arXiv](https://arxiv.org/abs/2604.03630) |  |
 | ⬜ | SQUALL | 上游未收录 |  |
 | ⬜ | xVERSE | [2026 bioRxiv](https://www.biorxiv.org/content/10.64898/2026.04.12.718016v1) |  |
@@ -106,7 +106,7 @@
 | ✅ | [CellPLM](notes/cellplm.md) | [2024 ICLR](https://openreview.net/forum?id=BKXvPDekud) | [GitHub](https://github.com/OmicsML/CellPLM) |
 | ✅ | [UCE](notes/uce.md) | [2026 Nature](https://www.nature.com/articles/s41586-026-10689-z) |  |
 | ✅ | [scMulan](notes/scmulan.md) | [2024 RECOMB](https://link.springer.com/chapter/10.1007/978-1-0716-3989-4_57) | [GitHub](https://github.com/SuperBianC/scMulan) |
-| ✅ | [CellFM](notes/cellfm.md) | [2025 Nature Communications](https://www.nature.com/articles/s41467-025-59926-5) | [GitHub](https://github.com/biomed-AI/CellFM) |
+| 📝 | [CellFM](notes/cellfm.md) | [2025 Nature Communications](https://www.nature.com/articles/s41467-025-59926-5) | [GitHub](https://github.com/biomed-AI/CellFM) |
 | ⬜ | Cell-GraphCompass | [2025 National Science Review](https://academic.oup.com/nsr/article/12/10/nwaf255/8172492) |  |
 | ✅ | [scPRINT](notes/scprint.md) | [2025 Nature Communications](https://www.nature.com/articles/s41467-025-58699-1) | [GitHub](https://github.com/jkobject/scPRINT) |
 | ⬜ | scCello | [2024 NeurIPS](https://neurips.cc/virtual/2024/poster/94537) |  |
@@ -115,10 +115,10 @@
 | ⬜ | AIDO.Cell | [2024 NeurIPS Workshop](https://openreview.net/forum?id=x9uqoYNUbZ) |  |
 | ⬜ | CancerFoundation | [2024 NeurIPS Workshop](https://openreview.net/forum?id=ofcL9aXxp6) |  |
 | ✅ | [scLong](notes/sclong.md) | [2026 Nature Communications](https://www.nature.com/articles/s41467-026-69102-y) | [GitHub](https://github.com/BaiDing1234/scLong) |
-| ✅ | [Tabula](notes/tabula.md) | [2025 NeurIPS](https://openreview.net/forum?id=Vk2sfKAdeu) |  |
+| 📝 | [Tabula](notes/tabula.md) | [2025 NeurIPS](https://openreview.net/forum?id=Vk2sfKAdeu) |  |
 | ⬜ | RegFormer | [2026 Nature Communications](https://www.nature.com/articles/s41467-026-72198-x) |  |
 | ⬜ | Teddy | [2025 ICML Workshop](https://openreview.net/forum?id=rNkmDLOl6x) |  |
-| ✅ | [TranscriptFormer](notes/transcriptformer.md) | [2025 Science](https://www.science.org/doi/10.1126/science.aec8514) | [GitHub](https://github.com/transcriptformer) |
+| 📝 | [TranscriptFormer](notes/transcriptformer.md) | [2025 Science](https://www.science.org/doi/10.1126/science.aec8514) | [GitHub](https://github.com/transcriptformer) |
 | ⬜ | scConcept | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.10.14.682419v1) |  |
 | ⬜ | PULSAR | [2025 bioRxiv](https://www.biorxiv.org/content/10.1101/2025.11.24.685470v1) |  |
 | ✅ | [scPRINT-2](notes/scprint-2.md) | [2025 bioRxiv](https://www.biorxiv.org/content/10.64898/2025.12.11.693702v1) | [GitHub](https://github.com/cantinilab/scPRINT-2) |

@@ -40,16 +40,35 @@ PLAN_OUT = ROOT / "PLAN.md"
 
 # 模板残留标记：出现在 done 笔记里说明没填完
 TEMPLATE_MARKERS = [
-    "一句话总结：这个模型的核心思想和技术路线",
-    "用 ASCII 艺术图展示整体流程",
-    "│Encoder  │  ← 组件名",
-    "[组件1 名称]",
-    "[组件2 名称]",
-    "### 3.1 [创新点1]",
-    "模型与 X 模型的核心区别是什么",
-    "笔记最后更新：YYYY-MM-DD",
-    "[相关论文1]",
+    "一句话说清：它解决什么问题",
+    "如 Transformer encoder / GNN",
+    "之前的方法卡在哪里？",
+    "用几段话讲清最关键的一两个想法",
+    "用 ASCII 图画出从输入到输出的数据流",
+    "[关键模块或设计]",
+    "[训练方式]",
+    "论文最值得记住的发现是什么？",
+    "本模型沿用了它的 ……",
+    "已知的局限、适用场景",
 ]
+
+
+def empty_sections(body: str) -> list[str]:
+    """返回没有正文的标题（## 或 ###）。"""
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    out, head, lines = [], None, []
+    for ln in body.splitlines() + ["## END"]:
+        m = re.match(r"^(#{2,3}) (.+)$", ln)
+        if m:
+            if head and not any(l.strip() and l.strip() != "---" for l in lines):
+                out.append(head)
+            head, lines = m.group(2).strip(), []
+        else:
+            lines.append(ln)
+    # 只有子标题、没有直接正文的一级标题不算空
+    subs = set(re.findall(r"^## (.+)$", body, re.M))
+    return [h for h in out if not (h in subs and re.search(r"^## " + re.escape(h) + r"\s*\n+###", body, re.M))]
+
 
 # ---------------------------------------------------------------- upstream
 
@@ -211,6 +230,9 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
             left = [m for m in TEMPLATE_MARKERS if m in nt.body]
             if left:
                 problems.append((where, f"status 为 done 但存在模板残留: {left[:3]}"))
+            empty = empty_sections(nt.body)
+            if empty:
+                problems.append((where, f"status 为 done 但有空章节: {empty[:4]}"))
     sha = tree_sha(evo)
     if sha and sha != evo.get("source_sha256"):
         problems.insert(0, ("evo_tree.json", "上游 figs/evo_tree.png 已变化：请对照新图更新 scripts/evo_tree.json，"
@@ -317,10 +339,6 @@ def cmd_new(a) -> int:
         sys.exit(f"❌ {dest.relative_to(ROOT)} 已存在，请用 --id 换一个")
     text = TEMPLATE.read_text(encoding="utf-8")
     text = text.replace("node:", f"node: {node.name}", 1).replace("[模型名称]", node.name)
-    if node.entry:
-        e = node.entry
-        text = (text.replace("[标题](链接)", f"[{e.title}]({e.url})")
-                .replace("| YYYY-MM |", f"| {e.year} |").replace("| 期刊/会议 |", f"| {e.venue} |"))
     dest.write_text(text, encoding="utf-8")
     print(f"✅ 写入 {dest.relative_to(ROOT)}（{node.name} · {evo['modalities'][node.raw['mod']]['en']}）")
     return cmd_sync(argparse.Namespace(check=False, accept_tree=False))

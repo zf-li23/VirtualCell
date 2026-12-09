@@ -1,6 +1,6 @@
 ---
 node: OmniCell
-status: done
+status: draft
 filled: 2026-05-28
 code_url: https://github.com/BGIResearch/omnicell
 ---

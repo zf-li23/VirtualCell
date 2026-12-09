@@ -22,10 +22,18 @@ docs-viewer/                                   网站（React + Vite），push �
 
 ```bash
 python scripts/vc.py todo            # 列出待写节点
-python scripts/vc.py new GenePT      # 创建 notes/genept.md（draft），论文信息自动填好
+python scripts/vc.py new GenePT      # 基于模板创建 notes/genept.md（draft）
 # 写完后把 frontmatter 的 status 改为 done，并补上 filled 日期和 code_url
 python scripts/vc.py sync            # 校验 + 更新 PLAN.md
 ```
+
+模板（`notes/_template.md`）有 6 个一级章节：问题与动机、核心思路、方法、实验与结论、相关工作、局限与思考。几点约定：
+
+- 论文、期刊、年份由网站从上游自动显示，正文不重复。
+- 以论文为主要信息来源，代码只在帮助理解方法时再读，不写文件路径和行号。
+- "方法"的子节按模型自定，没有内容的小节直接删掉。
+- "相关工作"只写有明显继承或对照关系的几篇。
+- 标成 `done` 的笔记不能有空章节或模板占位文字，`vc.py sync` 会检查。
 
 笔记 frontmatter：
 

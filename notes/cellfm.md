@@ -1,6 +1,6 @@
 ---
 node: CellFM
-status: done
+status: draft
 filled: 2026-05-27
 code_url: https://github.com/biomed-AI/CellFM
 ---
