@@ -613,8 +613,9 @@ def fetch_one(n: Node) -> dict:
                 abs_.write_text(abstract, encoding="utf-8")
             if not res["code"]:
                 res["code"] = res["found"] = find_code(n.name, hint)
-    if res["paper"]:
+    if res["paper"]:   # 有了全文，摘要与失败原因就没用了
         why_f.unlink(missing_ok=True)
+        abs_.unlink(missing_ok=True)
     else:
         why_f.write_text(res["why"], encoding="utf-8")
     if not res["code"] and txt.exists():
@@ -660,7 +661,10 @@ def cmd_fetch(a) -> int:
         why = why_f.read_text(encoding="utf-8") if why_f.exists() else "尚未运行 fetch"
         link = f"[{n.entry.year} {n.entry.venue}]({n.entry.url})" if n.entry else "—"
         lines.append(f"| {n.name} | `{nid}.pdf` | {why} | {link} |")
-    (CACHE / "MANUAL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if manual:
+        (CACHE / "MANUAL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    else:
+        (CACHE / "MANUAL.md").unlink(missing_ok=True)
     print(f"全部节点：论文全文 {len(nodes) - len(manual)} / {len(nodes)}"
           + (f"；{len(manual)} 篇需要手动下载，清单见 cache/MANUAL.md" if manual else ""))
     if any(r.get("found") for r in results):

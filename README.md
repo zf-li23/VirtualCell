@@ -44,7 +44,7 @@ python scripts/vc.py sync            # 校验 + 更新 PLAN.md
 - 论文全文存为 `cache/papers/<id>.txt`，来源可以是 arXiv、开放获取页面、Europe PMC，或你手动放进去的 PDF。
 - 代码浅克隆到 `cache/repos/<id>/`。
 
-bioRxiv 和付费墙后的论文无法自动下载，会列进 `cache/MANUAL.md`。在浏览器中下载 PDF，存为 `cache/papers/<id>.pdf`，再运行一次 `fetch`。论文里找到的代码仓库地址会自动写回 `evo_tree.json` 的 `code` 字段，网站据此显示代码链接。
+bioRxiv、OpenReview 和付费墙后的论文无法自动下载，会列进 `cache/MANUAL.md`。在浏览器中下载 PDF，存为 `cache/papers/<id>.pdf`，再运行一次 `fetch`。PDF 打不开时，可以把全文网页另存为 `<id>.html`，或把全文粘贴进 `<id>.txt`。全部到齐后清单会自动删除。论文里找到的代码仓库地址会自动写回 `evo_tree.json` 的 `code` 字段，网站据此显示代码链接。
 
 笔记 frontmatter：
 
