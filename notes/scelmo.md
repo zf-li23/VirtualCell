@@ -62,7 +62,7 @@ The main takeaway is breadth rather than a single headline number: a fixed LLM-d
 
 - **[GenePT](genept.md)**: the direct predecessor (shared co-author); scELMo treats GenePT-w as a special case (NCBI text + arithmetic average) and adds LLM-written descriptions, weighted averaging, cell-level embeddings and a fine-tuning framework.
 - **[CELLama](cellama.md)**: a contemporaneous text-embedding approach that instead turns each cell into a sentence and fine-tunes an open sentence-transformer, avoiding closed APIs.
-- **GEARS / CPA / CINEMA-OT**: existing perturbation models that scELMo augments rather than replaces; this plug-in use of LLM gene embeddings is the paper's distinctive contribution compared with GenePT.
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6) / [CPA](https://doi.org/10.15252/msb.202211517) / [CINEMA-OT](https://www.nature.com/articles/s41592-023-02040-5)**: existing perturbation models that scELMo augments rather than replaces; this plug-in use of LLM gene embeddings is the paper's distinctive contribution compared with GenePT.
 
 ## 6. Limitations and open questions
 

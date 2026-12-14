@@ -62,10 +62,10 @@ RNA 沿用 scGPT 的细胞内分箱，微调时先做 log1p 和高变基因筛�
 ## 5. 相关工作
 
 - **[scGPT](scgpt.md)**：RNA 编码器的架构、值分箱和初始权重都直接来自 scGPT，CAPTAIN 在此基础上加入了蛋白编码器和先验知识嵌入。
-- **GeneCompass**：先验知识基因嵌入（GRN、启动子、基因家族、共表达）的来源。
+- **[GeneCompass](genecompass.md)**：先验知识基因嵌入（GRN、启动子、基因家族、共表达）的来源。
 - **[scTranslator](sctranslator.md)**：预训练的 RNA→蛋白翻译模型，也是基线之一。scTranslator 在 bulk 加单细胞数据上预训练，可以解码任意蛋白 ID；CAPTAIN 固定一套整理过的表面蛋白词表，并在 420 万真实共测细胞上学习联合表示。
 - **[scLinguist](sclinguist.md)**：同期的 RNA→蛋白基础模型，先在非配对数据上分别预训练各模态；CAPTAIN 则只在配对数据上预训练，RNA 一侧借用 scGPT。
-- **totalVI / sciPENN / Seurat**：逐数据集或基于参考集的蛋白插补基线；CAPTAIN 借用了 sciPENN 的蛋白归一化。
+- **[totalVI](https://doi.org/10.1038/s41592-020-01050-x) / [sciPENN](https://doi.org/10.1038/s42256-022-00545-w) / [Seurat v4](https://doi.org/10.1016/j.cell.2021.04.048)**：逐数据集或基于参考集的蛋白插补基线；CAPTAIN 借用了 sciPENN 的蛋白归一化。
 
 ## 6. 局限与思考
 

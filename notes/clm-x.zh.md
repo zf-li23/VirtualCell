@@ -69,8 +69,8 @@ RNA 沿用 scGPT：对每个细胞的非零计数做等频分箱，使数值含�
 - **[CLM-Access](clm-access.md)**：同一课题组。CLM-X 原样复用其 280 万细胞的 ATAC 语料和 patch token 化，在此基础上加入 RNA 分支和融合专家。
 - **[scGPT](scgpt.md)**：RNA token 化（基因 token + 细胞内分箱）的来源，也是批次校正、注释和扰动任务的基线。
 - **[SCARF](scarf.md)**：主要对照。SCARF 用两个编码器，在 270 万真实配对细胞上以对比损失对齐；CLM-X 用一个共享注意力的编码器做生成式交叉条件掩码，主要依靠非配对语料，配对数据较少。
-- **scCLIP**：提供了配对预训练数据和最初的 patch 思路，是对比式 RNA–ATAC 模型的前身。
-- **BEiT-3**：CLM-X 把这个视觉–语言架构（多路 Transformer + 掩码数据建模）搬到了组学上。
+- **[scCLIP](https://openreview.net/pdf?id=KMtM5ZHxct)**：提供了配对预训练数据和最初的 patch 思路，是对比式 RNA–ATAC 模型的前身。
+- **[BEiT-3](https://doi.org/10.1109/CVPR52729.2023.01838)**：CLM-X 把这个视觉–语言架构（多路 Transformer + 掩码数据建模）搬到了组学上。
 
 ## 6. 局限与思考
 

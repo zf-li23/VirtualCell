@@ -72,7 +72,7 @@ Decoder：在全部 19,264 个位置上做 Performer（层数 / 头数 / 维度�
 ## 5. 相关工作
 
 - **[scBERT](scbert.md)**：直接对照对象。xTrimoGene 保留了在全部基因上做掩码重建的做法，但把"对所有 token 跑 Performer"换成稀疏编码，把整数分箱换成 auto-discretization。
-- **MAE**：非对称 encoder-decoder 的灵感来源；由于稀疏性让零值占绝对多数（这点不同于图像 patch），xTrimoGene 增加了零值/非零值有偏掩码。
+- **[MAE](https://doi.org/10.1109/CVPR52688.2022.01553)**：非对称 encoder-decoder 的灵感来源；由于稀疏性让零值占绝对多数（这点不同于图像 patch），xTrimoGene 增加了零值/非零值有偏掩码。
 - **[Exceiver](exceiver.md)**：更早的模型，同样把零表达基因排除在注意力之外并回归被掩码的值，但用的是 Perceiver IO 而不是非对称 Transformer。
 - **[scFoundation](scfoundation.md)**：同一团队的后续工作，复用了这套架构（代码已并入其仓库），在约 5,000 万细胞上进行了 read-depth-aware 预训练，规模扩大到约 1 亿参数。
 

@@ -74,7 +74,7 @@ Cautions: the zero-shot clustering comparison uses a single dataset; annotation 
 
 - **[scGPT](scgpt.md)**: the main gene-as-token contrast. CellPLM keeps a masked-reconstruction objective but moves attention from genes within a cell to cells within a sample, and gains large speed-ups because a cell is one token.
 - **[Geneformer](geneformer.md)**: another gene-token baseline (rank-based); used in the zero-shot and speed comparisons.
-- **scVI**: source of the batch-aware decoder idea and the VAE framing; CellPLM replaces its isotropic prior with a Gaussian mixture.
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)**: source of the batch-aware decoder idea and the VAE framing; CellPLM replaces its isotropic prior with a Gaussian mixture.
 - **[Nicheformer](nicheformer.md)**: a later model that also pretrains jointly on dissociated and spatial data, but keeps genes as tokens within each cell, the opposite choice for bringing in tissue context.
 
 ## 6. Limitations and open questions

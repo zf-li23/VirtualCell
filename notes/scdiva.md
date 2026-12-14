@@ -76,7 +76,7 @@ Cautions: the pretraining corpus is proprietary and the training code is not rel
 - **[scGPT](scgpt.md)**: the autoregressive-style generative model whose imposed gene order ScDiVa argues against; scGPT's iterative confidence-ordered generation is in fact close to masked diffusion, and ScDiVa makes the diffusion view explicit and adds identity prediction.
 - **[Geneformer](geneformer.md)**: rank-based token modelling; ScDiVa keeps identity prediction but adds value regression and replaces pure expression ranking with entropy-normalised ranking.
 - **[GeneMamba](genemamba.md)** and **[CellFM](cellfm.md)**: the strongest recent baselines in the reconstruction, integration and annotation tables.
-- **scDiffusion**: a continuous Gaussian diffusion model for single-cell generation, the contrast motivating discrete absorbing-state diffusion.
+- **[scDiffusion](https://doi.org/10.1093/bioinformatics/btae518)**: a continuous Gaussian diffusion model for single-cell generation, the contrast motivating discrete absorbing-state diffusion.
 
 ## 6. Limitations and open questions
 

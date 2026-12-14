@@ -64,7 +64,7 @@ The memorable finding is that a modest backbone (T5-base) with a Q-Former input 
 - **[Cell2Sentence](cell2sentence.md)**: the main text-only baseline; InstructCell argues gene-name sentences lose lowly expressed genes and numeric precision, and replaces them with a dedicated cell encoder and decoder.
 - **[CellWhisperer](cellwhisperer.md)**: also inserts cell embeddings into a language model as soft tokens, but uses a frozen pretrained transcriptome encoder and only reads cells; InstructCell trains its encoder from scratch and can also generate cells.
 - **[scMMGPT](scmmgpt.md)**: a later model that similarly couples a cell model and a text model in both directions (cell-to-text and text-to-cell), but builds on pretrained single-cell and language models.
-- **BLIP-2 (Q-Former) and scVI (ZINB VAE)**: the two components reused for cell input and output.
+- **[BLIP-2 (Q-Former)](https://arxiv.org/abs/2301.12597) / [scVI (ZINB VAE)](https://doi.org/10.1038/s41592-018-0229-2)**: the two components reused for cell input and output.
 
 ## 6. Limitations and open questions
 

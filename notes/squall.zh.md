@@ -72,7 +72,7 @@ MoME Transformer：浅层 [共享注意力 + 图像 FFN | 基因 FFN]
 - **[STPath](stpath.md)**：主要的零样本 H&E→ST 对比模型；STPath 在冻结 Gigapath 之上用切片级 spot Transformer 回归 log 表达，SQUALL 则在子 spot 分辨率上自学图像编码器、以二值为目标，在新的 Visium、Visium HD 队列和聚类上都胜出。
 - **[STORM](storm.md)**：同样采用模态专家混合的融合设计和多模态掩码目标，但 STORM 融合的是现成 spot 编码器的嵌入、窗口为 5×5 spot，SQUALL 直接在网格级的像素和基因向量上工作。
 - **[OmiCLIP](omiclip.md)**：对比学习路线；它基于检索的表达预测和嵌入在这里始终是较弱的基线。
-- **ROSIE / GigaTIME**：H&E→蛋白模型；在匹配的 marker 上 SQUALL 一致性相当或更好，同时覆盖的基因多得多。
+- **[ROSIE](https://doi.org/10.1038/s41467-025-62346-0) / [GigaTIME](https://doi.org/10.1016/j.cell.2025.11.016)**：H&E→蛋白模型；在匹配的 marker 上 SQUALL 一致性相当或更好，同时覆盖的基因多得多。
 
 ## 6. 局限与思考
 

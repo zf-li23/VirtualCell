@@ -75,7 +75,7 @@ token 维度 d 取 8、16 或 32，每个细胞的 embedding 为 800 到 3,200 �
 - **[Tabula](tabula.md)**：同样把单细胞数据看作表格，但只在细胞内的基因之间做注意力。Stack 的表格块借鉴 TabPFN、TabICL，在细胞内和细胞间都做注意力。
 - **[PULSAR](pulsar.md)**：同样以细胞为 token、在样本层面建模，但它在冻结的 UCE 之上把集合压缩成供体 embedding；Stack 从计数端到端学习，并保留每个细胞的输出。
 - **[UCE](uce.md)** / **[TranscriptFormer](transcriptformer.md)**：逐细胞独立嵌入的基线，Stack 在探针任务上胜过它们；不过 Stack 没有跨物种的基因表示。
-- **scVI**：Stack 的 decoder 借用了 scVI 的负二项生成过程，但隐空间是高维且依赖上下文的。
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)**：Stack 的 decoder 借用了 scVI 的负二项生成过程，但隐空间是高维且依赖上下文的。
 
 ## 6. 局限与思考
 

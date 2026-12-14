@@ -78,7 +78,7 @@ The most distinctive contribution is region-level output: contextualised embeddi
 - **[EpiAgent](epiagent.md)**: the main baseline. Both map cells onto a fixed region vocabulary, but EpiAgent orders tokens by TF-IDF, uses rank embeddings and a far larger model. Atacformer uses an unordered set, no positions, and ELECTRA pretraining, and is reported to be faster with comparable visual integration.
 - **[ChromFound](chromfound.md)**: the opposite design. It has no vocabulary, uses coordinate embeddings and continuous values, and covers the whole genome with Mamba. Atacformer argues for discrete tokens to gain interpretability at region level.
 - **[Geneformer](geneformer.md)**: the RNA encoder in CRAFT. Atacformer adopts its rank-free counterpart for chromatin and joins the two CLIP-style.
-- **scEmbed / region2vec** (same group): Word2Vec-style region embeddings that Atacformer extends with a contextual Transformer.
+- **[scEmbed](https://doi.org/10.1093/nargab/lqae073) / [region2vec](https://doi.org/10.1093/bioinformatics/btab439)** (same group): Word2Vec-style region embeddings that Atacformer extends with a contextual Transformer.
 
 ## 6. Limitations and open questions
 

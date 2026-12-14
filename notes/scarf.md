@@ -70,12 +70,12 @@ The point to remember is the corpus and the two-tower design: uniform reprocessi
 
 ## 5. Related work
 
-- **GeneCompass**: SCARF adopts its rank-based RNA tokenisation (normalise by corpus-wide gene medians).
+- **[GeneCompass](genecompass.md)**: SCARF adopts its rank-based RNA tokenisation (normalise by corpus-wide gene medians).
 - **[scGPT](scgpt.md), [scFoundation](scfoundation.md)**: RNA-only foundation models used as baselines. SCARF's claim is that adding ATAC in a jointly pretrained model improves cell representations.
 - **[EpiAgent](epiagent.md)**: SCARF's ATAC input (binarised peaks over a fixed reference, TF-IDF weighted) resembles EpiAgent's cell-sentence preprocessing, but SCARF pretrains ATAC jointly with paired RNA.
 - **[EpiFoundation](epifoundation.md)**: also uses paired multiome data, but only as supervision (ATAC → binary gene expression). SCARF encodes both modalities and aligns them symmetrically.
 - **[CLM-X](clm-x.md)**: a contemporaneous RNA + ATAC foundation model aimed at the same paired-multiome setting.
-- **scGLUE / uniPort**: per-dataset integration methods that SCARF aims to replace with a pretrained, transferable model.
+- **[scGLUE](https://doi.org/10.1038/s41587-022-01284-4) / [uniPort](https://doi.org/10.1038/s41467-022-35094-8)**: per-dataset integration methods that SCARF aims to replace with a pretrained, transferable model.
 
 ## 6. Limitations and open questions
 

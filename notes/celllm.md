@@ -67,7 +67,7 @@ The key lesson is that adding a properly synchronised contrastive objective to m
 ## 5. Related work
 
 - **[scBERT](scbert.md)**: CellLM keeps its Performer backbone, binned expression tokens and masked prediction, but drops zero genes, swaps gene2vec for PPI-graph embeddings, and adds contrastive and tumour/normal objectives.
-- **SimCSE / MoCo**: CellLM borrows SimCSE's dropout positives; MoCo is the ablation baseline whose asynchronous encoders it argues against.
+- **[SimCSE](https://doi.org/10.18653/v1/2021.emnlp-main.552) / [MoCo](https://doi.org/10.1109/CVPR42600.2020.00975)**: CellLM borrows SimCSE's dropout positives; MoCo is the ablation baseline whose asynchronous encoders it argues against.
 - **[Exceiver](exceiver.md)**: another BERT-style predecessor cited as sharing the anisotropy problem.
 - **[xTrimoGene](xtrimogene.md)**: contemporaneous answer to the same cost problem of long sparse inputs, via an asymmetric encoder-decoder rather than dropping zeros and using Performer.
 

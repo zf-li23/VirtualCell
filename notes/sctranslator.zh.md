@@ -85,7 +85,7 @@ RNA 和蛋白计数都在细胞内做 min–max 缩放，范围 [1e-8, 1]，以�
 ## 5. 相关工作
 
 - **[scBERT](scbert.md)**：同一团队的工作；scTranslator 沿用了它的 Performer 注意力和基于基因身份的嵌入来处理长基因序列，但把分类头换成蛋白解码器，基因嵌入也从头学习，而不是用 gene2vec。
-- **cTP-net 与 sciPENN**：scTranslator 主要对比的 RNA→蛋白专用方法，都在固定面板上逐数据集训练，这正是 GPE 设计要绕开的限制。
+- **[cTP-net](https://doi.org/10.1038/s41467-020-14391-0) / [sciPENN](https://doi.org/10.1038/s42256-022-00545-w)**：scTranslator 主要对比的 RNA→蛋白专用方法，都在固定面板上逐数据集训练，这正是 GPE 设计要绕开的限制。
 - **[scLinguist](sclinguist.md)**：后来同样以"翻译"为思路的 RNA→蛋白基础模型，把 scTranslator 当作前身和基线。
 - **[scGPT](scgpt.md)、[scFoundation](scfoundation.md)**：在单一模态内做掩码建模的转录组基础模型；scTranslator 则直接以有监督的跨模态目标端到端训练。
 

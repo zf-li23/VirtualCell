@@ -70,7 +70,7 @@ The idea worth remembering is that a subquadratic, convolution-based sequence mo
 
 ## 5. Related work
 
-- **Hyena / HyenaDNA**: scHyena reuses the operator and code; its changes are bidirectional filters, a linear value adaptor and gene embeddings.
+- **[Hyena](https://arxiv.org/abs/2302.10866) / [HyenaDNA](https://arxiv.org/abs/2306.15794)**: scHyena reuses the operator and code; its changes are bidirectional filters, a linear value adaptor and gene embeddings.
 - **[scBERT](scbert.md)**: the main foundation-model baseline; both keep all genes, but scBERT bins values and uses Performer, which scHyena argues loses information.
 - **[GeneMamba](genemamba.md)** and **[scLong](sclong.md)**: later models pursuing long gene sequences through other means (a state-space model and a dual-encoder Performer design, respectively).
 - **[xTrimoGene](xtrimogene.md)**: a different way around the length problem, encoding only non-zero genes and decoding the full length with a light Performer.

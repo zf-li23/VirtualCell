@@ -88,7 +88,7 @@ The finding most worth remembering is the pairing of rank value encoding with in
 
 ## 5. Related work
 
-- **BERT**: Geneformer adapts masked language modelling, with genes as tokens and rank as position.
+- **[BERT](https://doi.org/10.18653/v1/N19-1423)**: Geneformer adapts masked language modelling, with genes as tokens and rank as position.
 - **[scBERT](scbert.md)**: contemporaneous model that keeps binned values for all genes with Performer attention, aimed at annotation; Geneformer discards values, relies on rank and corpus-level normalisation, and targets network biology.
 - **[tGPT](tgpt.md)**: also tokenises cells as ranked gene lists, but ranks raw expression and predicts the next gene autoregressively.
 - **[GeneCompass](genecompass.md)**: builds on rank-style encoding and adds expression values, prior-knowledge embeddings and mouse data.

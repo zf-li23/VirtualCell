@@ -66,7 +66,7 @@
 
 - **[GeneCompass](genecompass.md)**：同一研究生态、同一预训练语料系列（scCompass）。GeneCompass 把先验知识作为 token 级 embedding 加进 Transformer，Cell-GraphCompass 则把知识变成图，在 Transformer 前加了 GNN。
 - **[scGPT](scgpt.md)**：直接基线。本模型基本沿用了它的数值分箱、掩码表达预训练和 decoder 设计，主要改动是加入图结构前端。
-- **GEARS**：同样用 GNN 做扰动预测，但它用共表达和 GO 构建所有细胞共享的基因图；Cell-GraphCompass 为每个细胞单独构图，节点随表达而变，并且经过预训练。
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6)**：同样用 GNN 做扰动预测，但它用共表达和 GO 构建所有细胞共享的基因图；Cell-GraphCompass 为每个细胞单独构图，节点随表达而变，并且经过预训练。
 - **[UCE](uce.md)** / **[TranscriptFormer](transcriptformer.md)**：在先验知识上走相反的路线，只通过基因的蛋白序列 embedding 引入先验，不使用人工整理的相互作用图。
 
 ## 6. 局限与思考

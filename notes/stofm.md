@@ -82,11 +82,11 @@ The clearest message is that the gains are largest in cross-slice settings and t
 
 ## 5. Related work
 
-- **Geneformer**: provides the cell encoder and its masked gene modelling objective; SToFM adapts it to spatial data and stacks a spatial model on top.
-- **CellPLM**: the closest predecessor, which injects coordinates via positional embeddings into a cell-level transformer; SToFM replaces this with SE(2)-invariant pair biases and adds the macro-scale virtual cells.
+- **[Geneformer](geneformer.md)**: provides the cell encoder and its masked gene modelling objective; SToFM adapts it to spatial data and stacks a spatial model on top.
+- **[CellPLM](cellplm.md)**: the closest predecessor, which injects coordinates via positional embeddings into a cell-level transformer; SToFM replaces this with SE(2)-invariant pair biases and adds the macro-scale virtual cells.
 - **[Nicheformer](nicheformer.md)**: pretrained on spatial cells but without coordinates; SToFM includes it as a baseline and cites its corpus as the previous largest.
 - **[scGPT-spatial](scgpt-spatial.md)**: a contemporaneous alternative that keeps one single-cell transformer and uses neighbours only through the loss, rather than attending over a whole neighbourhood with explicit geometry.
-- **Uni-Mol**: the source of the SE(3)/SE(2) transformer with pairwise-distance attention bias and the distance-denoising idea.
+- **[Uni-Mol](https://openreview.net/forum?id=6K2RM6wVqKu)**: the source of the SE(3)/SE(2) transformer with pairwise-distance attention bias and the distance-denoising idea.
 
 ## 6. Limitations and open questions
 

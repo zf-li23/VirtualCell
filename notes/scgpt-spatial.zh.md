@@ -68,7 +68,7 @@ SpatialHuman30M 主要来自 10x Genomics 与 Vizgen 公开数据、CELLxGENE �
 - **[scGPT](scgpt.md)**：母模型；scGPT-spatial 复用其架构、权重、词表、分箱及 GEP/GEPC 目标，新增 MoE 解码器、modality 嵌入和 inter-spot 目标。
 - **[Nicheformer](nicheformer.md)**：同样在空间数据上训练且不编码坐标，也加入了技术 token，但用排序 token + MLM，预训练中完全不利用邻域；scGPT-spatial 则把邻居用作训练信号。
 - **[Novae](novae.md)**：用图网络显式建模邻域，输出 niche 级表示；scGPT-spatial 保留单细胞 Transformer，只让邻居通过损失函数参与。
-- **Tangram**：scGPT-spatial 在去卷积与插补中嵌入其中的映射框架。
+- **[Tangram](https://doi.org/10.1038/s41592-021-01264-7)**：scGPT-spatial 在去卷积与插补中嵌入其中的映射框架。
 
 ## 6. 局限与思考
 

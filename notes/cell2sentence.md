@@ -62,7 +62,7 @@ The lasting finding is that rank order alone carries enough information for an u
 - **[C2S-Scale](c2s-scale.md)**: the direct successor from the same group; keeps cell sentences but scales to Gemma-2 / Pythia models up to 27B parameters, a much larger multi-task corpus and reinforcement learning.
 - **[CELLama](cellama.md)**: also writes cells as sorted gene lists, but feeds them to a sentence-embedding model to get cell embeddings rather than training a generative LLM.
 - **[InstructCell](instructcell.md)**: shares the goal of talking to cells in natural language, but encodes expression with a dedicated cell encoder/decoder attached to a T5 backbone instead of serialising genes as words.
-- **Geneformer**: the rank-value encoding of genes is the same intuition (order genes by expression), but Geneformer uses a gene-ID vocabulary and a BERT-style model trained from scratch, without any natural language.
+- **[Geneformer](geneformer.md)**: the rank-value encoding of genes is the same intuition (order genes by expression), but Geneformer uses a gene-ID vocabulary and a BERT-style model trained from scratch, without any natural language.
 
 ## 6. Limitations and open questions
 

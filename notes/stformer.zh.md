@@ -63,8 +63,8 @@ niche 配体基因（986 个配体）──> 独立的符号 + 数值嵌入
 
 ## 5. 相关工作
 
-- **scFoundation**：stFormer 借用其基因词表和符号/数值编码器，也是唯一的基线；stFormer 在其上加入 niche 交叉注意力和针对 Visium 的偏置。
-- **cell2location**：提供带偏置交叉注意力所依赖的细胞类型比例和表达谱。
+- **[scFoundation](scfoundation.md)**：stFormer 借用其基因词表和符号/数值编码器，也是唯一的基线；stFormer 在其上加入 niche 交叉注意力和针对 Visium 的偏置。
+- **[cell2location](https://doi.org/10.1038/s41587-021-01139-4)**：提供带偏置交叉注意力所依赖的细胞类型比例和表达谱。
 - **[Nicheformer](nicheformer.md)**：同样在空间数据上预训练，但不输入任何邻居信息；stFormer 以邻居的配体表达为条件。
 - **[AIDO.Tissue](aido-tissue.md)** 与 **[OmniCell](omnicell.md)**：把邻居细胞的所有基因放进同一条自注意力序列；stFormer 通过交叉注意力把邻居通道限制为配体，更省算力、更可解释，但忽略了非配体的邻居信号。
 - **[scGPT-spatial](scgpt-spatial.md)**：利用 Visium 规模 spot 数据的另一种方式，保留 spot 作为单位而不做去卷积。

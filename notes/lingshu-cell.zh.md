@@ -60,7 +60,7 @@ UMI 计数（18,080 个基因）─► 量化 q(x) ∈ {0..279, OVF} ─► toke
 - **[scGPT](scgpt.md)**：同样是在分箱表达上做掩码 token 的 Transformer，但目的是学表示，token 集合也有限。Lingshu-Cell 把掩码目标当作真正的扩散过程，作用于全部基因，词表保留了计数信息。
 - **[TranscriptFormer](transcriptformer.md)**：另一个生成式细胞模型，对（基因, 计数）做自回归。Lingshu-Cell 用无序的掩码扩散，避免强加基因顺序。
 - **[STACK](stack.md)**：同期另一条扰动模拟路线，通过细胞集合的上下文 prompt，加上在细胞维度上类似掩码扩散的后训练来实现；Lingshu-Cell 则在单个细胞的基因维度上扩散，并以显式 token 为条件。
-- **scDiffusion / scVI**：连续空间的生成式基线，正是它们促使作者转向离散空间。
+- **[scDiffusion](https://doi.org/10.1093/bioinformatics/btae518) / [scVI](https://doi.org/10.1038/s41592-018-0229-2)**：连续空间的生成式基线，正是它们促使作者转向离散空间。
 
 ## 6. 局限与思考
 

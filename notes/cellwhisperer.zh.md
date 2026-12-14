@@ -64,7 +64,7 @@ GEO：722,425 个 ARCHS4 人类转录组，过滤后剩 705,430 个（去掉基�
 - **[LangCell](langcell.md)**：最接近的单细胞 CLIP 类工作（Geneformer + PubMedBERT，对比与匹配损失，CELLxGENE 细胞配本体文本）；CellWhisperer 的不同在于使用 GEO bulk 数据和 LLM 整理的描述、以伪 bulk 训练，并额外接了对话模型。
 - **[Cell2Sentence](cell2sentence.md)** / **[C2S-Scale](c2s-scale.md)**：把基因名文本直接喂给 LLM 的另一条路线；作者指出这需要对每个细胞跑一次昂贵的 LLM，而 CellWhisperer 用廉价的嵌入模型就能给数百万细胞打分。
 - **[InstructCell](instructcell.md)** 和 **[scMMGPT](scmmgpt.md)**：同样把细胞编码器与语言模型相连，用于指令跟随和生成；CellWhisperer 的对话模型只"读"细胞（软 token），不生成表达谱。
-- **CLIP / LiT / LLaVA**：嵌入与对话两部分几乎直接复用的视觉-语言方案。
+- **[CLIP](https://arxiv.org/abs/2103.00020) / [LiT](https://doi.org/10.1109/CVPR52688.2022.01759) / [LLaVA](https://arxiv.org/abs/2304.08485)**：嵌入与对话两部分几乎直接复用的视觉-语言方案。
 
 ## 6. 局限与思考
 

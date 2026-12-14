@@ -72,7 +72,7 @@ The useful takeaway is the diagnosis of why spatial foundation models underperfo
 - **[OmiCLIP](omiclip.md)**: also fuses H&E and transcriptomics, but contrastively at spot level and without spatial coordinates; its image embeddings are the strongest competitor on unseen prostate tissue, while its embeddings elsewhere tend to cluster contiguous patches.
 - **[scGPT](scgpt.md)**: used frozen as the expression encoder; SpatialFusion inherits its batch robustness and biases.
 - **[Novae](novae.md)**: closest in spirit, a graph-based spatial foundation model for domain inference; SpatialFusion adds histology and pathway supervision and uses frozen upstream encoders instead of training its own.
-- **NicheCompass / BANKSY**: the specialist niche methods it is designed to match without per-dataset training.
+- **[NicheCompass](https://www.nature.com/articles/s41588-025-02120-6) / [BANKSY](https://doi.org/10.1038/s41588-024-01664-3)**: the specialist niche methods it is designed to match without per-dataset training.
 - **[STORM](storm.md)**: a contemporaneous H&E+ST fusion model with a similar "frozen spot encoders + small spatial fusion" structure, but trained with masked modelling over 5×5 spot windows at much larger scale and aimed at expression prediction and outcomes rather than niche discovery.
 
 ## 6. Limitations and open questions

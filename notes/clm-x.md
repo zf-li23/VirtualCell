@@ -76,8 +76,8 @@ The idea to keep is cross-conditional masked reconstruction on a multiway backbo
 - **[CLM-Access](clm-access.md)**: same group. CLM-X reuses its 2.8M-cell ATAC corpus and its patch tokenisation unchanged, and adds an RNA branch and a fusion expert on top.
 - **[scGPT](scgpt.md)**: source of the RNA tokenisation (gene tokens + per-cell value bins) and a baseline for batch correction, annotation and perturbation.
 - **[SCARF](scarf.md)**: the main contrast. SCARF uses two encoders aligned by contrastive loss on 2.7M real paired cells. CLM-X uses one shared-attention encoder with generative cross-conditional masking, and leans on unpaired corpora plus a smaller paired set.
-- **scCLIP**: provides the paired pretraining data and the original patch idea, and is a contrastive RNA–ATAC predecessor.
-- **BEiT-3**: the vision–language architecture (multiway Transformer + masked data modelling) that CLM-X transfers to omics.
+- **[scCLIP](https://openreview.net/pdf?id=KMtM5ZHxct)**: provides the paired pretraining data and the original patch idea, and is a contrastive RNA–ATAC predecessor.
+- **[BEiT-3](https://doi.org/10.1109/CVPR52729.2023.01838)**: the vision–language architecture (multiway Transformer + masked data modelling) that CLM-X transfers to omics.
 
 ## 6. Limitations and open questions
 

@@ -89,8 +89,8 @@ What to remember: scBERT is the first widely cited demonstration that a single-c
 
 ## 5. Related work
 
-- **BERT / Performer**: scBERT transplants BERT's masked-token pretraining and fine-tuning, using Performer's linear attention to afford full-length gene sequences.
-- **gene2vec**: supplies the gene identity embeddings that replace positional encoding.
+- **[BERT](https://doi.org/10.18653/v1/N19-1423) / [Performer](https://arxiv.org/abs/2009.14794)**: scBERT transplants BERT's masked-token pretraining and fine-tuning, using Performer's linear attention to afford full-length gene sequences.
+- **[gene2vec](https://doi.org/10.1186/s12864-018-5370-x)**: supplies the gene identity embeddings that replace positional encoding.
 - **[Geneformer](geneformer.md)**: a contemporaneous alternative that drops absolute expression values in favour of rank-ordered gene tokens and a much larger corpus (Genecorpus-30M), aiming at general transfer rather than annotation alone.
 - **[xTrimoGene](xtrimogene.md)** and **[scFoundation](scfoundation.md)**: keep scBERT's "all genes, value-aware" input but skip attention over zero-expressed genes with an asymmetric encoder-decoder, which is how they scale far beyond scBERT.
 - **[scHyena](schyena.md)**: also refuses to drop genes, but replaces Performer with Hyena long convolutions.

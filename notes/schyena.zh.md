@@ -64,7 +64,7 @@ token_i = Linear(C_i) + GeneEmb_i        （分类时前置 [CLS]）
 
 ## 5. 相关工作
 
-- **Hyena / HyenaDNA**：scHyena 复用了这个算子和代码，改动在于双向滤波器、线性表达值 adaptor 和基因嵌入。
+- **[Hyena](https://arxiv.org/abs/2302.10866) / [HyenaDNA](https://arxiv.org/abs/2306.15794)**：scHyena 复用了这个算子和代码，改动在于双向滤波器、线性表达值 adaptor 和基因嵌入。
 - **[scBERT](scbert.md)**：主要的基础模型基线；两者都保留全部基因，但 scBERT 对表达值分箱并使用 Performer，scHyena 认为这会丢失信息。
 - **[GeneMamba](genemamba.md)** 与 **[scLong](sclong.md)**：后来同样追求长基因序列的模型，分别采用状态空间模型和双 encoder 的 Performer 设计。
 - **[xTrimoGene](xtrimogene.md)**：绕开长度问题的另一种方式，只编码非零基因，再用轻量 Performer 解码全长。

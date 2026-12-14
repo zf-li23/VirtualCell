@@ -62,7 +62,7 @@
 
 ## 5. 相关工作
 
-- **scVI / gimVI**：直接的前身；xVERSE 保留了"编码器 + 计数似然"的设计（用 Poisson 而非负二项），加入了感知 panel 的汇聚、对抗性批次去除和泛组织预训练，并在合成上与 scVI、在插补上与 gimVI 对比。
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2) / [gimVI](https://arxiv.org/abs/1905.02269)**：直接的前身；xVERSE 保留了"编码器 + 计数似然"的设计（用 Poisson 而非负二项），加入了感知 panel 的汇聚、对抗性批次去除和泛组织预训练，并在合成上与 scVI、在插补上与 gimVI 对比。
 - **[scGPT](scgpt.md)**、**[Geneformer](geneformer.md)**、**[Nicheformer](nicheformer.md)**：xVERSE 所反对的 Transformer 基础模型路线，在零样本 ASW 上被超过；其中 Nicheformer 与它最接近，同样混合了解离数据和成像空间数据。
 - **[SpatialFusion](spatialfusion.md)**：同属空间转录组场景，但在微环境层面结合 H&E 建模；xVERSE 不用空间坐标和组织学，每个细胞独立建模。
 

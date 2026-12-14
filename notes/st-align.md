@@ -63,8 +63,8 @@ The ablation is informative: removing the cross-scale loss drops ARI from 0.340 
 
 ## 5. Related work
 
-- **CLIP / PLIP**: the contrastive image–text frameworks ST-Align builds on and compares against (retrained on the same data); ST-Align adds niche-scale views and a cross-scale loss.
-- **UNI and [scGPT](scgpt.md)**: used as pretrained encoders for niche images and spot expression respectively, rather than trained from scratch.
+- **[CLIP](https://arxiv.org/abs/2103.00020) / [PLIP](https://doi.org/10.1038/s41591-023-02504-3)**: the contrastive image–text frameworks ST-Align builds on and compares against (retrained on the same data); ST-Align adds niche-scale views and a cross-scale loss.
+- **[UNI](https://doi.org/10.1038/s41591-024-02857-3) / [scGPT](scgpt.md)**: used as pretrained encoders for niche images and spot expression respectively, rather than trained from scratch.
 - **[OmiCLIP](omiclip.md)**: another model on the tree that contrastively pairs histology with transcriptomics; ST-Align's distinguishing element is the explicit spot–niche hierarchy.
 - **[SpaFoundation](spafoundation.md)**: also targets histology for spatial transcriptomics, but pretrains an image-only encoder and adds expression only at fine-tuning, whereas ST-Align learns both modalities jointly.
 - **[Novae](novae.md)**: models neighbourhoods with a graph over many cells and only optionally adds image features; ST-Align's niche is a tiny fixed neighbourhood (K = 3) in a contrastive two-modality setting.

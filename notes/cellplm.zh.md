@@ -68,7 +68,7 @@ decoder 对每个细胞单独解码，因为组织语境已经编码进 z。它�
 
 - **[scGPT](scgpt.md)**：主要的"基因即 token"对照。CellPLM 保留掩码重建目标，但把注意力从细胞内的基因之间移到样本内的细胞之间；由于一个细胞只是一个 token，推理速度大幅提升。
 - **[Geneformer](geneformer.md)**：另一个基因 token 基线（基于排序），出现在零样本和速度对比中。
-- **scVI**：batch-aware decoder 和 VAE 框架的来源；CellPLM 把它的各向同性先验换成了高斯混合。
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)**：batch-aware decoder 和 VAE 框架的来源；CellPLM 把它的各向同性先验换成了高斯混合。
 - **[Nicheformer](nicheformer.md)**：后来的模型，同样在解离数据和空间数据上联合预训练，但仍以细胞内的基因为 token，在引入组织语境时做了相反的选择。
 
 ## 6. 局限与思考

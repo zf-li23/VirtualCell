@@ -83,8 +83,8 @@
 
 ## 5. 相关工作
 
-- **BERT / Performer**：scBERT 移植了 BERT 的掩码预训练与微调流程，并借助 Performer 的线性注意力处理全长基因序列。
-- **gene2vec**：提供替代位置编码的基因身份嵌入。
+- **[BERT](https://doi.org/10.18653/v1/N19-1423) / [Performer](https://arxiv.org/abs/2009.14794)**：scBERT 移植了 BERT 的掩码预训练与微调流程，并借助 Performer 的线性注意力处理全长基因序列。
+- **[gene2vec](https://doi.org/10.1186/s12864-018-5370-x)**：提供替代位置编码的基因身份嵌入。
 - **[Geneformer](geneformer.md)**：同期的另一条路线，放弃绝对表达值，改用按表达排序的基因 token 和大得多的语料（Genecorpus-30M），目标是通用迁移而不只是注释。
 - **[xTrimoGene](xtrimogene.md)** 与 **[scFoundation](scfoundation.md)**：沿用 scBERT"全部基因、保留表达值"的输入，但用非对称 encoder-decoder 跳过零表达基因上的注意力，从而把规模做到远超 scBERT。
 - **[scHyena](schyena.md)**：同样不丢基因，但用 Hyena 长卷积替换了 Performer。

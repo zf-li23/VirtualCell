@@ -61,7 +61,7 @@ Performer encoder（线性注意力）
 ## 5. 相关工作
 
 - **[scBERT](scbert.md)**：CellLM 保留了它的 Performer 骨架、分箱表达 token 和掩码预测，但去掉零值基因、用 PPI 图嵌入替换 gene2vec，并增加了对比学习和肿瘤/正常目标。
-- **SimCSE / MoCo**：CellLM 借用了 SimCSE 的 dropout 正样本；MoCo 是消融基线，作者认为其异步 encoder 有缺陷。
+- **[SimCSE](https://doi.org/10.18653/v1/2021.emnlp-main.552) / [MoCo](https://doi.org/10.1109/CVPR42600.2020.00975)**：CellLM 借用了 SimCSE 的 dropout 正样本；MoCo 是消融基线，作者认为其异步 encoder 有缺陷。
 - **[Exceiver](exceiver.md)**：另一个被认为同样存在各向异性问题的 BERT 式前作。
 - **[xTrimoGene](xtrimogene.md)**：同期针对长而稀疏输入计算成本问题的另一种方案，用非对称 encoder-decoder，而不是丢掉零值再用 Performer。
 

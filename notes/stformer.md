@@ -69,8 +69,8 @@ The interesting contribution is the derivation that turns deconvolved spots into
 
 ## 5. Related work
 
-- **scFoundation**: stFormer borrows its gene vocabulary and symbol/value encoders and uses it as the sole baseline; stFormer adds niche cross-attention and Visium-specific biasing.
-- **cell2location**: supplies the cell-type proportions and expression profiles on which the biased cross-attention depends.
+- **[scFoundation](scfoundation.md)**: stFormer borrows its gene vocabulary and symbol/value encoders and uses it as the sole baseline; stFormer adds niche cross-attention and Visium-specific biasing.
+- **[cell2location](https://doi.org/10.1038/s41587-021-01139-4)**: supplies the cell-type proportions and expression profiles on which the biased cross-attention depends.
 - **[Nicheformer](nicheformer.md)**: also pretrains on spatial data but without any neighbour input; stFormer conditions each cell on neighbours' ligand expression.
 - **[AIDO.Tissue](aido-tissue.md)** and **[OmniCell](omnicell.md)**: put all genes of neighbouring cells into one self-attention sequence; stFormer restricts the neighbour channel to ligands via cross-attention, which is cheaper and more interpretable but ignores non-ligand neighbour signals.
 - **[scGPT-spatial](scgpt-spatial.md)**: an alternative way to use Visium-scale spot data, keeping spots as units rather than deconvolving them.

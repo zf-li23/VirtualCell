@@ -72,7 +72,7 @@ The result worth remembering is that a donor-level representation built on a fro
 
 - **[UCE](uce.md)**: PULSAR's cellular layer. PULSAR does not retrain UCE. It relies on UCE's batch-robust, species-agnostic cell space and adds the multicellular scale on top, from the same group.
 - **[SATURN](saturn.md)**: the earliest model in the same group's lineage of protein-embedding-based cell representations (SATURN → UCE → PULSAR), each moving one scale up.
-- **scPoli**: the main learned sample-embedding baseline, a conditional VAE with sample tokens. PULSAR's sample embedding comes from attention over cells, not from a learned per-sample condition vector, and needs no reference mapping step for new donors.
+- **[scPoli](https://www.nature.com/articles/s41592-023-02035-2)**: the main learned sample-embedding baseline, a conditional VAE with sample tokens. PULSAR's sample embedding comes from attention over cells, not from a learned per-sample condition vector, and needs no reference mapping step for new donors.
 - **[STATE](state.md)**: also a set-of-cells transformer, but used to model perturbation transitions between cell populations rather than to learn donor-level phenotype embeddings.
 - **[STACK](stack.md)**: also treats cell sets as context, but at the cell level, to produce context-aware cell embeddings and in-context generation.
 

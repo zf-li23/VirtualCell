@@ -70,7 +70,7 @@
 ## 5. 相关工作
 
 - **[GET](get.md)**：最接近的前身。两者都在长窗口内从染色质背景预测表达；GET 用 pseudobulk 细胞类型上经 motif 打分的 peak，PertFormer 用原始 DNA 加 bulk 预训练的元件嵌入，按单细胞、按基因建模，规模大约两个数量级。GET 是它在增强子–基因任务上的基线之一。
-- **Enformer / Borzoi**：覆盖相近窗口的序列到功能模型，但输入里没有细胞特异的可及性，因此无法在特定细胞中模拟表观或 TF 扰动。
+- **[Enformer](https://doi.org/10.1038/s41592-021-01252-x) / [Borzoi](https://doi.org/10.1038/s41588-024-02053-6)**：覆盖相近窗口的序列到功能模型，但输入里没有细胞特异的可及性，因此无法在特定细胞中模拟表观或 TF 扰动。
 - **[scGPT](scgpt.md)、[scFoundation](scfoundation.md)、[Geneformer](geneformer.md)**：扰动和重编程任务中的转录组基线。PertFormer 的论点是，基因 token 模型只学到基因之间的相关性，对零样本编辑几乎没有反应。
 - **[SCARF](scarf.md)** 等 RNA+ATAC 模型：同样使用配对 multiome 数据，但把整个细胞作为建模对象，而不是某个基因的顺式调控邻域。
 

@@ -65,8 +65,8 @@
 
 ## 5. 相关工作
 
-- **SAMap**：主要的跨物种基线。它用 BLASTP 序列相似度建基因图，SATURN 则用蛋白语言模型 embedding 取代序列比对，并让基因分组可学习。
-- **scVI**：SATURN 的预训练沿用其 ZINB 自编码器似然，只是在 encoder 前加了可学习的 macrogene 层。
+- **[SAMap](https://doi.org/10.7554/eLife.66747)**：主要的跨物种基线。它用 BLASTP 序列相似度建基因图，SATURN 则用蛋白语言模型 embedding 取代序列比对，并让基因分组可学习。
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)**：SATURN 的预训练沿用其 ZINB 自编码器似然，只是在 encoder 前加了可学习的 macrogene 层。
 - **[UCE](uce.md)**：同一团队的后续工作。它保留了用 ESM2 蛋白 embedding 表示基因的做法，但做成大规模预训练 Transformer，无需按任务训练、也不需要细胞标签，就能零样本嵌入任意物种的细胞。
 - **[TranscriptFormer](transcriptformer.md)**：同样借助 ESM-2 基因 embedding 覆盖多个物种，但它是在 12 个物种上预训练的生成式模型。
 

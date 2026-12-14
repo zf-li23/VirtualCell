@@ -70,7 +70,7 @@ h0 = emb_gene(g) + emb_value(v)      + [LAT] 锚点 token
 - **[scGPT](scgpt.md)**：ScDiVa 所反对的"强加基因顺序"的自回归式生成模型；其实 scGPT 按置信度迭代生成的方式已经接近掩码扩散，ScDiVa 把扩散视角明确化，并加入了身份预测。
 - **[Geneformer](geneformer.md)**：基于排序的 token 建模；ScDiVa 保留身份预测，但增加数值回归，并用熵归一化排序替代纯表达排序。
 - **[GeneMamba](genemamba.md)** 与 **[CellFM](cellfm.md)**：重建、整合和注释表中最强的新基线。
-- **scDiffusion**：用于单细胞生成的连续高斯扩散模型，是促使作者采用离散吸收态扩散的对照。
+- **[scDiffusion](https://doi.org/10.1093/bioinformatics/btae518)**：用于单细胞生成的连续高斯扩散模型，是促使作者采用离散吸收态扩散的对照。
 
 ## 6. 局限与思考
 

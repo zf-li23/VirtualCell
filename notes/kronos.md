@@ -73,8 +73,8 @@ The gap over RGB foundation models is large and consistent, which supports the c
 
 ## 5. Related work
 
-- **DINOv2 / UNI**: KRONOS reuses the DINOv2 training recipe and the pathology-scale pretraining approach of UNI, changing only the tokenizer and data to fit multiplex images.
-- **CA-MAE**: an earlier channel-agnostic ViT trained with masked autoencoding on cell-painting data; KRONOS differs by adding explicit marker encodings, using DINOv2 and training on tissue.
+- **[DINOv2](https://arxiv.org/abs/2304.07193) / [UNI](https://doi.org/10.1038/s41591-024-02857-3)**: KRONOS reuses the DINOv2 training recipe and the pathology-scale pretraining approach of UNI, changing only the tokenizer and data to fit multiplex images.
+- **[CA-MAE](https://doi.org/10.1109/CVPR52733.2024.01117)**: an earlier channel-agnostic ViT trained with masked autoencoding on cell-painting data; KRONOS differs by adding explicit marker encodings, using DINOv2 and training on tissue.
 - **[SQUALL](squall.md)**: works on H&E plus spatial transcriptomics rather than multiplex protein images, but faces the same heterogeneity problem (12 platforms, varying resolution) and solves it differently: by mapping every platform onto one image-aligned grid with a fixed gene vocabulary, instead of a panel-agnostic channel tokenizer.
 - **[STPath](stpath.md)** and **[OmiCLIP](omiclip.md)**: the H&E/transcriptomics counterparts; they link morphology to RNA, whereas KRONOS stays within one imaging modality.
 

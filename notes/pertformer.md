@@ -76,7 +76,7 @@ The idea worth keeping is that modelling expression as a function of the cis-reg
 ## 5. Related work
 
 - **[GET](get.md)**: the closest predecessor. Both predict expression from chromatin context over a long window. GET uses motif-scored peaks of pseudobulk cell types. PertFormer uses raw DNA plus bulk-pretrained element embeddings, works per single cell and per gene, and is about two orders of magnitude larger. GET is one of its enhancer–gene baselines.
-- **Enformer / Borzoi**: sequence-to-function models covering similar windows, but without cell-specific accessibility as input, so they cannot simulate epigenetic or TF perturbations in a given cell.
+- **[Enformer](https://doi.org/10.1038/s41592-021-01252-x) / [Borzoi](https://doi.org/10.1038/s41588-024-02053-6)**: sequence-to-function models covering similar windows, but without cell-specific accessibility as input, so they cannot simulate epigenetic or TF perturbations in a given cell.
 - **[scGPT](scgpt.md), [scFoundation](scfoundation.md), [Geneformer](geneformer.md)**: the transcriptomic baselines for perturbation and reprogramming. PertFormer's argument is that gene-token models only learn correlations among genes and barely respond to zero-shot edits.
 - **[SCARF](scarf.md)** and other RNA+ATAC models: also use paired multiome data, but model the cell as a whole rather than one gene's cis-regulatory neighbourhood.
 

@@ -82,9 +82,9 @@ The most useful takeaway is the use of SwAV's balanced assignments as a built-in
 
 ## 5. Related work
 
-- **SwAV**: the vision self-supervision method Novae adapts, replacing image crops with neighbouring subgraphs and adding slide-restricted prototypes for multi-tissue data.
-- **STAGATE, GraphST, SpaceFlow, SEDR**: per-dataset graph models for spatial domains; Novae's main benchmark targets, contrasted on panel flexibility, native batch correction and not needing external clustering.
-- **scGPT**: source of the initial gene embeddings that make the cell embedding panel-agnostic.
+- **[SwAV](https://arxiv.org/abs/2006.09882)**: the vision self-supervision method Novae adapts, replacing image crops with neighbouring subgraphs and adding slide-restricted prototypes for multi-tissue data.
+- **[STAGATE](https://doi.org/10.1038/s41467-022-29439-6), [GraphST](https://doi.org/10.1038/s41467-023-36796-3), [SpaceFlow](https://doi.org/10.1038/s41467-022-31739-w), [SEDR](https://doi.org/10.1186/s13073-024-01283-x)**: per-dataset graph models for spatial domains; Novae's main benchmark targets, contrasted on panel flexibility, native batch correction and not needing external clustering.
+- **[scGPT](scgpt.md)**: source of the initial gene embeddings that make the cell embedding panel-agnostic.
 - **[Nicheformer](nicheformer.md)**: a contemporaneous spatial foundation model with the opposite emphasis — a transformer on single-cell gene tokens without coordinates, versus Novae's graph model whose unit is the neighbourhood rather than the cell.
 
 ## 6. Limitations and open questions

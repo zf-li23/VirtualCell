@@ -58,7 +58,7 @@
 - **[Cell2Sentence](cell2sentence.md)**：主要的纯文本基线；InstructCell 认为基因名句子会丢掉低表达基因和数值精度，因而改用专门的细胞编码器和解码器。
 - **[CellWhisperer](cellwhisperer.md)**：同样把细胞嵌入作为软 token 插入语言模型，但用的是冻结的预训练转录组编码器，而且只"读"细胞；InstructCell 从头训练编码器，还能生成细胞。
 - **[scMMGPT](scmmgpt.md)**：之后的工作，同样把细胞模型与文本模型双向连接（细胞到文本、文本到细胞），但建立在预训练的单细胞模型和语言模型之上。
-- **BLIP-2（Q-Former）和 scVI（ZINB VAE）**：分别被用作细胞输入和输出的两个组件。
+- **[BLIP-2（Q-Former）](https://arxiv.org/abs/2301.12597)/ [scVI（ZINB VAE）](https://doi.org/10.1038/s41592-018-0229-2)**：分别被用作细胞输入和输出的两个组件。
 
 ## 6. 局限与思考
 

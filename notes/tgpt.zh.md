@@ -63,7 +63,7 @@ HCA、Human Cell Landscape、Tabula Muris 等单细胞图谱已经积累了数�
 
 ## 5. 相关工作
 
-- **GPT**：tGPT 直接把 GPT 的语言建模目标和 decoder 架构用在排序后的基因列表上。
+- **[GPT](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)**：tGPT 直接把 GPT 的语言建模目标和 decoder 架构用在排序后的基因列表上。
 - **[Geneformer](geneformer.md)**：最接近的工作，同样把细胞写成按排名排列的基因列表，但用的是 BERT 式 encoder 加掩码预测，并在排序前用每个基因在全语料中的中位数对表达做归一化。Geneformer 强调面向网络生物学的微调，tGPT 则依赖冻结特征。
 - **[scBERT](scbert.md)**：更早的掩码语言模型路线，保留全部基因和分箱表达值；tGPT 完全丢掉表达值，只保留高表达基因。
 - **[scGPT](scgpt.md)**：名字相似，但 scGPT 使用带表达值的基因 token 和掩码注意力生成目标，而不是在排名上做简单的下一个 token 预测。

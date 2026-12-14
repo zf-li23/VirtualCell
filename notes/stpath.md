@@ -75,8 +75,8 @@ The main takeaway is that a single pretrained slide-level model beats per-datase
 
 - **[OmiCLIP](omiclip.md)**: contrastive image–transcriptome alignment that predicts expression only by similarity-weighted retrieval; STPath instead regresses expression for the full gene vocabulary and can condition on measured spots.
 - **[KRONOS](kronos.md)**: the analogous move for spatial proteomics, but as an image-only encoder over multiplex marker channels rather than a cross-modal predictor.
-- **BLEEP / TRIPLEX**: image-to-ST predictors (contrastive retrieval and multi-resolution supervised) used as baselines; STPath reuses Gigapath features like them but adds pretraining across datasets.
-- **Gigapath / UNI**: pathology foundation models used as the frozen patch encoder and as baselines with a linear head.
+- **[BLEEP](https://arxiv.org/abs/2306.01859) / [TRIPLEX](https://doi.org/10.1109/CVPR52733.2024.01101)**: image-to-ST predictors (contrastive retrieval and multi-resolution supervised) used as baselines; STPath reuses Gigapath features like them but adds pretraining across datasets.
+- **[Gigapath](https://doi.org/10.1038/s41586-024-07441-w) / [UNI](https://doi.org/10.1038/s41591-024-02857-3)**: pathology foundation models used as the frozen patch encoder and as baselines with a linear head.
 
 ## 6. Limitations and open questions
 

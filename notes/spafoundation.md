@@ -63,9 +63,9 @@ The most useful observation is that a moderately sized, domain-matched self-supe
 
 ## 5. Related work
 
-- **iBOT / BEiT**: SpaFoundation's pretraining is iBOT applied to spatial transcriptomics histology; no architectural changes are described.
-- **UNI, CONCH, CHIEF**: general pathology foundation models that SpaFoundation positions itself against, but does not benchmark.
-- **HistoGene, His2ST, BLEEP, TRIPLEX, ST-Net**: task-specific histology-to-expression methods that form the main baselines.
+- **[iBOT](https://arxiv.org/abs/2111.07832) / [BEiT](https://arxiv.org/abs/2106.08254)**: SpaFoundation's pretraining is iBOT applied to spatial transcriptomics histology; no architectural changes are described.
+- **[UNI](https://doi.org/10.1038/s41591-024-02857-3), [CONCH](https://doi.org/10.1038/s41591-024-02856-4), [CHIEF](https://doi.org/10.1038/s41586-024-07894-z)**: general pathology foundation models that SpaFoundation positions itself against, but does not benchmark.
+- **[HistoGene](https://doi.org/10.1101/2021.11.28.470212), [His2ST](https://doi.org/10.1093/bib/bbac297), [BLEEP](https://arxiv.org/abs/2306.01859), [TRIPLEX](https://doi.org/10.1109/CVPR52733.2024.01101), [ST-Net](https://doi.org/10.1038/s41551-020-0578-x)**: task-specific histology-to-expression methods that form the main baselines.
 - **[OmiCLIP](omiclip.md)**: another model on the tree linking histology and spatial transcriptomics; it aligns images with expression during pretraining, whereas SpaFoundation pretrains on images only and adds expression at fine-tuning.
 - **[Novae](novae.md)**: uses a pathology foundation model (CONCH) as an optional add-on to an expression graph model; SpaFoundation goes the other way, making images the main input.
 

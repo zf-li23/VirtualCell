@@ -65,7 +65,7 @@ The idea worth keeping is that self-supervised objectives across data forms can 
 - **[GenePT](genept.md)**: CellHermes reuses GenePT's two cell embedding schemes (sentence embedding and expression-weighted gene average) but obtains embeddings from a fine-tuned open LLM's hidden states instead of a closed embedding API, and encodes gene symbols rather than NCBI summaries.
 - **[C2S-Scale](c2s-scale.md)**: the large-scale cell-sentence LLM used as a baseline; CellHermes uses the same ranked-gene text but about 0.1M cells and LoRA. (The paper describes C2S-Scale as trained from scratch, although C2S-Scale itself states it is initialised from Gemma-2 / Pythia.)
 - **[CellTok](celltok.md)**: the opposite design choice for feeding cells to an LLM, learned discrete cell tokens rather than gene-name text.
-- **GNN-as-language work (e.g. "natural language can emulate GNNs")**: inspires encoding graph neighbourhoods of different hop depths as text templates.
+- **[InstructGLM ("Language is All a Graph Needs")](https://arxiv.org/abs/2308.07134)** (GNN-as-language work, e.g. "natural language can emulate GNNs"): inspires encoding graph neighbourhoods of different hop depths as text templates.
 
 ## 6. Limitations and open questions
 

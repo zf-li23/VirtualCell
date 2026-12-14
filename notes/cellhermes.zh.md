@@ -59,7 +59,7 @@ BioGRID 物理 PPI ─ k 跳邻域（k ≤ 3）─► 关系陈述
 - **[GenePT](genept.md)**：CellHermes 沿用 GenePT 的两种细胞嵌入方案（句子嵌入和按表达加权的基因平均），但嵌入取自微调后开源 LLM 的隐状态而不是闭源嵌入 API，编码的是基因符号而不是 NCBI 摘要。
 - **[C2S-Scale](c2s-scale.md)**：作为基线的大规模细胞句子 LLM；CellHermes 用同样的排序基因文本，但只用约 10 万细胞和 LoRA。（论文称 C2S-Scale 是从头训练的，而 C2S-Scale 自己说明是由 Gemma-2 / Pythia 初始化。）
 - **[CellTok](celltok.md)**：把细胞喂给 LLM 的相反设计，用学习得到的离散细胞 token 而不是基因名文本。
-- **"用语言模拟 GNN" 类工作**：启发了把不同跳数的图邻域写成文本模板的做法。
+- **[InstructGLM（"Language is All a Graph Needs"）](https://arxiv.org/abs/2308.07134)**（"用语言模拟 GNN" 类工作）：启发了把不同跳数的图邻域写成文本模板的做法。
 
 ## 6. 局限与思考
 

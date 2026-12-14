@@ -72,7 +72,7 @@ The most distinctive contribution is the objective and architecture rather than 
 
 - **[scGPT](scgpt.md)**: the main contrast. GeneJepa replaces masked token reconstruction with latent prediction, drops gene ordering and expression binning, and is compared against scGPT on every task.
 - **[UCE](uce.md)**: another frozen-embedding baseline, used in the dose regression comparison.
-- **I-JEPA / V-JEPA and VICReg (vision)**: the direct methodological sources: the context-to-target latent prediction with an EMA teacher, and the variance-covariance regularizer against collapse.
+- **[I-JEPA](https://doi.org/10.1109/CVPR52729.2023.01499) / [VICReg (vision)](https://arxiv.org/abs/2105.04906)**: the direct methodological sources: the context-to-target latent prediction with an EMA teacher, and the variance-covariance regularizer against collapse.
 - **[STATE](state.md)** and **[Tahoe-x1](tahoe-x1.md)**: also pretrained on Tahoe-100M. STATE's SE module is likewise motivated by perturbation sensitivity but still reconstructs expression, and STATE models perturbations explicitly with a set-level transition model, whereas GeneJepa only offers embedding arithmetic for perturbations.
 
 ## 6. Limitations and open questions

@@ -91,7 +91,7 @@ What to remember: an ID-keyed encoder–decoder makes protein prediction panel-a
 ## 5. Related work
 
 - **[scBERT](scbert.md)**: from the same group; scTranslator reuses its Performer attention and identity-based gene embeddings for long gene sequences but replaces the classification head with a protein decoder and learns its gene embedding from scratch instead of using gene2vec.
-- **cTP-net and sciPENN**: the dedicated RNA→protein predictors scTranslator benchmarks against. They work on fixed panels per dataset, which is exactly what the GPE design avoids.
+- **[cTP-net](https://doi.org/10.1038/s41467-020-14391-0) / [sciPENN](https://doi.org/10.1038/s42256-022-00545-w)**: the dedicated RNA→protein predictors scTranslator benchmarks against. They work on fixed panels per dataset, which is exactly what the GPE design avoids.
 - **[scLinguist](sclinguist.md)**: a later RNA→protein foundation model in the same "translation" spirit that treats scTranslator as a predecessor and baseline.
 - **[scGPT](scgpt.md), [scFoundation](scfoundation.md)**: transcriptome foundation models trained by masked modelling within one modality; scTranslator is instead trained end to end on a supervised cross-modal objective.
 

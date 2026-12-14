@@ -72,7 +72,7 @@ The controlled same-data comparison and the ablations (removing the graph, remov
 
 - **[GeneCompass](genecompass.md)**: same research ecosystem and pretraining corpus family (scCompass). GeneCompass adds prior knowledge as token-level embeddings in a transformer; Cell-GraphCompass turns the knowledge into a graph and adds a GNN in front of the transformer.
 - **[scGPT](scgpt.md)**: a direct baseline whose value binning, masked-expression pretraining and decoder design the model largely follows. The main change is the graph front end.
-- **GEARS**: also a GNN for perturbation, but it builds a gene graph from co-expression and GO shared across all cells. Cell-GraphCompass builds a per-cell graph with expression-dependent nodes and is pretrained.
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6)**: also a GNN for perturbation, but it builds a gene graph from co-expression and GO shared across all cells. Cell-GraphCompass builds a per-cell graph with expression-dependent nodes and is pretrained.
 - **[UCE](uce.md)** / **[TranscriptFormer](transcriptformer.md)**: take the opposite approach to prior knowledge. They inject it only through protein-sequence embeddings of genes, not curated interaction graphs.
 
 ## 6. Limitations and open questions

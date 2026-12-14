@@ -62,8 +62,8 @@ The headline is that zero-shot LangCell matches or beats few-shot fine-tuned sin
 
 ## 5. Related work
 
-- **Geneformer**: provides the cell encoder initialisation and the rank-value encoding; LangCell adds contrastive and text-based objectives on top.
-- **BioTranslator**: the earlier text-to-single-cell model and the main baseline for cross-type retrieval; it lacks a pretrained cell encoder.
+- **[Geneformer](geneformer.md)**: provides the cell encoder initialisation and the rank-value encoding; LangCell adds contrastive and text-based objectives on top.
+- **[BioTranslator](https://doi.org/10.1038/s41467-023-36476-2)**: the earlier text-to-single-cell model and the main baseline for cross-type retrieval; it lacks a pretrained cell encoder.
 - **[CellWhisperer](cellwhisperer.md)**: the same CLIP-style idea (align a transcriptome encoder with a text encoder for zero-shot labelling and retrieval), but with Geneformer and BioBERT, LLM-curated descriptions of GEO samples and CELLxGENE clusters, and an added chat LLM.
 - **[scMMGPT](scmmgpt.md)** and **[InstructCell](instructcell.md)**: go beyond alignment to generation; LangCell itself notes it has no cell or text generation.
 

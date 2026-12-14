@@ -64,12 +64,12 @@ scRNA-seq + scATAC-seq 的整合工具（scGLUE、uniPort、Seurat、Harmony 等
 
 ## 5. 相关工作
 
-- **GeneCompass**：SCARF 采用了它基于排名的 RNA token 化（用全语料基因中位数归一化）。
+- **[GeneCompass](genecompass.md)**：SCARF 采用了它基于排名的 RNA token 化（用全语料基因中位数归一化）。
 - **[scGPT](scgpt.md)、[scFoundation](scfoundation.md)**：作为基线的纯 RNA 基础模型。SCARF 的主张是，在联合预训练的模型中加入 ATAC 能改善细胞表示。
 - **[EpiAgent](epiagent.md)**：SCARF 的 ATAC 输入（固定参考上二值化、TF-IDF 加权的 peak）与 EpiAgent 构造细胞句子时的预处理相近，但 SCARF 把 ATAC 与配对 RNA 一起预训练。
 - **[EpiFoundation](epifoundation.md)**：同样使用配对 multiome 数据，但只把 RNA 当作监督信号（ATAC → 二值基因表达）；SCARF 对两个模态都做编码，并对称地对齐。
 - **[CLM-X](clm-x.md)**：同期面向配对 multiome 场景的 RNA + ATAC 基础模型。
-- **scGLUE / uniPort**：逐数据集的整合方法，SCARF 想用预训练、可迁移的模型取代它们。
+- **[scGLUE](https://doi.org/10.1038/s41587-022-01284-4) / [uniPort](https://doi.org/10.1038/s41467-022-35094-8)**：逐数据集的整合方法，SCARF 想用预训练、可迁移的模型取代它们。
 
 ## 6. 局限与思考
 

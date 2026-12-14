@@ -84,9 +84,9 @@ Cautions: the validations are mostly pathway-level directional agreement against
 ## 5. Related work
 
 - **[Geneformer](geneformer.md)**: provides the rank-value tokenization and the knockout/overexpression-by-token-edit recipe. PerturbGen differs by applying the edit at a source state and propagating it to downstream states through an encoder-decoder, rather than reading the shift within one state.
-- **CellOracle**: GRN-based perturbation prediction from ATAC-derived networks, operating within individual states. The direct benchmark for the TF knockouts; PerturbGen is reported as better on DEG direction.
-- **Neural ODE, optimal transport and flow-matching trajectory models**: generate unseen time points but are built for unperturbed systems; they are the baselines for time-point prediction.
-- **[STATE](state.md), GEARS-style predictors**: learn from perturbation screens to predict responses in a single context; PerturbGen needs no perturbation labels but then cannot be trained or calibrated on measured perturbation outcomes.
+- **[CellOracle](https://doi.org/10.1038/s41586-022-05688-9)**: GRN-based perturbation prediction from ATAC-derived networks, operating within individual states. The direct benchmark for the TF knockouts; PerturbGen is reported as better on DEG direction.
+- **[PRESCIENT](https://doi.org/10.1038/s41467-021-23518-w) / [MIOFlow](https://arxiv.org/abs/2206.14928) / [OT-CFM](https://arxiv.org/abs/2302.00482)** (neural ODE, optimal transport and flow-matching trajectory models): generate unseen time points but are built for unperturbed systems; they are the baselines for time-point prediction.
+- **[STATE](state.md), [GEARS](https://www.nature.com/articles/s41587-023-01905-6)** and similar predictors: learn from perturbation screens to predict responses in a single context; PerturbGen needs no perturbation labels but then cannot be trained or calibrated on measured perturbation outcomes.
 
 ## 6. Limitations and open questions
 

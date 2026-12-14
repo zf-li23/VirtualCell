@@ -74,7 +74,7 @@ The most interesting piece is the inter-spot objective: a way to inject spatial 
 - **[scGPT](scgpt.md)**: the parent model; scGPT-spatial reuses its architecture, weights, vocabulary, binning and GEP/GEPC objectives, adding the MoE decoder, modality embedding and inter-spot objective.
 - **[Nicheformer](nicheformer.md)**: also trains on spatial data without encoding coordinates and also adds technology tokens, but uses rank tokens and MLM and does not use neighbourhoods at all in pretraining; scGPT-spatial uses neighbours as a training signal.
 - **[Novae](novae.md)**: models the neighbourhood explicitly with a graph network and outputs niche-level representations, whereas scGPT-spatial keeps a single-cell transformer and only lets neighbours enter through the loss.
-- **Tangram**: the mapping framework scGPT-spatial plugs its embeddings into for deconvolution and imputation.
+- **[Tangram](https://doi.org/10.1038/s41592-021-01264-7)**: the mapping framework scGPT-spatial plugs its embeddings into for deconvolution and imputation.
 
 ## 6. Limitations and open questions
 

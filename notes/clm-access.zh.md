@@ -66,7 +66,7 @@ scATAC-seq 有 10^5–10^6 个候选 cCRE，极度稀疏，取值近似二值，
 
 ## 5. 相关工作
 
-- **scCLIP**：技术上最接近的前身，同样把 peak 划分为 patch 区域输入 Transformer，但训练数据小得多。CLM-Access 把 patch 思路用到预训练规模的基础模型上，消融实验也用了 scCLIP 处理过的数据。
+- **[scCLIP](https://openreview.net/pdf?id=KMtM5ZHxct)**：技术上最接近的前身，同样把 peak 划分为 patch 区域输入 Transformer，但训练数据小得多。CLM-Access 把 patch 思路用到预训练规模的基础模型上，消融实验也用了 scCLIP 处理过的数据。
 - **[EpiAgent](epiagent.md) / [EpiFoundation](epifoundation.md)**：只把可及区域作为 token。CLM-Access 认为这样会丢信息（并报告这种输入训练不起来），转而通过 patch 保留全部 cCRE。
 - **[ChromFound](chromfound.md)**：同样输入全基因组，但每个 OCR 一个 token，靠 Mamba 处理长度。CLM-Access 则以 575 个 peak 为一个 token 来缩短序列，用区域级分辨率换来极小的模型。
 - **[CLM-X](clm-x.md)**：同一课题组的多模态后续工作，原样沿用 CLM-Access 的 280 万细胞语料和 patch token 化作为 ATAC 分支，再通过多路 Transformer 加入 scRNA-seq。

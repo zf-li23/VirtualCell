@@ -56,8 +56,8 @@ t ─► 文本编码器 g1（单模态，PubMedBERT 初始化）─► z_t
 
 ## 5. 相关工作
 
-- **Geneformer**：提供细胞编码器初始化和 rank-value 编码；LangCell 在其上增加对比学习与文本目标。
-- **BioTranslator**：更早的文本-单细胞模型，也是跨类型检索的主要基线；它没有预训练的细胞编码器。
+- **[Geneformer](geneformer.md)**：提供细胞编码器初始化和 rank-value 编码；LangCell 在其上增加对比学习与文本目标。
+- **[BioTranslator](https://doi.org/10.1038/s41467-023-36476-2)**：更早的文本-单细胞模型，也是跨类型检索的主要基线；它没有预训练的细胞编码器。
 - **[CellWhisperer](cellwhisperer.md)**：同样是 CLIP 式思路（对齐转录组编码器与文本编码器，用于零样本标注和检索），但使用 Geneformer 与 BioBERT，文本是 LLM 整理的 GEO 样本和 CELLxGENE 聚类描述，并额外接了对话 LLM。
 - **[scMMGPT](scmmgpt.md)** 和 **[InstructCell](instructcell.md)**：从对齐走向生成；LangCell 自己也承认不具备细胞或文本生成能力。
 

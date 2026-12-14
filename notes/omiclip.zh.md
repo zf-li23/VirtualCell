@@ -72,7 +72,7 @@ ST-bank 收集了带高分辨率 H&E 图像的 Visium 样本，覆盖健康组�
 - **[GenePT](genept.md)** 与 **[Cell2Sentence](cell2sentence.md)**：OmiCLIP 文本编码器所用的"把表达写成排序基因符号文本"的表示方式即来源于此。
 - **[Geneformer](geneformer.md)**、**[scGPT](scgpt.md)**、**[scFoundation](scfoundation.md)**：纯表达基础模型，在 Loki Decompose 中被当作可替换的嵌入基线，排名低于 OmiCLIP。
 - **[STPath](stpath.md)**：之后的组织学到 ST 模型，走生成式路线（为每个 spot 预测上万个基因的表达），正好回应了本文自述的"不是生成模型"这一局限。
-- **PLIP / CONCH**：图像–文字描述的对比模型；OmiCLIP 把文字换成转录组，并证明与 PLIP 互补。
+- **[PLIP](https://doi.org/10.1038/s41591-023-02504-3) / [CONCH](https://doi.org/10.1038/s41591-024-02856-4)**：图像–文字描述的对比模型；OmiCLIP 把文字换成转录组，并证明与 PLIP 互补。
 
 ## 6. 局限与思考
 

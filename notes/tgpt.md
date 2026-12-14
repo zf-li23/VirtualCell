@@ -69,7 +69,7 @@ The key takeaway is that a rank-only autoregressive model trained on a very larg
 
 ## 5. Related work
 
-- **GPT**: tGPT is a direct application of the GPT language-modelling objective and decoder architecture to ranked gene lists.
+- **[GPT](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf)**: tGPT is a direct application of the GPT language-modelling objective and decoder architecture to ranked gene lists.
 - **[Geneformer](geneformer.md)**: closest relative; also tokenises a cell as a rank-ordered gene list, but uses a BERT-style encoder with masked prediction and normalises each gene's expression by its corpus-wide median before ranking. Geneformer emphasises fine-tuning for network biology, whereas tGPT relies on frozen features.
 - **[scBERT](scbert.md)**: earlier masked-language-model approach that keeps all genes with binned values; tGPT discards values entirely and keeps only the top genes.
 - **[scGPT](scgpt.md)**: despite the name, scGPT uses value-aware gene tokens with a masked-attention generative objective rather than plain next-token prediction over ranks.

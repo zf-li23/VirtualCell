@@ -17,6 +17,9 @@ vc.py — VirtualCell 唯一的维护脚本。
         基于 notes/_template.md 与 _template.zh.md 为树上的节点创建中英文 draft 笔记
   python scripts/vc.py todo
         列出还没有笔记的节点
+  python scripts/vc.py link
+        给“相关工作”一节的条目加链接：树上的模型 → 笔记；上游清单收录的 → 论文链接；
+        其余按 scripts/refs.json（名字 → DOI 或论文链接）。sync 会报告仍未加链接的条目。
   python scripts/vc.py fetch [节点名 ...] [--all]
         把论文全文与代码准备到 cache/（不入库）：
           cache/papers/<id>.txt       论文全文（arXiv / 开放获取 / Europe PMC / 手动放入的 <id>.pdf）
@@ -55,6 +58,7 @@ UPSTREAM_URL = "https://github.com/OmicsML/awesome-foundation-model-single-cell-
 CATALOG_OUT = ROOT / "docs-viewer" / "src" / "generated" / "catalog.json"
 PLAN_OUT = ROOT / "PLAN.md"
 CACHE = ROOT / "cache"
+REFS_FILE = ROOT / "scripts" / "refs.json"
 
 def template_markers() -> list[str]:
     """模板里的占位文字（提示语、占位标题、示例表格行）；出现在 done 笔记里说明没填完。"""
@@ -253,6 +257,7 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
     notes, orphans = scan_notes()
     by_name = {n.name: n for n in nodes}
     markers = template_markers()
+    resolver = link_resolver(nodes, entries)
     problems = [(f"节点 {n.name}", p) for n in nodes for p in n.problems]
     problems += [(f"notes/{o}", "没有对应的英文版") for o in orphans]
     for nt in notes:
@@ -278,6 +283,11 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
             empty = empty_sections(body)
             if empty:
                 problems.append((path, f"有空章节: {empty[:4]}"))
+        for path, body in ((where, nt.body), (f"notes/{nt.id}.zh.md", nt.zh)):
+            if body and (sec := related_section(body)):
+                _, miss = link_bullets(body[sec[0]:sec[1]], resolver)
+                if miss:
+                    problems.append((path, f"相关工作中有未加链接的条目（补到 scripts/refs.json 后运行 vc.py link）: {miss[:4]}"))
         if nt.zh is not None:
             h_en, h_zh = (len(re.findall(r"^## ", b, re.M)) for b in (nt.body, nt.zh))
             if h_en != h_zh:
@@ -287,6 +297,60 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
         problems.insert(0, ("evo_tree.json", "上游 figs/evo_tree.png 已变化：请对照新图更新 scripts/evo_tree.json，"
                                              "然后运行 python scripts/vc.py sync --accept-tree"))
     return evo, entries, nodes, notes, problems
+
+
+# ---------------------------------------------------------------- related-work links
+
+BULLET_RE = re.compile(r"^(\s*[-*]\s+)\*\*(.+?)\*\*", re.M)
+PART_SPLIT = re.compile(r"(\s*/\s*|、|,\s*|\s+and\s+|\s*与\s*)")
+MD_LINK = re.compile(r"(\[[^\]]+\]\((?:[^()\s]|\([^()\s]*\))+\))")
+
+
+def related_section(body: str) -> tuple[int, int] | None:
+    m = re.search(r"^## 5\..*?(?=^## 6\.|\Z)", body, re.S | re.M)
+    return (m.start(), m.end()) if m else None
+
+
+def link_resolver(nodes: list[Node], entries: list[Entry]):
+    tree = {_alnum(n.name): (n.name, f"{node_id(n.name)}.md") for n in nodes}
+    up = {}
+    for e in entries:
+        if e.short:
+            up.setdefault(_alnum(e.short), e.url)
+    refs = {_alnum(k): v for k, v in json.loads(REFS_FILE.read_text(encoding="utf-8")).items()}
+
+    def resolve(name: str) -> str:
+        key = _alnum(re.sub(r"\(.*?\)|（.*?）", "", name))
+        if key in tree:
+            return tree[key][1]
+        return refs.get(key) or up.get(key, "")   # refs.json 可覆盖上游清单的匹配
+    return resolve
+
+
+def link_bullets(section: str, resolve) -> tuple[str, list[str]]:
+    """给条目开头加粗的名字加链接，返回 (新文本, 仍未链接的名字)。"""
+    missing: list[str] = []
+
+    def fix(m: re.Match) -> str:
+        out = []
+        for chunk in MD_LINK.split(m.group(2)):   # 已有的链接原样保留，只拆分链接以外的文字
+            if MD_LINK.fullmatch(chunk):
+                out.append(chunk)
+                continue
+            for i, part in enumerate(PART_SPLIT.split(chunk)):
+                name = part.strip()
+                if i % 2 or not name or not re.search(r"\w", name):
+                    out.append(part)
+                    continue
+                url = resolve(name)
+                if url:
+                    lead, trail = part[:len(part) - len(part.lstrip())], part[len(part.rstrip()):]
+                    out.append(f"{lead}[{name}]({url}){trail}")
+                else:
+                    out.append(part)
+                    missing.append(name)
+        return f"{m.group(1)}**{''.join(out)}**"
+    return BULLET_RE.sub(fix, section), missing
 
 
 def by_modality(evo: dict, nodes: list[Node]):
@@ -359,6 +423,32 @@ def cmd_sync(a) -> int:
         for where, what in problems:
             print(f"  - {where}: {what}")
     return 1 if (a.check and problems) else 0
+
+
+def cmd_link(a) -> int:
+    _, entries, nodes, notes, _ = load()
+    resolve = link_resolver(nodes, entries)
+    changed, missing = 0, {}
+    for nt in notes:
+        for path in (NOTES / f"{nt.id}.md", NOTES / f"{nt.id}.zh.md"):
+            if not path.exists():
+                continue
+            text = path.read_text(encoding="utf-8")
+            sec = related_section(text)
+            if not sec:
+                continue
+            new, miss = link_bullets(text[sec[0]:sec[1]], resolve)
+            for m in miss:
+                missing.setdefault(m, []).append(path.name)
+            if new != text[sec[0]:sec[1]]:
+                path.write_text(text[:sec[0]] + new + text[sec[1]:], encoding="utf-8")
+                changed += 1
+    print(f"✅ 更新了 {changed} 个文件的相关工作链接")
+    if missing:
+        print(f"⚠️ {len(missing)} 个名字仍无链接（补到 scripts/refs.json 后重跑）：")
+        for name, files in sorted(missing.items(), key=lambda x: x[0].lower()):
+            print(f"  - {name}  ← {', '.join(sorted(set(files)))}")
+    return 0
 
 
 def cmd_todo(a) -> int:
@@ -690,6 +780,7 @@ def main() -> int:
     s.add_argument("--id")
     s.set_defaults(func=cmd_new)
     sub.add_parser("todo", help="列出待写节点").set_defaults(func=cmd_todo)
+    sub.add_parser("link", help="给相关工作条目加链接").set_defaults(func=cmd_link)
     s = sub.add_parser("fetch", help="下载论文全文与代码到 cache/")
     s.add_argument("nodes", nargs="*")
     s.add_argument("--all", action="store_true")

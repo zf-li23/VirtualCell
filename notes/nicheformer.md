@@ -79,8 +79,8 @@ Caveats: the main baselines (Geneformer, scGPT, UCE) are used only via linear pr
 
 ## 5. Related work
 
-- **Geneformer**: Nicheformer adopts its rank-based tokenisation and MLM objective, changing the normalisation to be technology-specific and adding context tokens and a cross-species vocabulary.
-- **CellPLM**: the earlier model that included spatial cells; Nicheformer contrasts with it on data scale (about 54M vs 2M spatial cells) and on evaluating spatially defined tasks.
+- **[Geneformer](geneformer.md)**: Nicheformer adopts its rank-based tokenisation and MLM objective, changing the normalisation to be technology-specific and adding context tokens and a cross-species vocabulary.
+- **[CellPLM](cellplm.md)**: the earlier model that included spatial cells; Nicheformer contrasts with it on data scale (about 54M vs 2M spatial cells) and on evaluating spatially defined tasks.
 - **[Novae](novae.md)**: a contemporaneous spatial foundation model that takes the opposite design choice, building a graph over neighbouring cells and learning niche representations directly from spatial context.
 - **[scGPT-spatial](scgpt-spatial.md)** and **[SToFM](stofm.md)**: later models that do use coordinates or neighbourhoods in pretraining, which is the extension the Nicheformer authors list as future work.
 

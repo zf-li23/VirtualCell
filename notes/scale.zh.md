@@ -78,8 +78,8 @@
 ## 5. 相关工作
 
 - **[STATE](state.md)**：主要基线，也是概念上的近邻（用分布损失做集合层面的群体预测）。SCALE 与之不同在于加入集合感知的隐空间自编码器和直接的端点传输，并报告在 Replogle 对比中条件表示的坍缩更少。
-- **scVI、CPA、BioLORD、scLAMBDA**：条件响应预测中的隐变量或解耦类基线，在 PBMC 与 Kang 任务中直接比较。
-- **CellOT 与 PerturbDiff**：被引用为处理不配对群体的传输和分布生成式方法的基础；SCALE 保留不配对的群体视角，但在隐空间使用条件 DiT。
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)、[CPA](https://doi.org/10.15252/msb.202211517)、[BioLORD](https://doi.org/10.1038/s41587-023-02079-x)、[scLAMBDA](https://www.biorxiv.org/content/10.1101/2024.12.04.626878v1)**：条件响应预测中的隐变量或解耦类基线，在 PBMC 与 Kang 任务中直接比较。
+- **[CellOT](https://doi.org/10.1038/s41592-023-01969-x) / [PerturbDiff](https://openreview.net/forum?id=yBAqonxCdp)**：被引用为处理不配对群体的传输和分布生成式方法的基础；SCALE 保留不配对的群体视角，但在隐空间使用条件 DiT。
 - **[scGPT](scgpt.md)**：基因 token 基础模型，在论文中作参考和基线；SCALE 是在各基准上训练，而不是在图谱规模上预训练。
 
 ## 6. 局限与思考

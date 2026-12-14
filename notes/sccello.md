@@ -78,7 +78,7 @@ The finding worth keeping is that a small model (about 10.7M parameters, up to 6
 
 - **[Geneformer](geneformer.md)**: scCello adopts its vocabulary, rank-value encoding, masked-gene objective and roughly its model size, and adds ontology-aware supervised losses on top.
 - **[Scimilarity](scimilarity.md)**: also uses Cell Ontology relations for supervision, but only to sample triplets (excluding ancestor–descendant pairs) in an MLP metric-learning model. scCello encodes graded graph proximity and keeps a masked-gene foundation-model objective.
-- **scTab**: large-scale supervised cell-type pretraining on CELLxGENE, which scCello compares against. scCello's supervision is relational (ontology structure), not flat classification.
+- **[scTab](https://doi.org/10.1038/s41467-024-51059-5)**: large-scale supervised cell-type pretraining on CELLxGENE, which scCello compares against. scCello's supervision is relational (ontology structure), not flat classification.
 - **[UCE](uce.md)**: a much larger zero-shot embedding model used as the main baseline. UCE wins one OOD cell-type clustering set, but scCello leads on most other tasks at a fraction of the size.
 
 ## 6. Limitations and open questions

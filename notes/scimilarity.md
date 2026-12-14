@@ -76,7 +76,7 @@ The most memorable outcome is the wet-lab loop. A database search proposed an un
 - **[SATURN](saturn.md)**: also learns a cell space with triplet loss, but it uses weak within-species labels to align species and is trained per task. SCimilarity uses ontology labels across 56 human studies to build one reusable reference.
 - **[scGPT](scgpt.md)** and **[scFoundation](scfoundation.md)**: generative transcriptome foundation models used as query baselines. Their embeddings tracked state-specific signatures much worse, which the authors read as an argument for explicitly metric-learned spaces.
 - **[scCello](sccello.md)**: also uses the Cell Ontology to shape cell embeddings, but inside transformer pretraining with ontology-relational losses, not as a triplet sampler for an MLP.
-- **Batch-aware triplet networks (e.g. INSCT)**: earlier single-cell triplet-loss integration. SCimilarity scales the idea to tens of millions of cells and adds ontology-aware sampling and reconstruction.
+- **[INSCT (batch-aware triplet networks)](https://doi.org/10.1038/s42256-021-00361-8)**: earlier single-cell triplet-loss integration. SCimilarity scales the idea to tens of millions of cells and adds ontology-aware sampling and reconstruction.
 
 ## 6. Limitations and open questions
 

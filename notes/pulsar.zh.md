@@ -66,7 +66,7 @@
 
 - **[UCE](uce.md)**：PULSAR 的细胞层。PULSAR 不重训 UCE，而是依赖 UCE 对批次稳健、与物种无关的细胞空间，在其上加入多细胞尺度；两者出自同一团队。
 - **[SATURN](saturn.md)**：同一团队基于蛋白 embedding 的细胞表示脉络中最早的一个（SATURN → UCE → PULSAR），每一步都向上推进一个尺度。
-- **scPoli**：主要的可学习样本 embedding 基线，是带样本 token 的条件 VAE。PULSAR 的样本 embedding 来自对细胞的注意力，而不是为每个样本学一个条件向量，新供体也不需要参考映射步骤。
+- **[scPoli](https://www.nature.com/articles/s41592-023-02035-2)**：主要的可学习样本 embedding 基线，是带样本 token 的条件 VAE。PULSAR 的样本 embedding 来自对细胞的注意力，而不是为每个样本学一个条件向量，新供体也不需要参考映射步骤。
 - **[STATE](state.md)**：同样是以细胞集合为输入的 Transformer，但用于建模细胞群体之间的扰动转变，而不是学习供体级表型 embedding。
 - **[STACK](stack.md)**：同样把细胞集合当作上下文，但目标在细胞层面：生成依赖上下文的细胞 embedding 和上下文内生成。
 

@@ -88,8 +88,8 @@
 
 ## 5. 相关工作
 
-- **GEARS / 随机对照配对**：主要对照对象。GEARS 把每个扰动细胞随机配对一个协变量匹配的对照细胞，并借助基因图先验预测未见过的遗传扰动。STATE 用集合建模去掉了配对假设，但由于使用 one-hot 标签，放弃了对未见扰动的泛化。
-- **CPA、scVI 与 OT 类方法**：考虑分布的其他路线（解耦自编码器、最优传输）。STATE 用注意力加 MMD 建模分布，不做显式的潜变量分解，也不求 OT 映射。
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6)** / 随机对照配对：主要对照对象。GEARS 把每个扰动细胞随机配对一个协变量匹配的对照细胞，并借助基因图先验预测未见过的遗传扰动。STATE 用集合建模去掉了配对假设，但由于使用 one-hot 标签，放弃了对未见扰动的泛化。
+- **[CPA](https://doi.org/10.15252/msb.202211517)、[scVI](https://doi.org/10.1038/s41592-018-0229-2)、[CellOT](https://doi.org/10.1038/s41592-023-01969-x)** 与其他 OT 类方法：考虑分布的其他路线（解耦自编码器、最优传输）。STATE 用注意力加 MMD 建模分布，不做显式的潜变量分解，也不求 OT 映射。
 - **[scGPT](scgpt.md)、[scFoundation](scfoundation.md)、[UCE](uce.md)、[TranscriptFormer](transcriptformer.md)**：SE 在扰动可分性上对比的细胞基础模型；SE 的区别主要在双轴损失和数据集 token。
 - **[Tahoe-x1](tahoe-x1.md)**：scGPT 风格的基础模型，预训练数据与 STATE 重叠（Tahoe-100M、scBaseCount、CELLxGENE）。它复用 STATE 的 ST 模块和数据划分，用自己的细胞嵌入替换 SE-600M，并报告了更好的迁移效果。这说明 ST 是可复用的组件，而 SE 是最容易被替换的部分。
 

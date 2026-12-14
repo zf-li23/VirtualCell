@@ -84,8 +84,8 @@ What to remember: SCALE does not win everywhere (the authors say so), but it is 
 ## 5. Related work
 
 - **[STATE](state.md)**: the main baseline and conceptual neighbour (set-level population prediction with a distribution loss). SCALE contrasts with STATE by adding a set-aware latent autoencoder and direct endpoint transport, and reports less collapse of condition representations in the Replogle comparison.
-- **scVI, CPA, BioLORD, scLAMBDA**: latent-variable or disentanglement baselines for conditional response prediction; compared directly in the PBMC and Kang tasks.
-- **CellOT and PerturbDiff**: cited as foundations for transport and distribution-level generative approaches to unpaired populations; SCALE keeps the unpaired population view but uses a conditional DiT in latent space.
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2), [CPA](https://doi.org/10.15252/msb.202211517), [BioLORD](https://doi.org/10.1038/s41587-023-02079-x), [scLAMBDA](https://www.biorxiv.org/content/10.1101/2024.12.04.626878v1)**: latent-variable or disentanglement baselines for conditional response prediction; compared directly in the PBMC and Kang tasks.
+- **[CellOT](https://doi.org/10.1038/s41592-023-01969-x) / [PerturbDiff](https://openreview.net/forum?id=yBAqonxCdp)**: cited as foundations for transport and distribution-level generative approaches to unpaired populations; SCALE keeps the unpaired population view but uses a conditional DiT in latent space.
 - **[scGPT](scgpt.md)**: a gene-token foundation model used as a reference and baseline in the paper's setting; SCALE is trained on each benchmark rather than pre-trained at atlas scale.
 
 ## 6. Limitations and open questions

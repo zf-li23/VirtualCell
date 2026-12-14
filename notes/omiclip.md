@@ -78,7 +78,7 @@ The most transferable lesson is that marker-gene sentences work as zero-shot cla
 - **[GenePT](genept.md)** and **[Cell2Sentence](cell2sentence.md)**: source of the "expression as ranked gene-symbol text" representation that OmiCLIP feeds to its text encoder.
 - **[Geneformer](geneformer.md)**, **[scGPT](scgpt.md)**, **[scFoundation](scfoundation.md)**: expression-only foundation models used as drop-in embedding baselines in Loki Decompose, where they ranked below OmiCLIP.
 - **[STPath](stpath.md)**: a later histology-to-ST model that is generative (predicts expression of tens of thousands of genes per spot) rather than contrastive, addressing exactly the "not generative" limitation stated here.
-- **PLIP / CONCH**: image–caption contrastive models; OmiCLIP swaps captions for transcriptomes and is shown to be complementary to PLIP.
+- **[PLIP](https://doi.org/10.1038/s41591-023-02504-3) / [CONCH](https://doi.org/10.1038/s41591-024-02856-4)**: image–caption contrastive models; OmiCLIP swaps captions for transcriptomes and is shown to be complementary to PLIP.
 
 ## 6. Limitations and open questions
 

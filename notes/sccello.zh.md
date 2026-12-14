@@ -72,7 +72,7 @@ Cell Ontology DAG ─► 无向化 ─► Personalized PageRank ─► sim(c_i,c
 
 - **[Geneformer](geneformer.md)**：scCello 沿用了它的词表、rank value 编码、掩码基因目标和大致的模型规模，在此基础上加入本体感知的有监督损失。
 - **[Scimilarity](scimilarity.md)**：同样利用 Cell Ontology 关系做监督，但只用来给 MLP 度量学习模型采样 triplet（排除祖先与后代的配对）。scCello 编码的是有梯度的图邻近关系，并保留了掩码基因的基础模型目标。
-- **scTab**：在 CELLxGENE 上做大规模有监督细胞类型预训练，是 scCello 的对比对象。scCello 的监督是关系性的（本体结构），而不是扁平分类。
+- **[scTab](https://doi.org/10.1038/s41467-024-51059-5)**：在 CELLxGENE 上做大规模有监督细胞类型预训练，是 scCello 的对比对象。scCello 的监督是关系性的（本体结构），而不是扁平分类。
 - **[UCE](uce.md)**：大得多的零样本 embedding 模型，是主要基线。UCE 在一个 OOD 细胞类型聚类集上胜出，但其他多数任务上 scCello 以很小的规模领先。
 
 ## 6. 局限与思考

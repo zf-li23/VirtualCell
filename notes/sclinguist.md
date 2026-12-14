@@ -68,7 +68,7 @@ The design lesson is to pretrain each modality on unpaired data and use paired d
 - **[scTranslator](sctranslator.md)**: the direct predecessor and main pretrained baseline. Both cast RNA→protein as translation with an encoder–decoder. scTranslator pretrains on bulk paired data, while scLinguist pretrains each modality on unpaired single-cell data and post-trains on single-cell pairs.
 - **[CLM-X](clm-x.md)**: a parallel strategy for RNA + ATAC. It also exploits large unimodal corpora before paired training, but uses a shared-attention multiway Transformer and masked reconstruction rather than separate encoder–decoders with an adapter.
 - **[scGPT](scgpt.md), [scFoundation](scfoundation.md)**: transcriptome-only foundation models cited as motivation. scLinguist's RNA pretraining with balanced zero/non-zero masking and continuous values is close to scFoundation's.
-- **totalVI / scArches / scButterfly**: per-dataset RNA–protein models used as baselines.
+- **[totalVI](https://doi.org/10.1038/s41592-020-01050-x) / [scArches](https://doi.org/10.1038/s41587-021-01001-7) / [scButterfly](https://doi.org/10.1038/s41467-024-47418-x)**: per-dataset RNA–protein models used as baselines.
 
 ## 6. Limitations and open questions
 

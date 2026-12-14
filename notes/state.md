@@ -94,8 +94,8 @@ The most useful takeaways: gains grow with dataset size and heterogeneity (large
 
 ## 5. Related work
 
-- **GEARS / random control pairing**: the main foil. GEARS maps each perturbed cell to a random covariate-matched control and adds a gene-graph prior for unseen genetic perturbations. STATE drops the pairing assumption by modelling sets, but gives up generalization to unseen perturbations because it uses one-hot labels.
-- **CPA, scVI and OT-based methods**: distribution-aware alternatives (disentangling autoencoders, optimal transport). STATE models distributions with attention plus MMD instead of explicit latent factorization or OT maps.
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6)** / random control pairing: the main foil. GEARS maps each perturbed cell to a random covariate-matched control and adds a gene-graph prior for unseen genetic perturbations. STATE drops the pairing assumption by modelling sets, but gives up generalization to unseen perturbations because it uses one-hot labels.
+- **[CPA](https://doi.org/10.15252/msb.202211517), [scVI](https://doi.org/10.1038/s41592-018-0229-2), [CellOT](https://doi.org/10.1038/s41592-023-01969-x)** and other OT-based methods: distribution-aware alternatives (disentangling autoencoders, optimal transport). STATE models distributions with attention plus MMD instead of explicit latent factorization or OT maps.
 - **[scGPT](scgpt.md), [scFoundation](scfoundation.md), [UCE](uce.md), [TranscriptFormer](transcriptformer.md)**: cell foundation models whose embeddings SE is compared against for perturbation separability; SE differs mainly in its two-axis loss and dataset token.
 - **[Tahoe-x1](tahoe-x1.md)**: a scGPT-style foundation model pretrained on overlapping data (Tahoe-100M, scBaseCount, CELLxGENE). It reuses STATE's ST module and splits, swapping SE-600M for its own cell embeddings, and reports better transfer, which suggests ST is a reusable component and SE is the part most open to replacement.
 

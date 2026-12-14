@@ -74,7 +74,7 @@ scRNA-seq 细胞 ──────────────┐        空间中�
 - **[scGPT-spatial](scgpt-spatial.md)**：同样把单细胞预训练延续到空间数据，也用了 MoE，但放在按协议分工的解码器中；OmniCell 把 MoE 放在按基因路由的数值嵌入里，并以 token 形式建模邻居，而不是通过损失函数。
 - **[Nicheformer](nicheformer.md)**：联合 scRNA-seq 与空间数据但不建模空间依赖的模型，是 OmniCell 的主要空间基线。
 - **[AIDO.Tissue](aido-tissue.md)**：设计最接近——都把中心细胞和邻居展平成一条基因 token 序列并使用二维旋转位置；AIDO.Tissue 的位置索引的是（基因、细胞）且只解码中心细胞，OmniCell 的位置是物理坐标，并且同时在解离细胞上训练。
-- **CellPLM**：更早的联合模型，在细胞 token 层面工作，被指出缺少细胞内基因相互作用。
+- **[CellPLM](cellplm.md)**：更早的联合模型，在细胞 token 层面工作，被指出缺少细胞内基因相互作用。
 
 ## 6. 局限与思考
 

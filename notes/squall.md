@@ -78,7 +78,7 @@ The most notable claim is that the image encoder, trained on only ~0.7 million p
 - **[STPath](stpath.md)**: the main zero-shot H&E→ST comparator; STPath regresses log expression with a slide-level spot Transformer on a frozen Gigapath, whereas SQUALL learns its own image encoder at sub-spot resolution with binary targets and wins on new Visium and Visium HD cohorts and on clustering.
 - **[STORM](storm.md)**: shares the mixture-of-modality-experts fusion design and masked multimodal objective, but STORM fuses embeddings from existing spot encoders over 5×5 spot windows, while SQUALL works directly on pixels and gene vectors at grid level.
 - **[OmiCLIP](omiclip.md)**: the contrastive alternative; its retrieval-based expression prediction and embeddings are consistently weaker baselines here.
-- **ROSIE / GigaTIME**: H&E→protein models; SQUALL reaches comparable or better concordance on matched markers while covering far more genes.
+- **[ROSIE](https://doi.org/10.1038/s41467-025-62346-0) / [GigaTIME](https://doi.org/10.1016/j.cell.2025.11.016)**: H&E→protein models; SQUALL reaches comparable or better concordance on matched markers while covering far more genes.
 
 ## 6. Limitations and open questions
 

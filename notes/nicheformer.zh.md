@@ -73,8 +73,8 @@ Geneformer、scGPT、UCE 等单细胞基础模型都只用解离数据训练，�
 
 ## 5. 相关工作
 
-- **Geneformer**：Nicheformer 沿用其排序 tokenization 与 MLM 目标，改为技术特异归一化，并加入上下文 token 和跨物种词表。
-- **CellPLM**：更早纳入空间细胞的模型；Nicheformer 在数据规模（约 54M 对 2M 空间细胞）和是否评估空间定义的任务上与之对照。
+- **[Geneformer](geneformer.md)**：Nicheformer 沿用其排序 tokenization 与 MLM 目标，改为技术特异归一化，并加入上下文 token 和跨物种词表。
+- **[CellPLM](cellplm.md)**：更早纳入空间细胞的模型；Nicheformer 在数据规模（约 54M 对 2M 空间细胞）和是否评估空间定义的任务上与之对照。
 - **[Novae](novae.md)**：同期的空间基础模型，设计取向相反——在相邻细胞上建图，直接从空间语境学习 niche 表示。
 - **[scGPT-spatial](scgpt-spatial.md)** 与 **[SToFM](stofm.md)**：之后在预训练中真正使用坐标或邻域的模型，正是 Nicheformer 作者列为未来工作的方向。
 

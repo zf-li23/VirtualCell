@@ -66,7 +66,7 @@ The finding worth remembering is that pretraining sped up and improved convergen
 
 ## 5. Related work
 
-- **Perceiver IO**: Exceiver reuses its architecture directly; the contribution is the single-cell input encoding, zero masking and DNM.
+- **[Perceiver IO](https://arxiv.org/abs/2107.14795)**: Exceiver reuses its architecture directly; the contribution is the single-cell input encoding, zero masking and DNM.
 - **[scBERT](scbert.md)**: contemporaneous attempt to model all genes, but with Performer linear attention, binned expression tokens and classification-style masked prediction; Exceiver instead scales gene embeddings by continuous values and regresses them.
 - **[xTrimoGene](xtrimogene.md)** / **[scFoundation](scfoundation.md)**: share the idea of excluding zero-expressed genes from the expensive encoder and decoding masked values by regression, at far larger scale.
 - **[scGPT](scgpt.md)**: later model that also scales up value-aware gene tokens, but with standard attention over a subset of genes.

@@ -75,7 +75,7 @@ The notable result is the ablation evidence that low-expression genes and GO kno
 
 - **[scFoundation](scfoundation.md)**: also models the full gene vector with continuous values and a Performer component, but encodes only non-zero genes in the main encoder; scLong instead keeps every gene in attention and allocates capacity by expression rank.
 - **[scBERT](scbert.md)**: the earliest Performer-over-all-genes design; scLong scales the idea to ~1B parameters and replaces gene2vec with GO-GCN embeddings (still initialised from Gene2Vec).
-- **GEARS**: source of the GO-based gene graph construction and the perturbation-prediction framework used downstream.
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6)**: source of the GO-based gene graph construction and the perturbation-prediction framework used downstream.
 - **[GeneCompass](genecompass.md)**: another way of injecting prior knowledge (GRN, promoter, family, co-expression embeddings) into gene tokens, within a top-2,048 context.
 - **[AIDO.Cell](aido-cell.md)**: a contemporaneous full-transcriptome model that uses dense attention over 19,264 genes rather than a tiered Performer design.
 

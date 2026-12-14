@@ -65,7 +65,7 @@ The idea worth remembering is that a compact discrete cell vocabulary turns popu
 - **[CellWhisperer](cellwhisperer.md)**: CLIP-style matching plus soft-token chat; CellTok contrasts this "matching" paradigm with a generative one in which cells are first-class vocabulary.
 - **[RVQ-Alpha](rvq-alpha.md)**: also tokenizes cells into discrete codes for an LLM; it uses residual vector quantisation instead of CellTok's segment-wise codebook.
 - **[CellHermes](cellhermes.md)**: a contrasting choice of interface; it gives the LLM a text-defined view of cells instead of learned cell tokens.
-- **Chameleon-style early-fusion models and VQ-VAE**: the vision-language recipe that CellTok transfers to single-cell data.
+- **[Chameleon](https://arxiv.org/abs/2405.09818) / [VQ-VAE](https://arxiv.org/abs/1711.00937)** (Chameleon-style early-fusion models and VQ-VAE): the vision-language recipe that CellTok transfers to single-cell data.
 
 ## 6. Limitations and open questions
 

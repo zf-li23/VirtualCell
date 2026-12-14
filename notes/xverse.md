@@ -68,7 +68,7 @@ The most interesting result is the zero-shot embedding comparison: a comparative
 
 ## 5. Related work
 
-- **scVI / gimVI**: direct lineage; xVERSE keeps the encoder-plus-count-likelihood design (Poisson instead of negative binomial), adds panel-aware pooling, adversarial batch removal and pan-tissue pretraining, and is compared with scVI for synthesis and gimVI for imputation.
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2) / [gimVI](https://arxiv.org/abs/1905.02269)**: direct lineage; xVERSE keeps the encoder-plus-count-likelihood design (Poisson instead of negative binomial), adds panel-aware pooling, adversarial batch removal and pan-tissue pretraining, and is compared with scVI for synthesis and gimVI for imputation.
 - **[scGPT](scgpt.md)**, **[Geneformer](geneformer.md)**, **[Nicheformer](nicheformer.md)**: the Transformer foundation models xVERSE argues against and outperforms on zero-shot ASW; Nicheformer is the closest in also mixing dissociated and imaging spatial data.
 - **[SpatialFusion](spatialfusion.md)**: shares the spatial-transcriptomics setting but works at the niche level with H&E; xVERSE ignores spatial coordinates and histology and models each cell independently.
 

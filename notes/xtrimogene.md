@@ -78,7 +78,7 @@ The lasting contribution is architectural: sparsity-aware asymmetric encoding pl
 ## 5. Related work
 
 - **[scBERT](scbert.md)**: the direct point of contrast. xTrimoGene keeps its masked reconstruction over all genes but replaces Performer-on-everything with sparse encoding, and integer bins with auto-discretisation.
-- **MAE**: inspiration for the asymmetric encoder-decoder; xTrimoGene adds biased zero/non-zero masking because sparsity, unlike image patches, makes zeros dominate.
+- **[MAE](https://doi.org/10.1109/CVPR52688.2022.01553)**: inspiration for the asymmetric encoder-decoder; xTrimoGene adds biased zero/non-zero masking because sparsity, unlike image patches, makes zeros dominate.
 - **[Exceiver](exceiver.md)**: earlier model that also excluded zero-expressed genes from attention and regressed masked values, using Perceiver IO instead of an asymmetric Transformer.
 - **[scFoundation](scfoundation.md)**: the same team's successor, which reuses this architecture (code merged into its repository) and scales to ~100M parameters with read-depth-aware pretraining on ~50M cells.
 

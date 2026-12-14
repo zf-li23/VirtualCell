@@ -80,7 +80,7 @@ The most notable idea is using coordinates directly as rotary positions over a m
 - **[scGPT-spatial](scgpt-spatial.md)**: also continues single-cell pretraining onto spatial data and also uses MoE, but in the decoder per protocol; OmniCell puts MoE in the value embedding routed by gene, and models neighbours as tokens rather than through a loss.
 - **[Nicheformer](nicheformer.md)**: a joint scRNA-seq + spatial model without spatial dependencies; OmniCell uses it as a main spatial baseline.
 - **[AIDO.Tissue](aido-tissue.md)**: the closest design — both flatten a centre cell and its neighbours into one gene-token sequence with 2D rotary positions; AIDO.Tissue's positions index (gene, cell) and it decodes only the centre cell, while OmniCell's positions are physical coordinates and it also trains on dissociated cells.
-- **CellPLM**: an earlier joint model working at the cell-token level, contrasted for missing intra-cellular gene interactions.
+- **[CellPLM](cellplm.md)**: an earlier joint model working at the cell-token level, contrasted for missing intra-cellular gene interactions.
 
 ## 6. Limitations and open questions
 

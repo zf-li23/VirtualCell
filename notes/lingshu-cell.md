@@ -66,7 +66,7 @@ The main takeaway is methodological. A discrete masked-diffusion formulation ove
 - **[scGPT](scgpt.md)**: also a masked-token transformer over binned expression, but trained for representations over a limited token set. Lingshu-Cell uses the masking objective as a true diffusion process over all genes with a count-preserving vocabulary.
 - **[TranscriptFormer](transcriptformer.md)**: another generative cell model, autoregressive over (gene, count). Lingshu-Cell avoids imposing a gene order by using order-free masked diffusion.
 - **[STACK](stack.md)**: a contemporaneous route to perturbation simulation through in-context prompting with cell sets and a masked-diffusion-like post-training over cells. Lingshu-Cell instead diffuses over the genes of a single cell and conditions on explicit tokens.
-- **scDiffusion / scVI**: the continuous-space generative baselines that motivate the move to a discrete space.
+- **[scDiffusion](https://doi.org/10.1093/bioinformatics/btae518) / [scVI](https://doi.org/10.1038/s41592-018-0229-2)**: the continuous-space generative baselines that motivate the move to a discrete space.
 
 ## 6. Limitations and open questions
 

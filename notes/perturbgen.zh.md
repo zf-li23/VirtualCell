@@ -78,9 +78,9 @@
 ## 5. 相关工作
 
 - **[Geneformer](geneformer.md)**：提供了排序分词，以及通过编辑 token 实现敲除/过表达的做法。PerturbGen 的区别是在源状态施加编辑，并通过编码器-解码器把效应传递到下游状态，而不是只读取同一状态内的偏移。
-- **CellOracle**：基于 ATAC 推断调控网络的扰动预测，作用在单个状态内。是 TF 敲除任务的直接对照；论文报告 PerturbGen 在 DEG 方向上更好。
-- **Neural ODE、最优传输、flow matching 等轨迹模型**：能生成未见时间点，但针对的是未扰动系统；是时间点预测的基线。
-- **[STATE](state.md)、GEARS 类方法**：从扰动筛选数据学习，预测单一背景下的响应；PerturbGen 不需要扰动标签，但也因此无法用实测的扰动结果训练或校准。
+- **[CellOracle](https://doi.org/10.1038/s41586-022-05688-9)**：基于 ATAC 推断调控网络的扰动预测，作用在单个状态内。是 TF 敲除任务的直接对照；论文报告 PerturbGen 在 DEG 方向上更好。
+- **[PRESCIENT](https://doi.org/10.1038/s41467-021-23518-w) / [MIOFlow](https://arxiv.org/abs/2206.14928) / [OT-CFM](https://arxiv.org/abs/2302.00482)**（Neural ODE、最优传输、flow matching 等轨迹模型）：能生成未见时间点，但针对的是未扰动系统；是时间点预测的基线。
+- **[STATE](state.md)、[GEARS](https://www.nature.com/articles/s41587-023-01905-6)** 类方法：从扰动筛选数据学习，预测单一背景下的响应；PerturbGen 不需要扰动标签，但也因此无法用实测的扰动结果训练或校准。
 
 ## 6. 局限与思考
 

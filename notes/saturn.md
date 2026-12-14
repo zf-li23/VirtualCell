@@ -72,8 +72,8 @@ The most useful result is that functionally grouped genes can stand in for stric
 
 ## 5. Related work
 
-- **SAMap**: the main cross-species baseline. It builds a gene graph from BLASTP sequence similarity, whereas SATURN replaces sequence alignment with protein-language-model embeddings and learns the gene grouping.
-- **scVI**: SATURN's pretraining stage reuses its ZINB autoencoder likelihood but puts the learned macrogene layer in front of the encoder.
+- **[SAMap](https://doi.org/10.7554/eLife.66747)**: the main cross-species baseline. It builds a gene graph from BLASTP sequence similarity, whereas SATURN replaces sequence alignment with protein-language-model embeddings and learns the gene grouping.
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)**: SATURN's pretraining stage reuses its ZINB autoencoder likelihood but puts the learned macrogene layer in front of the encoder.
 - **[UCE](uce.md)**: from the same group. It keeps the idea of representing genes by ESM2 protein embeddings but turns it into a large pretrained transformer that embeds cells from any species zero-shot, with no per-task training and no cell labels.
 - **[TranscriptFormer](transcriptformer.md)**: also uses ESM-2 gene embeddings to cover many species, but as a generative model pretrained across 12 species.
 

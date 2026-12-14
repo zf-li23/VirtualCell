@@ -76,9 +76,9 @@ GAT 在子图而不是整张切片上运行。这样既限制了显存（子图�
 
 ## 5. 相关工作
 
-- **SwAV**：Novae 改造的视觉自监督方法，用相邻子图替代图像裁剪，并为多组织数据加入按切片限制的 prototype。
-- **STAGATE、GraphST、SpaceFlow、SEDR**：逐数据集训练的图模型空间域方法，是 Novae 的主要对比对象，差别在 panel 灵活性、内建批次校正以及不依赖外部聚类。
-- **scGPT**：提供初始基因嵌入，使细胞嵌入与 panel 无关。
+- **[SwAV](https://arxiv.org/abs/2006.09882)**：Novae 改造的视觉自监督方法，用相邻子图替代图像裁剪，并为多组织数据加入按切片限制的 prototype。
+- **[STAGATE](https://doi.org/10.1038/s41467-022-29439-6)、[GraphST](https://doi.org/10.1038/s41467-023-36796-3)、[SpaceFlow](https://doi.org/10.1038/s41467-022-31739-w)、[SEDR](https://doi.org/10.1186/s13073-024-01283-x)**：逐数据集训练的图模型空间域方法，是 Novae 的主要对比对象，差别在 panel 灵活性、内建批次校正以及不依赖外部聚类。
+- **[scGPT](scgpt.md)**：提供初始基因嵌入，使细胞嵌入与 panel 无关。
 - **[Nicheformer](nicheformer.md)**：同期的空间基础模型，侧重点相反——在单细胞基因 token 上训练 Transformer、不用坐标；Novae 则是图模型，基本单位是邻域而不是细胞。
 
 ## 6. 局限与思考

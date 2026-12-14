@@ -56,7 +56,7 @@ prompt 模板 + 细胞句子（+ 标签 / 摘要）─► GPT-2 / Pythia（因�
 - **[C2S-Scale](c2s-scale.md)**：同一团队的直接后续，沿用细胞句子，但把模型扩展到最大 27B 参数的 Gemma-2 / Pythia，语料与任务大幅扩充，并引入强化学习。
 - **[CELLama](cellama.md)**：同样把细胞写成排序后的基因列表，但送入句向量模型得到细胞嵌入，而不是训练生成式 LLM。
 - **[InstructCell](instructcell.md)**：目标同样是用自然语言与细胞交互，但用专门的细胞编码器/解码器接在 T5 主干上，而不是把基因当作单词序列化。
-- **Geneformer**：基因的 rank-value 编码是同一直觉（按表达排序），但 Geneformer 使用基因 ID 词表、从头训练 BERT 式模型，不涉及自然语言。
+- **[Geneformer](geneformer.md)**：基因的 rank-value 编码是同一直觉（按表达排序），但 Geneformer 使用基因 ID 词表、从头训练 BERT 式模型，不涉及自然语言。
 
 ## 6. 局限与思考
 

@@ -76,11 +76,11 @@ ST 切片（N 个细胞：表达 E，坐标 P）
 
 ## 5. 相关工作
 
-- **Geneformer**：提供细胞编码器及其掩码基因建模目标；SToFM 将其适配到空间数据，并在其上叠加空间模型。
-- **CellPLM**：最接近的前作，通过位置编码把坐标注入细胞级 Transformer；SToFM 改用 SE(2) 不变的 pair 偏置，并加入宏观尺度的虚拟细胞。
+- **[Geneformer](geneformer.md)**：提供细胞编码器及其掩码基因建模目标；SToFM 将其适配到空间数据，并在其上叠加空间模型。
+- **[CellPLM](cellplm.md)**：最接近的前作，通过位置编码把坐标注入细胞级 Transformer；SToFM 改用 SE(2) 不变的 pair 偏置，并加入宏观尺度的虚拟细胞。
 - **[Nicheformer](nicheformer.md)**：在空间细胞上预训练但不用坐标；SToFM 把它作为基线，并称其语料为此前最大。
 - **[scGPT-spatial](scgpt-spatial.md)**：同期的另一种思路，保留单个单细胞 Transformer，只通过损失函数引入邻居，而不是用显式几何在整个邻域上做注意力。
-- **Uni-Mol**：SE(3)/SE(2) Transformer、成对距离注意力偏置以及距离去噪思想的来源。
+- **[Uni-Mol](https://openreview.net/forum?id=6K2RM6wVqKu)**：SE(3)/SE(2) Transformer、成对距离注意力偏置以及距离去噪思想的来源。
 
 ## 6. 局限与思考
 

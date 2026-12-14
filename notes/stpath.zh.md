@@ -69,8 +69,8 @@ spot token + 坐标 ──► 带 frame averaging E(2) 不变空间偏置的 Tra
 
 - **[OmiCLIP](omiclip.md)**：对比学习对齐图像与转录组，只能通过相似度加权检索来"预测"表达；STPath 则对整个基因词表做回归，并能以实测 spot 为条件。
 - **[KRONOS](kronos.md)**：在空间蛋白组上做类似的基础模型，但它是只处理多通道 marker 图像的编码器，而不是跨模态预测器。
-- **BLEEP / TRIPLEX**：图像预测 ST 的方法（对比检索、多分辨率监督），作为基线；STPath 和它们一样使用 Gigapath 特征，区别在于跨数据集预训练。
-- **Gigapath / UNI**：病理基础模型，既是冻结的图块编码器，也是加线性头的基线。
+- **[BLEEP](https://arxiv.org/abs/2306.01859) / [TRIPLEX](https://doi.org/10.1109/CVPR52733.2024.01101)**：图像预测 ST 的方法（对比检索、多分辨率监督），作为基线；STPath 和它们一样使用 Gigapath 特征，区别在于跨数据集预训练。
+- **[Gigapath](https://doi.org/10.1038/s41586-024-07441-w) / [UNI](https://doi.org/10.1038/s41591-024-02857-3)**：病理基础模型，既是冻结的图块编码器，也是加线性头的基线。
 
 ## 6. 局限与思考
 

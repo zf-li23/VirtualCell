@@ -70,7 +70,7 @@ encoder 把 28,231 个基因经三层 1,024 维隐藏层映射到 128 维，再�
 - **[SATURN](saturn.md)**：同样用 triplet loss 学细胞空间，但它用物种内的弱标签做跨物种对齐，且每个任务单独训练；SCimilarity 则用 56 项人类研究的本体标签构建一个可复用的参考。
 - **[scGPT](scgpt.md)** 与 **[scFoundation](scfoundation.md)**：作为查询基线的生成式转录组基础模型。它们的 embedding 对状态特异签名的跟踪差得多，作者以此说明显式度量学习空间的价值。
 - **[scCello](sccello.md)**：同样利用 Cell Ontology 塑造细胞 embedding，但做法是在 Transformer 预训练中加入本体关系损失，而不是给 MLP 采样 triplet。
-- **带批次感知的 triplet 网络（如 INSCT）**：更早的单细胞 triplet loss 整合方法。SCimilarity 把规模扩到数千万细胞，并加入了本体感知采样和重建损失。
+- **[INSCT（带批次感知的 triplet 网络）](https://doi.org/10.1038/s42256-021-00361-8)**：更早的单细胞 triplet loss 整合方法。SCimilarity 把规模扩到数千万细胞，并加入了本体感知采样和重建损失。
 
 ## 6. 局限与思考
 

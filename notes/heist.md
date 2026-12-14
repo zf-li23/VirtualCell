@@ -81,8 +81,8 @@ The most memorable point is the vocabulary-free gene representation: on proteomi
 - **[Novae](novae.md)**: the other graph-based spatial foundation model; Novae works on neighbourhood subgraphs with cell features from summed gene embeddings, while HEIST adds an explicit gene-level graph inside each cell. Novae fails with "not enough markers" on several proteomics sets in HEIST's benchmark.
 - **[scGPT-spatial](scgpt-spatial.md)** and **CellPLM**: transformer-based spatial models with fixed vocabularies; HEIST contrasts its sparse co-expression attention and vocabulary-free genes with their fully connected gene sets.
 - **[SToFM](stofm.md)**: also combines a gene-level and a cell-level model, but sequentially (cell encoder then spatial transformer); HEIST interleaves the two levels at every layer.
-- **STAGATE, GraphST**: dataset-specific graph models for spatial domains used as baselines.
-- **MAGIC**: used to denoise expression before building co-expression networks, and as an imputation baseline.
+- **[STAGATE](https://doi.org/10.1038/s41467-022-29439-6), [GraphST](https://doi.org/10.1038/s41467-023-36796-3)**: dataset-specific graph models for spatial domains used as baselines.
+- **[MAGIC](https://doi.org/10.1016/j.cell.2018.05.061)**: used to denoise expression before building co-expression networks, and as an imputation baseline.
 
 ## 6. Limitations and open questions
 

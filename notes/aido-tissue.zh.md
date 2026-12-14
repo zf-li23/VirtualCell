@@ -58,9 +58,9 @@
 
 ## 5. 相关工作
 
-- **xTrimoGene**：非对称编码器–解码器和零/非零分开掩码的做法来自它；AIDO.Tissue 把输入从单个细胞扩展到多细胞邻域。
+- **[xTrimoGene](xtrimogene.md)**：非对称编码器–解码器和零/非零分开掩码的做法来自它；AIDO.Tissue 把输入从单个细胞扩展到多细胞邻域。
 - **[Nicheformer](nicheformer.md)**：提供下游评测；AIDO.Tissue 以显式多细胞输入对照其"一个样本一个细胞"的设计。
-- **CellPLM**：另一个空间基线，在细胞嵌入层面建模细胞间关系，而不是跨细胞的基因级注意力。
+- **[CellPLM](cellplm.md)**：另一个空间基线，在细胞嵌入层面建模细胞间关系，而不是跨细胞的基因级注意力。
 - **[scGPT-spatial](scgpt-spatial.md)** 与 **[SToFM](stofm.md)**：引入邻居的其他方式——通过邻域损失，或在细胞级 Transformer 上处理大量细胞；AIDO.Tissue 则在基因 token 层面混合邻居。
 
 ## 6. 局限与思考

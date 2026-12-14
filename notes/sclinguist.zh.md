@@ -62,7 +62,7 @@ RNA 先做质控（如至少检测到 250 个基因）、归一化，限定为�
 - **[scTranslator](sctranslator.md)**：直接前身和主要的预训练基线。两者都把 RNA→蛋白看作编码器–解码器翻译；scTranslator 在 bulk 配对数据上预训练，scLinguist 则在非配对单细胞数据上分别预训练各模态，再在单细胞配对数据上后训练。
 - **[CLM-X](clm-x.md)**：在 RNA + ATAC 上采用了类似的策略，同样先利用大规模单模态语料再做配对训练，但用的是共享注意力的多路 Transformer 和掩码重建，而不是独立的编码器–解码器加 adapter。
 - **[scGPT](scgpt.md)、[scFoundation](scfoundation.md)**：作为动机引用的纯转录组基础模型。scLinguist 的 RNA 预训练（零值与非零值平衡掩码、连续值输入）与 scFoundation 的做法相近。
-- **totalVI / scArches / scButterfly**：作为基线的逐数据集 RNA–蛋白模型。
+- **[totalVI](https://doi.org/10.1038/s41592-020-01050-x) / [scArches](https://doi.org/10.1038/s41587-021-01001-7) / [scButterfly](https://doi.org/10.1038/s41467-024-47418-x)**：作为基线的逐数据集 RNA–蛋白模型。
 
 ## 6. 局限与思考
 

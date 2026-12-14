@@ -67,8 +67,8 @@ marker 编码带来的提升最大（cHL 上平衡准确率最多提高 37.4 个
 
 ## 5. 相关工作
 
-- **DINOv2 / UNI**：KRONOS 沿用了 DINOv2 的训练方案和 UNI 式的大规模病理预训练思路，只改动了 tokenizer 和数据以适配多重图像。
-- **CA-MAE**：更早的通道无关 ViT，在 cell painting 数据上做掩码自编码；KRONOS 的区别在于显式 marker 编码、采用 DINOv2，以及在组织上训练。
+- **[DINOv2](https://arxiv.org/abs/2304.07193) / [UNI](https://doi.org/10.1038/s41591-024-02857-3)**：KRONOS 沿用了 DINOv2 的训练方案和 UNI 式的大规模病理预训练思路，只改动了 tokenizer 和数据以适配多重图像。
+- **[CA-MAE](https://doi.org/10.1109/CVPR52733.2024.01117)**：更早的通道无关 ViT，在 cell painting 数据上做掩码自编码；KRONOS 的区别在于显式 marker 编码、采用 DINOv2，以及在组织上训练。
 - **[SQUALL](squall.md)**：处理的是 H&E 加空间转录组而非多重蛋白图像，但面临同样的异质性问题（12 个平台、分辨率各异），解决方式不同：把所有平台映射到同一个与图像对齐、基因词表固定的网格上，而不是设计与 panel 无关的通道 tokenizer。
 - **[STPath](stpath.md)** 与 **[OmiCLIP](omiclip.md)**：H&E/转录组一侧的对应工作，它们把形态与 RNA 联系起来，而 KRONOS 停留在单一成像模态内。
 

@@ -73,7 +73,7 @@ The useful takeaway is the design study: on near-binary, million-dimensional dat
 
 ## 5. Related work
 
-- **scCLIP**: the closest technical ancestor. It also partitions peaks into patch regions for a Transformer, but was trained on much smaller data. CLM-Access adopts patching for a pretraining-scale foundation model and uses scCLIP's processed data for its ablations.
+- **[scCLIP](https://openreview.net/pdf?id=KMtM5ZHxct)**: the closest technical ancestor. It also partitions peaks into patch regions for a Transformer, but was trained on much smaller data. CLM-Access adopts patching for a pretraining-scale foundation model and uses scCLIP's processed data for its ablations.
 - **[EpiAgent](epiagent.md) / [EpiFoundation](epifoundation.md)**: keep only accessible regions as tokens. CLM-Access argues this loses information (and reports it could not train such inputs) and instead keeps all cCREs through patching.
 - **[ChromFound](chromfound.md)**: also feeds the whole genome, but with one token per OCR and Mamba for length. CLM-Access shortens the sequence by grouping 575 peaks per token, trading region-level resolution for a tiny model.
 - **[CLM-X](clm-x.md)**: the same group's multimodal successor. It reuses CLM-Access's 2.8M-cell corpus and patch tokenisation unchanged as its ATAC branch, adding scRNA-seq through a multiway Transformer.

@@ -69,7 +69,7 @@ token_i = MLP(x_i) + GCN_GO(gene_i)        （被掩码的值 → [MASK] 向量�
 
 - **[scFoundation](scfoundation.md)**：同样用连续值建模完整基因向量并包含 Performer 组件，但主 encoder 只编码非零基因；scLong 则让每个基因都参与注意力，并按表达排名分配容量。
 - **[scBERT](scbert.md)**：最早的"Performer 覆盖全部基因"设计；scLong 把这一思路扩展到约 10 亿参数，并用 GO-GCN 嵌入替换 gene2vec（仍以 Gene2Vec 初始化）。
-- **GEARS**：基于 GO 构建基因图的方法和下游扰动预测框架都来自它。
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6)**：基于 GO 构建基因图的方法和下游扰动预测框架都来自它。
 - **[GeneCompass](genecompass.md)**：另一种把先验知识（GRN、启动子、基因家族、共表达嵌入）注入基因 token 的方式，但上下文只有前 2,048 个基因。
 - **[AIDO.Cell](aido-cell.md)**：同期的全转录组模型，对 19,264 个基因用稠密注意力，而不是分层的 Performer 设计。
 

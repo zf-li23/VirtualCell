@@ -78,8 +78,8 @@ The headline is generalisation: a model that sees only motifs and accessibility 
 
 ## 5. Related work
 
-- **Enformer**: the main baseline and architectural reference. Enformer works from raw sequence and is tied to its training tracks. GET replaces base-level sequence with region × motif tokens plus accessibility, borrows its Poisson loss, and adds masked pretraining to generalise across cell types.
-- **Geneformer, [scGPT](scgpt.md), scFoundation**: transcriptome foundation models cited as motivation. GET carries the pretrain-then-fine-tune recipe over to chromatin, but its tokens are genomic regions rather than genes.
+- **[Enformer](https://doi.org/10.1038/s41592-021-01252-x)**: the main baseline and architectural reference. Enformer works from raw sequence and is tied to its training tracks. GET replaces base-level sequence with region × motif tokens plus accessibility, borrows its Poisson loss, and adds masked pretraining to generalise across cell types.
+- **[Geneformer](geneformer.md), [scGPT](scgpt.md), [scFoundation](scfoundation.md)**: transcriptome foundation models cited as motivation. GET carries the pretrain-then-fine-tune recipe over to chromatin, but its tokens are genomic regions rather than genes.
 - **[EpiAgent](epiagent.md), [ChromFound](chromfound.md), [Atacformer](atacformer.md)**: later scATAC-seq foundation models that work at single-cell resolution and target cell-level tasks (annotation, integration). GET works on pseudobulk cell types and targets regulation-level tasks (expression, CREs, TF interactions).
 
 ## 6. Limitations and open questions

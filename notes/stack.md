@@ -81,7 +81,7 @@ The key insight is that making context part of the input changes what zero-shot 
 - **[Tabula](tabula.md)**: also frames single-cell data as a table, but attends only over genes within a cell. Stack's tabular blocks attend both within cells and across cells, after TabPFN and TabICL.
 - **[PULSAR](pulsar.md)**: also uses cells as tokens over a sample, but compresses the set into a donor embedding on top of frozen UCE. Stack learns end-to-end from counts and keeps per-cell outputs.
 - **[UCE](uce.md)** / **[TranscriptFormer](transcriptformer.md)**: independent-cell embedding baselines that Stack beats on probing. Unlike them, Stack has no cross-species gene representation.
-- **scVI**: Stack's decoder borrows scVI's negative-binomial generative process, but the latent is high-dimensional and context-dependent.
+- **[scVI](https://doi.org/10.1038/s41592-018-0229-2)**: Stack's decoder borrows scVI's negative-binomial generative process, but the latent is high-dimensional and context-dependent.
 
 ## 6. Limitations and open questions
 

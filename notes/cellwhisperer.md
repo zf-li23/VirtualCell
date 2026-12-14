@@ -70,7 +70,7 @@ The most useful result is that zero-shot annotation from a text query reaches th
 - **[LangCell](langcell.md)**: the closest single-cell CLIP analogue (Geneformer + PubMedBERT with contrastive and matching losses on CELLxGENE cells with ontology text); CellWhisperer differs in using GEO bulk data with LLM-curated descriptions, pseudo-bulk training and an attached chat model.
 - **[Cell2Sentence](cell2sentence.md)** / **[C2S-Scale](c2s-scale.md)**: the alternative route of feeding gene-name text to an LLM; the authors note this needs an expensive LLM pass per cell, while CellWhisperer scores millions of cells with a cheap embedding model.
 - **[InstructCell](instructcell.md)** and **[scMMGPT](scmmgpt.md)**: also connect a cell encoder to a language model for instruction following and generation; CellWhisperer's chat model only reads cells (soft tokens) and does not generate expression.
-- **CLIP / LiT / LLaVA**: the vision-language recipes reused almost directly for the embedding and chat parts.
+- **[CLIP](https://arxiv.org/abs/2103.00020) / [LiT](https://doi.org/10.1109/CVPR52688.2022.01759) / [LLaVA](https://arxiv.org/abs/2304.08485)**: the vision-language recipes reused almost directly for the embedding and chat parts.
 
 ## 6. Limitations and open questions
 

@@ -58,7 +58,7 @@ The finding worth remembering is how much of the gene-level benchmark performanc
 - **[Cell2Sentence](cell2sentence.md)**: developed independently at the same time; also writes cells as ranked gene-name sentences, but fine-tunes a generative LLM on them, whereas GenePT-s only embeds the sentence with a frozen model.
 - **[scELMo](scelmo.md)**: a direct extension of the same recipe; uses GPT-3.5 to write gene descriptions and embeds them, adds a fine-tuning framework and tests more tasks (perturbation, integration).
 - **[CELLama](cellama.md)**: replaces the closed OpenAI embedding with an open sentence-transformer and fine-tunes it on cell sentences, building on the GenePT-s idea.
-- **Gene2vec**: an expression co-occurrence gene embedding used as a baseline; GenePT shows text-derived vectors outperform it on most gene tasks.
+- **[Gene2vec](https://doi.org/10.1186/s12864-018-5370-x)**: an expression co-occurrence gene embedding used as a baseline; GenePT shows text-derived vectors outperform it on most gene tasks.
 
 ## 6. Limitations and open questions
 

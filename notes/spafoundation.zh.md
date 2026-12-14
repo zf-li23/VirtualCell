@@ -57,9 +57,9 @@ HEST-1K（去掉下游数据集）──> spot 处的 224×224 图像块
 
 ## 5. 相关工作
 
-- **iBOT / BEiT**：SpaFoundation 的预训练就是把 iBOT 用在空间转录组组织学图像上，没有描述结构上的改动。
-- **UNI、CONCH、CHIEF**：通用病理基础模型，SpaFoundation 以它们为对立面定位自身，却没有与之比较。
-- **HistoGene、His2ST、BLEEP、TRIPLEX、ST-Net**：专门的组织学到表达方法，是主要基线。
+- **[iBOT](https://arxiv.org/abs/2111.07832) / [BEiT](https://arxiv.org/abs/2106.08254)**：SpaFoundation 的预训练就是把 iBOT 用在空间转录组组织学图像上，没有描述结构上的改动。
+- **[UNI](https://doi.org/10.1038/s41591-024-02857-3)、[CONCH](https://doi.org/10.1038/s41591-024-02856-4)、[CHIEF](https://doi.org/10.1038/s41586-024-07894-z)**：通用病理基础模型，SpaFoundation 以它们为对立面定位自身，却没有与之比较。
+- **[HistoGene](https://doi.org/10.1101/2021.11.28.470212)、[His2ST](https://doi.org/10.1093/bib/bbac297)、[BLEEP](https://arxiv.org/abs/2306.01859)、[TRIPLEX](https://doi.org/10.1109/CVPR52733.2024.01101)、[ST-Net](https://doi.org/10.1038/s41551-020-0578-x)**：专门的组织学到表达方法，是主要基线。
 - **[OmiCLIP](omiclip.md)**：演化树上另一个连接组织学与空间转录组的模型，在预训练中就把图像与表达对齐；SpaFoundation 预训练只用图像，表达在微调时才加入。
 - **[Novae](novae.md)**：把病理基础模型（CONCH）作为表达图模型的可选附加输入；SpaFoundation 方向相反，以图像为主要输入。
 

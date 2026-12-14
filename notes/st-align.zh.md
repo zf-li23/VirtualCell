@@ -57,8 +57,8 @@ Visium 切片：H&E + spot（坐标、表达）
 
 ## 5. 相关工作
 
-- **CLIP / PLIP**：ST-Align 所基于并对比的对比式图文框架（在相同数据上重新训练）；ST-Align 增加了 niche 尺度视图和跨尺度损失。
-- **UNI 与 [scGPT](scgpt.md)**：分别作为 niche 图像和 spot 表达的预训练编码器，而非从零训练。
+- **[CLIP](https://arxiv.org/abs/2103.00020) / [PLIP](https://doi.org/10.1038/s41591-023-02504-3)**：ST-Align 所基于并对比的对比式图文框架（在相同数据上重新训练）；ST-Align 增加了 niche 尺度视图和跨尺度损失。
+- **[UNI](https://doi.org/10.1038/s41591-024-02857-3) / [scGPT](scgpt.md)**：分别作为 niche 图像和 spot 表达的预训练编码器，而非从零训练。
 - **[OmiCLIP](omiclip.md)**：演化树上另一个对组织学与转录组做对比配对的模型；ST-Align 的区别在于显式的 spot–niche 层级。
 - **[SpaFoundation](spafoundation.md)**：同样面向空间转录组的组织学，但只预训练图像编码器，表达在微调时才加入；ST-Align 则联合学习两种模态。
 - **[Novae](novae.md)**：在大量细胞上建图来建模邻域，图像特征只是可选项；ST-Align 的 niche 是固定的极小邻域（K = 3），放在双模态对比学习框架里。

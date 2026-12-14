@@ -82,7 +82,7 @@ Genecorpus-30M 汇集自 GEO、SRA、HCA、Single Cell Portal、PanglaoDB 等大
 
 ## 5. 相关工作
 
-- **BERT**：Geneformer 改造了掩码语言模型，基因作为 token，排名作为位置。
+- **[BERT](https://doi.org/10.18653/v1/N19-1423)**：Geneformer 改造了掩码语言模型，基因作为 token，排名作为位置。
 - **[scBERT](scbert.md)**：同期模型，用 Performer 注意力保留全部基因的分箱表达值，目标是注释；Geneformer 丢弃表达值，依靠排名和语料级归一化，目标是网络生物学。
 - **[tGPT](tgpt.md)**：同样把细胞编码为排序的基因列表，但按原始表达排序，并做自回归的下一个基因预测。
 - **[GeneCompass](genecompass.md)**：在类似的排序编码上加入表达值、先验知识嵌入和小鼠数据。

@@ -72,7 +72,7 @@ token 嵌入（无位置编码）→ L 层 Transformer encoder
 - **[EpiAgent](epiagent.md)**：主要基线。两者都把细胞映射到固定的区域词表，但 EpiAgent 按 TF-IDF 排序、使用 rank 嵌入、模型大得多；Atacformer 用无序集合、不加位置、ELECTRA 预训练，报告速度更快，可视化整合效果相当。
 - **[ChromFound](chromfound.md)**：相反的设计：没有词表，用坐标嵌入和连续值，靠 Mamba 覆盖全基因组。Atacformer 主张离散 token，以换取区域层面的可解释性。
 - **[Geneformer](geneformer.md)**：CRAFT 中的 RNA encoder。Atacformer 在染色质这一侧采用了不依赖排序的对应设计，两者以 CLIP 方式结合。
-- **scEmbed / region2vec**（同一课题组）：Word2Vec 式的区域嵌入，Atacformer 在其基础上换成了上下文化的 Transformer。
+- **[scEmbed](https://doi.org/10.1093/nargab/lqae073) / [region2vec](https://doi.org/10.1093/bioinformatics/btab439)**（同一课题组）：Word2Vec 式的区域嵌入，Atacformer 在其基础上换成了上下文化的 Transformer。
 
 ## 6. 局限与思考
 

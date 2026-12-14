@@ -60,7 +60,7 @@
 
 ## 5. 相关工作
 
-- **Perceiver IO**：Exceiver 直接沿用其架构，贡献在于单细胞输入编码、零值屏蔽和 DNM。
+- **[Perceiver IO](https://arxiv.org/abs/2107.14795)**：Exceiver 直接沿用其架构，贡献在于单细胞输入编码、零值屏蔽和 DNM。
 - **[scBERT](scbert.md)**：同期同样试图建模全部基因，但用的是 Performer 线性注意力、表达分箱 token 和分类式掩码预测；Exceiver 则用连续值缩放基因嵌入并做回归。
 - **[xTrimoGene](xtrimogene.md)** / **[scFoundation](scfoundation.md)**：同样把零表达基因排除在昂贵的 encoder 之外，并用回归解码被掩码的值，但规模大得多。
 - **[scGPT](scgpt.md)**：后来的模型，同样放大了带表达值的基因 token，但对基因子集使用标准注意力。

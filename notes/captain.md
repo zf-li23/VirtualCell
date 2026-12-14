@@ -68,10 +68,10 @@ The lasting contribution is mostly data-centric, as the authors themselves say: 
 ## 5. Related work
 
 - **[scGPT](scgpt.md)**: the RNA encoder's architecture, value binning and initial weights come directly from scGPT. CAPTAIN adds a protein encoder and prior-knowledge embeddings.
-- **GeneCompass**: the source of the prior-knowledge gene embeddings (GRN, promoter, gene family, co-expression).
+- **[GeneCompass](genecompass.md)**: the source of the prior-knowledge gene embeddings (GRN, promoter, gene family, co-expression).
 - **[scTranslator](sctranslator.md)**: a pretrained RNA→protein translator and baseline. scTranslator decodes arbitrary protein IDs from bulk-plus-single-cell pretraining. CAPTAIN fixes a curated surface-protein vocabulary and learns a joint representation from 4.2M real co-assayed cells.
 - **[scLinguist](sclinguist.md)**: a contemporaneous RNA→protein foundation model that pretrains each modality on unpaired data. CAPTAIN instead pretrains only on paired data, with the RNA side borrowed from scGPT.
-- **totalVI / sciPENN / Seurat**: per-dataset or reference-based protein imputation baselines. CAPTAIN borrows sciPENN's protein normalisation.
+- **[totalVI](https://doi.org/10.1038/s41592-020-01050-x) / [sciPENN](https://doi.org/10.1038/s42256-022-00545-w) / [Seurat v4](https://doi.org/10.1016/j.cell.2021.04.048)**: per-dataset or reference-based protein imputation baselines. CAPTAIN borrows sciPENN's protein normalisation.
 
 ## 6. Limitations and open questions
 

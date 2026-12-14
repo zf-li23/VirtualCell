@@ -64,9 +64,9 @@ The key claim is that, for spatial modelling, the number of neighbouring cells i
 
 ## 5. Related work
 
-- **xTrimoGene**: the asymmetric encoder–decoder and zero/non-zero masking scheme are taken from it; AIDO.Tissue extends the input from one cell to a multi-cell neighbourhood.
+- **[xTrimoGene](xtrimogene.md)**: the asymmetric encoder–decoder and zero/non-zero masking scheme are taken from it; AIDO.Tissue extends the input from one cell to a multi-cell neighbourhood.
 - **[Nicheformer](nicheformer.md)**: provides the downstream benchmark; AIDO.Tissue contrasts its single-cell-per-sample design with explicit multi-cell input.
-- **CellPLM**: the other spatial baseline, which models cell–cell relations at the cell-embedding level rather than gene-level attention across cells.
+- **[CellPLM](cellplm.md)**: the other spatial baseline, which models cell–cell relations at the cell-embedding level rather than gene-level attention across cells.
 - **[scGPT-spatial](scgpt-spatial.md)** and **[SToFM](stofm.md)**: other ways to bring neighbours in — through a neighbourhood loss or through a cell-level transformer over many cells — whereas AIDO.Tissue mixes neighbours at the gene-token level.
 
 ## 6. Limitations and open questions

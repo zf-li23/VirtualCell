@@ -52,7 +52,7 @@
 - **[Cell2Sentence](cell2sentence.md)**：同期独立工作，同样把细胞写成排序后的基因名句子，但在其上微调生成式 LLM；GenePT-s 只是用冻结模型对句子做嵌入。
 - **[scELMo](scelmo.md)**：同一配方的直接扩展，让 GPT-3.5 生成基因描述再嵌入，增加了微调框架，并测试了更多任务（扰动、整合）。
 - **[CELLama](cellama.md)**：把闭源的 OpenAI 嵌入换成开源 sentence-transformer，并在细胞句子上微调，延续了 GenePT-s 的想法。
-- **Gene2vec**：基于表达共现的基因嵌入，作为基线；GenePT 表明文本得来的向量在多数基因任务上优于它。
+- **[Gene2vec](https://doi.org/10.1186/s12864-018-5370-x)**：基于表达共现的基因嵌入，作为基线；GenePT 表明文本得来的向量在多数基因任务上优于它。
 
 ## 6. 局限与思考
 

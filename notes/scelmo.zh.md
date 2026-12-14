@@ -56,7 +56,7 @@ LLM 既可以作为知识来源（总结某个特征的功能），也可以作�
 
 - **[GenePT](genept.md)**：直接前身（有共同作者）；scELMo 把 GenePT-w 视为特例（NCBI 文本 + 算术平均），增加了 LLM 写的描述、加权平均、细胞级嵌入和微调框架。
 - **[CELLama](cellama.md)**：同期的文本嵌入路线，把每个细胞写成句子并微调开源 sentence-transformer，避开闭源 API。
-- **GEARS / CPA / CINEMA-OT**：scELMo 增强而非替代的现有扰动模型；这种把 LLM 基因嵌入作为插件的用法是它相对 GenePT 的独特贡献。
+- **[GEARS](https://www.nature.com/articles/s41587-023-01905-6) / [CPA](https://doi.org/10.15252/msb.202211517) / [CINEMA-OT](https://www.nature.com/articles/s41592-023-02040-5)**：scELMo 增强而非替代的现有扰动模型；这种把 LLM 基因嵌入作为插件的用法是它相对 GenePT 的独特贡献。
 
 ## 6. 局限与思考
 

@@ -72,8 +72,8 @@ hg38 序列 ──扫描 2,179 个 PWM，合并为 282 个 motif cluster──> 
 
 ## 5. 相关工作
 
-- **Enformer**：主要基线和架构参照。Enformer 以原始序列为输入，绑定于训练 track。GET 用区域 × motif token 加可及性取代碱基级序列，沿用其 Poisson 损失，并加入掩码预训练以实现跨细胞类型泛化。
-- **Geneformer、[scGPT](scgpt.md)、scFoundation**：作为动机引用的转录组基础模型。GET 把"预训练 + 微调"的范式搬到染色质上，但 token 是基因组区域而不是基因。
+- **[Enformer](https://doi.org/10.1038/s41592-021-01252-x)**：主要基线和架构参照。Enformer 以原始序列为输入，绑定于训练 track。GET 用区域 × motif token 加可及性取代碱基级序列，沿用其 Poisson 损失，并加入掩码预训练以实现跨细胞类型泛化。
+- **[Geneformer](geneformer.md)、[scGPT](scgpt.md)、[scFoundation](scfoundation.md)**：作为动机引用的转录组基础模型。GET 把"预训练 + 微调"的范式搬到染色质上，但 token 是基因组区域而不是基因。
 - **[EpiAgent](epiagent.md)、[ChromFound](chromfound.md)、[Atacformer](atacformer.md)**：之后出现的 scATAC-seq 基础模型，在单细胞分辨率上工作，面向细胞层面的任务（注释、整合）；GET 在 pseudobulk 细胞类型层面工作，面向调控层面的任务（表达、CRE、TF 相互作用）。
 
 ## 6. 局限与思考

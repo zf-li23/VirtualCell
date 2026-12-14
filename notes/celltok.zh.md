@@ -59,7 +59,7 @@ GPT-4o 把每个细胞的元数据写成一句描述，得到码-文本配对。
 - **[CellWhisperer](cellwhisperer.md)**：CLIP 式匹配加软 token 对话；CellTok 把这种"匹配"范式与让细胞成为一等词表成员的生成范式相对照。
 - **[RVQ-Alpha](rvq-alpha.md)**：同样把细胞离散化为码供 LLM 使用，采用残差向量量化，而不是 CellTok 的分段码本。
 - **[CellHermes](cellhermes.md)**：另一种接口选择，用文本定义的方式向 LLM 呈现细胞，而不是学习细胞 token。
-- **Chameleon 式 early-fusion 模型与 VQ-VAE**：CellTok 迁移到单细胞数据的视觉-语言方案。
+- **[Chameleon](https://arxiv.org/abs/2405.09818) / [VQ-VAE](https://arxiv.org/abs/1711.00937)**（Chameleon 式 early-fusion 模型与 VQ-VAE）：CellTok 迁移到单细胞数据的视觉-语言方案。
 
 ## 6. 局限与思考
 

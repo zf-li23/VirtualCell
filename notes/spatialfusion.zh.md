@@ -66,7 +66,7 @@ h_i ──► Leiden 聚类 ──► 微环境（niche）
 - **[OmiCLIP](omiclip.md)**：同样融合 H&E 和转录组，但以对比学习在 spot 层面进行，不使用空间坐标；在未见过的前列腺组织上，它的图像嵌入是最强对手，而在其他场景中它的嵌入倾向于把空间上相邻的图块聚在一起。
 - **[scGPT](scgpt.md)**：作为冻结的表达编码器；SpatialFusion 继承了它的批次稳健性，也继承了它的偏差。
 - **[Novae](novae.md)**：思路最接近，是基于图的空间基础模型，用于空间域推断；SpatialFusion 加入了组织学和通路监督，并使用冻结的上游编码器而不是自己训练。
-- **NicheCompass / BANKSY**：专用的微环境识别方法，SpatialFusion 的目标是在不按数据集重训的情况下达到它们的水平。
+- **[NicheCompass](https://www.nature.com/articles/s41588-025-02120-6) / [BANKSY](https://doi.org/10.1038/s41588-024-01664-3)**：专用的微环境识别方法，SpatialFusion 的目标是在不按数据集重训的情况下达到它们的水平。
 - **[STORM](storm.md)**：同期的 H&E+ST 融合模型，结构同样是"冻结 spot 编码器 + 小型空间融合"，但在 5×5 spot 窗口上做掩码建模、规模大得多，目标是表达预测和临床结局，而不是微环境发现。
 
 ## 6. 局限与思考
