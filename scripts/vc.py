@@ -425,8 +425,14 @@ def meta(page: str, name: str) -> str:
     return html.unescape(m.group(1)) if m else ""
 
 
+PAYWALL = re.compile(r"Access through your institution|Buy article|Subscribe to this journal|Rent or buy"
+                     r"|Purchase this article|Get full text access|Log in to view", re.I)
+
+
 def is_full(text: str) -> bool:
     """参考文献之前的正文足够长才算全文（付费墙页面通常只有摘要和可用性声明）。"""
+    if PAYWALL.search(text):
+        return False
     cut = [m.start() for m in re.finditer(r"(?im)^\s*(references|bibliography)\s*$", text) if m.start() > len(text) * 0.2]
     body = text[:cut[0]] if cut else text
     return len(body.split()) >= MIN_WORDS
