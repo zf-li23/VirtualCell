@@ -586,12 +586,20 @@ def fetch_one(n: Node) -> dict:
     papers = CACHE / "papers"
     txt, pdf, abs_ = papers / f"{nid}.txt", papers / f"{nid}.pdf", papers / f"{nid}.abs.txt"
     why_f = papers / f"{nid}.why"
+    page = papers / f"{nid}.html"
+    # 手动放入的 PDF / 网页比现有文本新时重新转换
+    manual = max((f for f in (pdf, page) if f.exists()), key=lambda f: f.stat().st_mtime, default=None)
+    if manual and txt.exists() and manual.stat().st_mtime > txt.stat().st_mtime:
+        txt.unlink()
     res = {"node": n, "id": nid, "paper": "", "why": "", "code": n.raw.get("code", ""), "clone": ""}
     if txt.exists():
         res["paper"] = "cached"
-    elif pdf.exists():
+    elif manual is pdf:
         txt.write_text(pdf_to_text(pdf.read_bytes()), encoding="utf-8")
         res["paper"] = "pdf"
+    elif manual is page:   # 浏览器“另存为网页”保存的全文页面
+        txt.write_text(html_to_text(page.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
+        res["paper"] = "html"
     elif n.entry is None:
         res["why"] = "上游未收录，没有论文链接"
     else:
@@ -643,6 +651,8 @@ def cmd_fetch(a) -> int:
     lines = ["# 需要手动下载的论文", "",
              "> 由 `python scripts/vc.py fetch` 生成。在浏览器中打开链接下载 PDF，"
              "存为 `cache/papers/<文件名>`，然后运行 `python scripts/vc.py fetch --all`。", "",
+             "> PDF 打不开时，也可以打开全文网页（bioRxiv 链接后加 `.full`），另存为“网页，仅 HTML”，"
+             "文件名用 `<id>.html`；或把全文复制粘贴到 `<id>.txt`。", "",
              f"共 {len(manual)} 篇。", "",
              "| 模型 | 文件名 | 原因 | 链接 |", "|---|---|---|---|"]
     for n, nid in sorted(manual, key=lambda x: x[0].name.lower()):
