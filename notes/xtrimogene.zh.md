@@ -7,7 +7,8 @@
 | 架构 | 非对称 encoder-decoder：在非零 token 上用标准 Transformer encoder，在全长基因上用更小的 Performer decoder |
 | 输入 | 19,264 个基因；token = auto-discretization 表达嵌入 + 可学习基因嵌入 |
 | 训练目标 | 被掩码表达值的回归（MSE），零值和非零值位置都会被掩码 |
-| 规模 | 3M / 10M / 100M 参数三个模型；约 500 万个来自 GEO 的人类细胞（约 500 亿有效基因 token） |
+| 参数量 | 3M、10M、100M |
+| 训练数据 | 约 500 万个来自 GEO 的人类细胞（约 500 亿有效基因 token） |
 
 ## 1. 问题与动机
 

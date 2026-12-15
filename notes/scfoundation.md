@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | xTrimoGene: vanilla Transformer encoder on non-zero, unmasked genes (~10% of length) + Performer decoder over all genes |
 | Input | 19,264 genes; token = continuous value embedding (learned weighted sum of bin embeddings) + gene embedding; plus two total-count tokens T (target) and S (source) |
 | Objective | Read-depth-aware masked regression: predict raw expression at masked positions (30% of zero and non-zero values) from a downsampled or unchanged input |
-| Scale | ~100M parameters; over 50 million human scRNA-seq profiles from 100+ tissue types, healthy, disease and tumour |
+| Parameters | about 100M (3M and 10M models in the scaling study) |
+| Training data | Over 50 million human scRNA-seq profiles from 100+ tissue types, healthy, disease and tumour |
 
 ## 1. Problem and motivation
 

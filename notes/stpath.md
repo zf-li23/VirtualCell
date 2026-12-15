@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 4-layer Transformer (hidden 512, 4 heads) with frame-averaging spatial attention bias; frozen Gigapath patch encoder for spot images |
 | Input | One token per spot: Gigapath image feature + linear projection of log1p expression over a 38,984-gene vocabulary (masked for most spots) + organ and technology embeddings; spot coordinates |
 | Objective | MSE regression of masked gene expression, with Beta(10,1) masking rate and HVG-biased gene targets |
-| Scale | 928 pretraining WSIs (983 after deduplication, 5% held for validation) from HEST-1K and STImage-1k4m; 17 organs; Visium, Visium HD, Xenium and ST |
+| Parameters | not reported (frozen Gigapath; a small 4-layer Transformer is trained) |
+| Training data | 928 pretraining WSIs (983 after deduplication, 5% held for validation) from HEST-1K and STImage-1k4m; 17 organs; Visium, Visium HD, Xenium and ST |
 
 ## 1. Problem and motivation
 

@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Asymmetric transformer encoder–decoder (xTrimoGene style): encoder on expressed genes of all cells, decoder on the centre cell only |
 | Input | Centre cell + k ∈ {8, 16, 32, 64} nearest neighbours; each gene token = gene embedding + expression-value MLP embedding + 2D rotary position over (gene index, cell index); 19,264-gene vocabulary |
 | Objective | MSE on masked expression values of the centre cell, with column-wise masking (the same gene masked in all cells) |
-| Scale | 3M and 60M parameters · about 22M cells from about 76 slides (Vizgen, NanoString, 10x Genomics) |
+| Parameters | 3M, 60M |
+| Training data | About 22M cells from about 76 slides (Vizgen, NanoString, 10x Genomics) |
 
 ## 1. Problem and motivation
 

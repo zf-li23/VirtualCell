@@ -7,7 +7,8 @@
 | 架构 | 两个模块：State Transition（ST），作用在细胞集合上的双向 transformer（LLaMA 或 GPT-2 骨干）；State Embedding（SE），transformer encoder 加 MLP decoder |
 | 输入 | ST：一组对照细胞（前 2,000 个 HVG 表达或 SE 嵌入）+ 扰动标签（one-hot）+ 可选批次；SE：每个细胞表达最高的 2,048 个基因，每个基因用 ESM-2 蛋白嵌入加表达值嵌入表示 |
 | 训练目标 | ST：预测与真实扰动细胞集合之间的 MMD（energy distance 核）；SE：沿两个方向重建表达（细胞内跨基因、基因跨细胞） |
-| 规模 | SE 约 600M 参数（另发布 100M 版本），训练于 1.67 亿个人类细胞（CZ CELLxGENE、scBaseCount、Tahoe-100M）；ST 训练于超过 1 亿个扰动细胞 |
+| 参数量 | SE 约 600M（另发布 100M 版本）；ST 论文未报告 |
+| 训练数据 | SE：1.67 亿个人类细胞（CZ CELLxGENE、scBaseCount、Tahoe-100M）；ST：超过 1 亿个扰动细胞 |
 
 ## 1. 问题与动机
 

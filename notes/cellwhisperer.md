@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Two models. Embedding model: frozen Geneformer (transcriptome) + fine-tuned BioBERT (text), each with an MLP adapter into a shared 2,048-d space (CLIP / LiT). Chat model: Mistral 7B with a 2-layer adapter that maps one transcriptome embedding to 8 LLM token embeddings (LLaVA) |
 | Input | Bulk RNA-seq or (pseudo-bulk / single-cell) scRNA-seq profile, top 2,048 genes ranked by expression; free-text queries or questions |
 | Objective | InfoNCE contrastive loss between transcriptomes and textual annotations; then autoregressive answer generation on transcriptome-grounded conversations |
-| Scale | 1,082,413 transcriptome-text pairs (705,430 GEO / ARCHS4 samples + 376,983 CELLxGENE Census pseudo-bulks from 257 studies); 106,610 training conversations; text curation about 5,000 A100 GPU hours, embedding training under 24 h on one A100, chat fine-tuning 3 h on four A100s |
+| Parameters | Chat model on Mistral 7B with a 2-layer adapter; embedding model on frozen Geneformer + fine-tuned BioBERT; adapter sizes not reported |
+| Training data | 1,082,413 transcriptome-text pairs (705,430 GEO / ARCHS4 samples + 376,983 CELLxGENE Census pseudo-bulks from 257 studies); 106,610 training conversations; text curation about 5,000 A100 GPU hours, embedding training under 24 h on one A100, chat fine-tuning 3 h on four A100s |
 
 ## 1. Problem and motivation
 

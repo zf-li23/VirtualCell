@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 1-layer projection into n = 100 learned gene-module tokens per cell → 6 or 9 tabular blocks (intra-cell MHA over tokens, inter-cell MHA over the set, token-wise FFN) → cell-wise MLP decoder to negative binomial parameters |
 | Input | A set of K = 256 cells from one experiment (sample), over a union-of-HVG gene list (at most 15,012 genes); no gene-ID tokens, no [CLS] |
 | Objective | Pretraining: NB reconstruction of genes masked across all cells of the set (rectangular mask, ratio drawn from 0.1–0.8) + sliced-Wasserstein regulariser pulling embeddings to a set-centred standard Gaussian. Post-training: self-distillation with an EMA teacher to reconstruct held-out target cells from type-matched query cells given prompt cells |
-| Scale | Pretrained on 149M human cells from 19,978 scBaseCount samples (configurations from 69M to 629M parameters); post-trained on about 55M CELLxGENE cells plus Parse 10M PBMC (12 donors × 90 cytokines) |
+| Parameters | 69M to 629M across configurations; the count of the Large model used for main results is not stated |
+| Training data | Pretrained on 149M human cells from 19,978 scBaseCount samples; post-trained on about 55M CELLxGENE cells plus Parse 10M PBMC (12 donors × 90 cytokines) |
 
 ## 1. Problem and motivation
 

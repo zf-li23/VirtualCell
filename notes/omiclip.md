@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Contrastive dual encoder following CoCa: ViT image encoder (224×224 input) and causal-masking Transformer text encoder (76 tokens) |
 | Input | H&E patch cropped to the Visium spot; text sentence of the top 50 expressed gene symbols of that spot (housekeeping genes removed, ranked by expression) |
 | Objective | Image–text contrastive loss between paired patch and gene sentence |
-| Scale | ST-bank: 2.2 million patch–transcriptome pairs from 1,007 Visium samples, 113 studies, 32 organs; trained 20 epochs on one A100 |
+| Parameters | not reported |
+| Training data | ST-bank: 2.2 million patch–transcriptome pairs from 1,007 Visium samples, 113 studies, 32 organs; trained 20 epochs on one A100 |
 
 ## 1. Problem and motivation
 

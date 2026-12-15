@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Performer encoder (linear-attention Transformer), 6 layers, 10 heads, 200-dim embeddings |
 | Input | All genes (over 16,000) in a fixed order, no HVG selection; each token = binned log-normalised expression embedding + gene2vec gene embedding |
 | Objective | Pretraining: cross-entropy reconstruction of masked non-zero expression bins. Fine-tuning: cell type classification |
-| Scale | Pretrained on PanglaoDB: 209 human datasets, 74 tissues, 1,126,580 cells |
+| Parameters | not reported |
+| Training data | PanglaoDB: 209 human datasets, 74 tissues, 1,126,580 cells |
 
 ## 1. Problem and motivation
 

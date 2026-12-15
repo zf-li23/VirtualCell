@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Frozen scGPT (expression) and UNI (256×256 H&E patch per cell) → multimodal autoencoder (~280k params) → 2-layer graph convolutional masked autoencoder on a 30-NN spatial graph (~2k params) |
 | Input | Per cell: raw counts and an H&E patch centred on the cell; spatial coordinates; PROGENy scores for 10 cancer-relevant pathways as auxiliary targets |
 | Objective | mAE: within- and cross-modality reconstruction + latent alignment penalty; GCMAE: masked node-feature reconstruction + pathway-activity regression |
-| Scale | 51 Xenium samples from HEST-1k, ~11 million cells, 12 tissue types; trains with under 5 MB VRAM |
+| Parameters | about 280k (multimodal autoencoder) + about 2k (graph autoencoder) trainable, on frozen scGPT and UNI |
+| Training data | 51 Xenium samples from HEST-1k, ~11 million cells, 12 tissue types; trains with under 5 MB VRAM |
 
 ## 1. Problem and motivation
 

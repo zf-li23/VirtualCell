@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | LLaMA-3.1-8B-Instruct with LoRA; no new tokens or modules; embeddings taken from the last token of the last layer (4,096-d) |
 | Input | Cell sentences of the top 100 expressed protein-coding genes (optionally with cell metadata); PPI neighbourhoods up to 3 hops written as text; natural-language task instructions |
 | Objective | Next-token loss on instruction-answer pairs that emulate masked gene modeling, autoregressive gene prediction, masked node prediction and masked link prediction |
-| Scale | Pretraining uses 0.1M transcriptome instructions (from about 1M CELLxGENE cells) + about 0.2M PPI instructions (BioGRID, about 20,000 genes), sampled from about 6M generated pairs |
+| Parameters | 8B (LLaMA-3.1-8B-Instruct, LoRA-tuned) |
+| Training data | Pretraining uses 0.1M transcriptome instructions (from about 1M CELLxGENE cells) + about 0.2M PPI instructions (BioGRID, about 20,000 genes), sampled from about 6M generated pairs |
 
 ## 1. Problem and motivation
 

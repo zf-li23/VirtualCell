@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 12-layer bidirectional transformer encoder, RoPE attention, SwiGLU, Pre-RMSNorm; a latent anchor token [LAT]; ~94.5M parameters |
 | Input | Top 1,200 genes per cell chosen and ordered by entropy-normalised serialisation (expression divided by population-level gene entropy); embedding = gene identity + expression value, no absolute position |
 | Objective | Dual denoising loss on masked positions: cross-entropy for gene identity + MSE for expression value; masking rate t ~ U(0,1) per cell |
-| Scale | 59,162,450 cells from a proprietary multi-tissue corpus; vocabulary 41,818 genes; four epochs |
+| Parameters | about 94.5M |
+| Training data | 59,162,450 cells from a proprietary multi-tissue corpus; vocabulary 41,818 genes; four epochs |
 
 ## 1. Problem and motivation
 

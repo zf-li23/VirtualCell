@@ -7,7 +7,8 @@
 | 架构 | 4 个堆叠的双向 Hyena block（Hyena 阶数 N = 3），基于 Hyena / HyenaDNA 代码实现 |
 | 输入 | 按固定顺序排列的全部 19,306 个基因；token = log 归一化值的线性投影 + 可学习基因嵌入 |
 | 训练目标 | 掩码表达建模：对被掩码的非零值做 MSE |
-| 规模 | 在两个人脑 snRNA-seq 数据集上预训练（Kamath et al. 与 Wang et al.，帕金森病黑质）；未报告参数量 |
+| 参数量 | 论文未报告 |
+| 训练数据 | 两个人脑 snRNA-seq 数据集（Kamath et al. 与 Wang et al.，帕金森病黑质） |
 
 ## 1. 问题与动机
 

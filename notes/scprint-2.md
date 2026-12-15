@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Bidirectional transformer encoder (Flash-Attention-3, grouped-query attention) → XPressor compressor that turns gene outputs into a set of class-specific cell tokens (each regularised by a VAE) → decoder that cross-attends from gene identity/location to the cell tokens |
 | Input | Gene tokens = ESM3 protein embedding with a trainable adapter + genomic location + expression of the cell; a GNN encodes the expression of 0–6 nearest-neighbour cells into each gene token; up to 3,200 genes in pretraining, variable context |
 | Objective | Denoising (~70% of counts removed) with a ZiNB+MSE reconstruction loss, ontology-graph-aware hierarchical classification of nine label classes, bottleneck reconstruction from cell tokens, KL on VAE cell tokens, and a dissimilarity loss between cell tokens |
-| Scale | 20M active parameters · scPRINT-2 corpus: >350M cells from CELLxGENE, Tahoe-100M and scBasecount (20,000 reprocessed GEO datasets), 16 organisms, ~400,000 genes, 25 TB |
+| Parameters | 20M active |
+| Training data | scPRINT-2 corpus: >350M cells from CELLxGENE, Tahoe-100M and scBasecount (20,000 reprocessed GEO datasets), 16 organisms, ~400,000 genes, 25 TB |
 
 ## 1. Problem and motivation
 

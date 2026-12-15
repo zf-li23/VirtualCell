@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Pre-Norm Transformer encoder (32 layers for Tx1-3B) with a gene-aware and a cell-aware expression decoder; family of 70M, 1.3B and 3B models |
 | Input | Fixed-length sequence of randomly sampled expressed genes: gene identity embedding + binned expression embedding + mask embedding; `<cls>` token and an optional `<drug>` token initialized from Morgan fingerprints |
 | Objective | MSE regression of binned expression at masked positions (50% mask ratio), equally weighted between a token-level head and a cell-embedding-only head |
-| Scale | Up to 3B parameters; up to 266M cells from Tahoe-100M, Arc scBaseCount and CZ CELLxGENE; vocabulary of about 67,000 coding and non-coding genes |
+| Parameters | 70M, 1.3B, 3B |
+| Training data | Up to 266M cells from Tahoe-100M, Arc scBaseCount and CZ CELLxGENE; vocabulary of about 67,000 coding and non-coding genes |
 
 ## 1. Problem and motivation
 

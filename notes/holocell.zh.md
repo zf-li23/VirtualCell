@@ -7,7 +7,8 @@
 | 架构 | 24 层双向 pre-norm Transformer encoder，隐藏维度 1280，20 个头，SwiGLU FFN（5120），RMSNorm，旋转位置编码，FlashAttention-2；三路输入嵌入（identity 1、identity 2、value）相加，输出端每个位置接三个预测头 |
 | 输入 | 每个细胞取非零元素，按处理后的信号降序排列，长度上限 8192（ATAC）、4096（RNA）、1024（蛋白）；每个元素是一个三元组：锚定基因；模态 token，或对 cCRE 而言是它到锚定基因的距离名次；分成 512 档的数值。配对细胞按 `[CLS] ATAC [SEP] RNA [SEP] protein [SEP]` 拼接 |
 | 训练目标 | 动态 span 掩码（掩码比例取自 U(0,1)，span 长 1–16，三个 token 字段都算交叉熵）+ 由 CLS 重建信号（ATAC 用 BCE，RNA/蛋白用 MSE）+ 细胞–元素对齐；后训练阶段再加入跨模态生成，用一个插补用的转换 token 衔接 |
-| 规模 | 8.6 亿以上参数；HMOC-468M：6,790 万 RNA、1,140 万 ATAC（cCRE 超过 135 万个）、3.835 亿蛋白（大部分是 CyTOF）、240 万配对 ATAC–RNA、290 万配对 RNA–protein 细胞；总计超过 4,250 亿 token |
+| 参数量 | 8.6 亿以上 |
+| 训练数据 | HMOC-468M：6,790 万 RNA、1,140 万 ATAC（cCRE 超过 135 万个）、3.835 亿蛋白（大部分是 CyTOF）、240 万配对 ATAC–RNA、290 万配对 RNA–protein 细胞；总计超过 4,250 亿 token |
 
 ## 1. 问题与动机
 

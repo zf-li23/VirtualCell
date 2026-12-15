@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | No pretrained single-cell model; GPT-3.5 generates text descriptions and their embeddings; downstream uses matrix pooling, a small contrastive MLP adaptor, or plug-ins to CINEMA-OT / CPA / GEARS |
 | Input | Normalised expression (scRNA-seq, CITE-seq, CyTOF) plus LLM-written descriptions of features (genes, proteins) and optionally of cell-level metadata (cell types) |
 | Objective | Zero-shot: none. Fine-tuning: classification loss + contrastive loss (λ = 100) for annotation and disease-state models; original objectives of CPA / GEARS / CINEMA-OT for perturbation tasks |
-| Scale | Embeddings for genes under both NCBI and Ensembl identifiers; one A5000 GPU for fine-tuning; analysis of about 1M cells needs about 70 GB RAM |
+| Parameters | no training of a single-cell model (uses GPT-3.5 descriptions and embeddings; optional small contrastive MLP adaptor) |
+| Training data | No pretraining corpus; embeddings for genes under both NCBI and Ensembl identifiers; one A5000 GPU for fine-tuning; analysis of about 1M cells needs about 70 GB RAM |
 
 ## 1. Problem and motivation
 

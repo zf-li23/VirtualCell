@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 8-layer transformer encoder (d = 512, 8 heads, FFN 1024), [CLS] cell embedding; 16.8M trainable parameters |
 | Input | A "cell view" (a subset of genes) encoded by local ranking: nonzero genes sorted by raw count within the cell, top 1,000 tokens, with positional encoding |
 | Objective | Symmetric InfoNCE between two disjoint-panel views of each cell; after warm-up, negatives also include other cells in the same view (same panel); each mini-batch drawn from a single dataset |
-| Scale | About 33M human cells from 241 CELLxGENE datasets (the same release as scGPT), dissociated whole-transcriptome assays only; 4 H100 GPUs for 48 h, about 1M steps |
+| Parameters | 16.8M trainable |
+| Training data | About 33M human cells from 241 CELLxGENE datasets (the same release as scGPT), dissociated whole-transcriptome assays only; 4 H100 GPUs for 48 h, about 1M steps |
 
 ## 1. Problem and motivation
 

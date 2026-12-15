@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Dual-encoder Transformer. RNA encoder: masked-attention Transformer from scGPT, initialised with its 33M-cell weights. Protein encoder: standard Transformer encoder with a cross-attention block that attends to RNA embeddings. MLP heads on a fused joint embedding |
 | Input | RNA: species token, gene tokens + per-cell binned expression, gene embeddings enriched with four prior-knowledge embeddings (GRN, promoter DNABERT, gene family, co-expression). Protein: tokens from the fixed 382-protein surface vocabulary |
 | Objective | Multi-task: masked gene expression prediction (MSE), protein abundance prediction from the joint embedding (MSE over the proteins measured in each cell's panel), and quantile (pinball) loss for protein prediction intervals |
-| Scale | scT&P-4M: over 4.2 million human and mouse cells with paired RNA and surface proteins, 249 samples, 13+ tissues, 11 disease types, 92% CITE-seq. Panels per dataset range from 2 to 210 proteins (mean 78) |
+| Parameters | not reported (RNA encoder initialised from scGPT) |
+| Training data | scT&P-4M: over 4.2 million human and mouse cells with paired RNA and surface proteins, 249 samples, 13+ tissues, 11 disease types, 92% CITE-seq. Panels per dataset range from 2 to 210 proteins (mean 78) |
 
 ## 1. Problem and motivation
 

@@ -7,7 +7,8 @@
 | 架构 | ViT-B/16 教师–学生网络（iBOT），约 80M 参数 |
 | 输入 | 以空间转录组 spot 为中心的 224 × 224 组织学图像块；2 个全局裁剪 + 10 个局部裁剪，以及掩码后的全局裁剪 |
 | 训练目标 | 不同裁剪间 [CLS] token 的自蒸馏 + patch token 的掩码图像建模；预训练中不使用基因表达 |
-| 规模 | HEST-1K-3：来自 1,113 个样本、26 种器官的 1.84M 图像块，技术涵盖 Spatial Transcriptomics / Visium / Visium HD / Xenium，人和小鼠；8 张 V100 训练 10 个 epoch |
+| 参数量 | 约 8000 万（ViT-B/16） |
+| 训练数据 | HEST-1K-3：来自 1,113 个样本、26 种器官的 1.84M 图像块，技术涵盖 Spatial Transcriptomics / Visium / Visium HD / Xenium，人和小鼠；8 张 V100 训练 10 个 epoch |
 
 ## 1. 问题与动机
 

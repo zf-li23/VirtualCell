@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 12-layer transformer with causal masking and expression-aware attention (counts enter as attention biases); gene head + count head |
 | Input | "Bag of transcripts": ESM-2 embeddings of expressed genes with their raw counts, plus an assay-technology token |
 | Objective | Autoregressive joint likelihood: cross-entropy over the next gene identity + zero-truncated Poisson NLL over its count |
-| Scale | Three variants with the same 302M active inference parameters: TF-Metazoa (112M cells, 12 species), TF-Exemplar (110M cells, human + 4 model organisms), TF-Sapiens (57M human cells); trained for about 3.5T tokens |
+| Parameters | 302M active inference parameters in each of the three variants |
+| Training data | TF-Metazoa: 112M cells, 12 species; TF-Exemplar: 110M cells, human + 4 model organisms; TF-Sapiens: 57M human cells; trained for about 3.5T tokens |
 
 ## 1. Problem and motivation
 

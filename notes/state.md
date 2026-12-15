@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Two modules: State Transition (ST), a bidirectional transformer over sets of cells (LLaMA or GPT-2 backbone); State Embedding (SE), a transformer encoder with an MLP decoder |
 | Input | ST: a set of control cells (top-2,000 HVG expression or SE embeddings) + a perturbation label (one-hot) + optional batch; SE: the top 2,048 expressed genes of a cell, each as an ESM-2 protein embedding plus an expression embedding |
 | Objective | ST: MMD (energy-distance kernel) between predicted and observed perturbed cell sets; SE: expression reconstruction along two axes (across genes within a cell and across cells for a gene) |
-| Scale | SE: 600M parameters (a 100M variant is also released), trained on 167M observational/interventional human cells (CZ CELLxGENE, scBaseCount, Tahoe-100M); ST trained on over 100M perturbed cells |
+| Parameters | SE: about 600M (a 100M variant is also released); ST: not reported |
+| Training data | SE: 167M observational/interventional human cells (CZ CELLxGENE, scBaseCount, Tahoe-100M); ST: over 100M perturbed cells |
 
 ## 1. Problem and motivation
 

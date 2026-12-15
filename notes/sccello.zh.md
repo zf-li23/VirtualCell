@@ -7,7 +7,8 @@
 | 架构 | Transformer encoder（Geneformer 配置，以 [CLS] 作为细胞 embedding）+ 可学习的细胞类型 embedding |
 | 输入 | 按 rank value 编码的基因 token（词表 25,424 个基因，上下文 2,048），每个细胞带一个 Cell Ontology ID |
 | 训练目标 | 掩码基因预测 + 有监督对比的细胞类型一致性 + 正则项 + 本体关系对齐（基于 Personalized PageRank 相似度） |
-| 规模 | 约 1070 万参数 · 来自 CELLxGENE 的 2200 万人类细胞、398 种细胞类型；4 张 A100 训练 2 天 |
+| 参数量 | 约 1070 万 |
+| 训练数据 | 来自 CELLxGENE 的 2200 万人类细胞、398 种细胞类型；4 张 A100 训练 2 天 |
 
 ## 1. 问题与动机
 

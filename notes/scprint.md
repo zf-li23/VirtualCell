@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | BERT-like bidirectional encoder (FlashAttention2, pre-norm), released at several scales from 2M to 100M parameters; ZINB expression decoder; class decoders on placeholder tokens |
 | Input | Up to 2,200 genes per cell: frozen ESM2 protein embedding of the gene + genomic-location encoding + MLP of log2(x+1); padded with unexpressed genes; placeholder tokens for total count, default cell embedding, cell type, disease, sex, ethnicity, assay, organism |
 | Objective | Sum of: denoising (reconstruct the original profile from a ~60% downsampled one, ZINB likelihood), bottleneck learning (reconstruct expression from the cell embeddings alone), hierarchical label classification, and a contrastive term to disentangle the class embeddings |
-| Scale | >50M cells (human and mouse primary cells, 800+ cellxgene datasets), ~80B tokens; the medium model trains on one A40 in 48 hours |
+| Parameters | several sizes from 2M to 100M (exact per-size counts not given) |
+| Training data | >50M cells (human and mouse primary cells, 800+ cellxgene datasets), ~80B tokens; the medium model trains on one A40 in 48 hours |
 
 ## 1. Problem and motivation
 

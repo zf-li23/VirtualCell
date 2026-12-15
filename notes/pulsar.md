@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Frozen ESM2-15B (genes) → frozen UCE (cells, 1,280-d) → Multicellular Transformer encoder (8 layers, cells as tokens, [CLS] → 512-d donor embedding) + 6-layer decoder for pretraining |
 | Input | A set of 1,024 UCE cell embeddings sampled from one sample (donor × dataset × tissue), unordered |
 | Objective | Masked Cell Modeling: encode 15% of the cells into a donor embedding, then reconstruct masked dimensions (85%) of the other 85% of cells conditioned on it |
-| Scale | Stage 1: 36.2M cells from 6,807 samples (53 tissues, CELLxGENE); stage 2: 8.7M blood cells from 2,588 samples; 2 A100 GPUs per stage |
+| Parameters | frozen ESM2-15B + UCE; trained Multicellular Transformer size not reported |
+| Training data | Stage 1: 36.2M cells from 6,807 samples (53 tissues, CELLxGENE); stage 2: 8.7M blood cells from 2,588 samples; 2 A100 GPUs per stage |
 
 ## 1. Problem and motivation
 

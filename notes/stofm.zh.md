@@ -7,7 +7,8 @@
 | 架构 | 细胞编码器（Geneformer，12 层，d = 512）→ SE(2) Transformer（4 层，d = 256，由成对距离构成 Uni-Mol 式 pair 表示） |
 | 输入 | 约 1,000 个相邻细胞组成的子切片（嵌入 + 二维坐标），加上由整张切片 Leiden 聚类得到的约 50 个虚拟细胞 |
 | 训练目标 | 领域适配：Geneformer 掩码基因建模 + 对比损失；主阶段：掩码细胞建模（回归被掩码的细胞嵌入）+ 成对距离恢复（对扰动坐标去噪） |
-| 规模 | SToCorpus-88M：约 2,000 张切片、88M 细胞、6 种高分辨率技术（MERFISH、Xenium、CosMx、Stereo-seq、Slide-seqV2、SeekSpace），人和小鼠；4 张 A100 训练约 20 天 |
+| 参数量 | 论文未报告 |
+| 训练数据 | SToCorpus-88M：约 2,000 张切片、88M 细胞、6 种高分辨率技术（MERFISH、Xenium、CosMx、Stereo-seq、Slide-seqV2、SeekSpace），人和小鼠；4 张 A100 训练约 20 天 |
 
 ## 1. 问题与动机
 

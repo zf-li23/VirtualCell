@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 12-layer transformer encoder → Single-Cell Discretization (SCD, SoftCVQ vector quantisation, codebook 2^16) → 6-layer Performer decoder → ZINB head; plus the lightweight CellVQ-Graph (graph attention) for analysis |
 | Input | 50–80% of a cell's genes, randomly sampled; each = expression embedding + gene ID embedding + learnable Gene Ontology embedding; a [Count] token for total expression |
 | Objective | ZINB likelihood of the non-sampled genes (plus some non-expressed genes) decoded from SCD gene embeddings and the SCD cell embedding ("cell–gene prompt"); cell property classification (type, tissue, age, sex, disease) from the SCD cell embedding |
-| Scale | ~511M parameters (reported as 500M–513M in different places) · over 68M single cells |
+| Parameters | ~511M (reported as 500M–513M in different places) |
+| Training data | Over 68M single cells |
 
 ## 1. Problem and motivation
 

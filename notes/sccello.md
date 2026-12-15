@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder (Geneformer configuration, [CLS] cell embedding) plus learned cell-type embeddings |
 | Input | Rank-value-encoded gene tokens (25,424-gene vocabulary, context 2,048), each cell tagged with a Cell Ontology ID |
 | Objective | Masked gene prediction + supervised contrastive cell-type coherence + regularizer + ontology relational alignment (Personalized PageRank similarities) |
-| Scale | About 10.7M parameters · 22M human cells from CELLxGENE with 398 cell types; 4 A100 GPUs for 2 days |
+| Parameters | about 10.7M |
+| Training data | 22M human cells from CELLxGENE with 398 cell types; 4 A100 GPUs for 2 days |
 
 ## 1. Problem and motivation
 

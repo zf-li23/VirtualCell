@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 4 hybrid encoder layers, each Window Partition Self-Attention (window 256 OCRs) followed by a Mamba block; hidden size 128, Mamba projected down to 32 |
 | Input | All OCRs of a dataset, in genomic order. Each token = chromosome embedding + sinusoidal embeddings of start and end coordinates + linear embedding of normalised, log-transformed accessibility |
 | Objective | Masked reconstruction (MSE) over masked positions, masking both zero and non-zero OCRs (xTrimoGene-style) |
-| Scale | 1.97 million pretraining cells from 30+ tissues and 6 disease categories (2.64 million collected; 0.67 million held out for benchmarking); about 1.86 trillion training tokens claimed |
+| Parameters | not reported; very small model (4 layers, hidden size 128) |
+| Training data | 1.97 million pretraining cells from 30+ tissues and 6 disease categories (2.64 million collected; 0.67 million held out for benchmarking); about 1.86 trillion training tokens claimed |
 
 ## 1. Problem and motivation
 

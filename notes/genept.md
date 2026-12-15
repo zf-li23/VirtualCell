@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | No new model; frozen GPT-3.5 text embedding model (text-embedding-ada-002), plus simple downstream classifiers (logistic regression, random forest, optional 2-layer MLP fine-tuning) |
 | Input | Gene: NCBI Gene summary text (mean 73 words); cell: normalised expression (GenePT-w) or gene names ordered by expression (GenePT-s) |
 | Objective | None for the embeddings themselves; downstream tasks use supervised classifiers on top |
-| Scale | About 33,000 genes embedded (plus about 60,000 aliases mapped), 1,536-dimensional embeddings; no single-cell training data |
+| Parameters | no training (uses GPT-3.5 text-embedding-ada-002) |
+| Training data | No single-cell training data; about 33,000 genes embedded (plus about 60,000 aliases mapped), 1,536-dimensional embeddings |
 
 ## 1. Problem and motivation
 

@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Encoder–decoder with Hyena blocks (gated long convolutions + FFN) in both RNA and protein encoders/decoders; MLP cross-modal adapter; non-autoregressive, single-pass output |
 | Input | Continuous normalised expression of 19,202 protein-coding genes, each feature a token embedded by a per-feature linear projection (no binning or ranking) |
 | Objective | Stage 1: denoising autoencoding per modality (RNA masks 60% of non-zeros plus an equal number of zeros; protein masks 40% at random). Stage 2: MSE between predicted and measured protein |
-| Scale | 15M scRNA-seq profiles (CELLxGENE), 13M single-cell protein profiles (SPDB, antibody and mass-spec based), 3M paired RNA–protein profiles (SPDB). Outputs up to 6,247 proteins |
+| Parameters | not reported |
+| Training data | 15M scRNA-seq profiles (CELLxGENE), 13M single-cell protein profiles (SPDB, antibody and mass-spec based), 3M paired RNA–protein profiles (SPDB). Outputs up to 6,247 proteins |
 
 ## 1. Problem and motivation
 

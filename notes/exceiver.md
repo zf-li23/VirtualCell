@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Perceiver IO: cross-attention encoder → latent self-attention → cross-attention decoder |
 | Input | Learnable gene-identity embeddings scaled by normalised expression; zero-expressed genes masked out of attention; optional class token |
 | Objective | Discrete noise masking (MSE on masked genes' expression) + optional auxiliary tissue classification |
-| Scale | Tabula Sapiens, ~500,000 cells from 24 organs of 15 donors; 19,067 protein-coding genes (parameter count not reported) |
+| Parameters | not reported |
+| Training data | Tabula Sapiens, ~500,000 cells from 24 organs of 15 donors; 19,067 protein-coding genes |
 
 ## 1. Problem and motivation
 

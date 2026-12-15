@@ -71,9 +71,28 @@ def template_markers() -> list[str]:
                 continue
             if ln.startswith("#") and "[" not in ln:
                 continue
-            if ln.startswith("|") and not re.search(r"e\.g\. |\| 如 |parameters ·|参数量 ·", ln):
+            if ln.startswith("|") and not re.search(r"\| e\.g\. |\| 如 ", ln):
                 continue
             out.append(ln)
+    return out
+
+
+def leftover_markers(body: str, markers: list[str]) -> list[str]:
+    """整行与模板占位文字完全相同才算残留（避免正文里恰好出现 e.g. 之类被误报）。"""
+    lines = {ln.strip() for ln in body.splitlines()}
+    return [m for m in markers if m in lines]
+
+
+GLANCE_ROWS = {"en": ("Parameters", "Training data"), "zh": ("参数量", "训练数据")}
+
+
+def glance_problems(body: str, lang: str) -> list[str]:
+    rows = set(re.findall(r"^\|\s*([^|]+?)\s*\|", body, re.M))
+    missing = [r for r in GLANCE_ROWS[lang] if r not in rows]
+    old = "Scale" if lang == "en" else "规模"
+    out = [f"速览表缺少 {'、'.join(missing)} 行"] if missing else []
+    if old in rows:
+        out.append(f"速览表仍有旧的「{old}」行（应拆为 {' / '.join(GLANCE_ROWS[lang])}）")
     return out
 
 
@@ -277,9 +296,10 @@ def load() -> tuple[dict, list[Entry], list[Node], list[Note], list[tuple[str, s
         for path, body in ((where, nt.body), (f"notes/{nt.id}.zh.md", nt.zh)):
             if body is None:
                 continue
-            left = [m for m in markers if m in body]
+            left = leftover_markers(body, markers)
             if left:
                 problems.append((path, f"存在模板占位文字: {left[:2]}"))
+            problems += [(path, p) for p in glance_problems(body, "zh" if path.endswith(".zh.md") else "en")]
             empty = empty_sections(body)
             if empty:
                 problems.append((path, f"有空章节: {empty[:4]}"))
@@ -476,9 +496,10 @@ def cmd_new(a) -> int:
     dest, dest_zh = NOTES / f"{nid}.md", NOTES / f"{nid}.zh.md"
     if dest.exists() or dest_zh.exists():
         sys.exit(f"❌ notes/{nid}.md 或 .zh.md 已存在，请用 --id 换一个")
-    text = TEMPLATE.read_text(encoding="utf-8")
+    strip = lambda t: re.sub(r"\n*<!--.*?-->\n*", "\n\n", t, flags=re.S).lstrip("\n")   # 写作说明只留在模板里
+    text = strip(TEMPLATE.read_text(encoding="utf-8")).replace("---\n\n#", "---\n\n#", 1)
     dest.write_text(text.replace("node:", f"node: {node.name}", 1).replace("[Model name]", node.name), encoding="utf-8")
-    dest_zh.write_text(TEMPLATE_ZH.read_text(encoding="utf-8").replace("[模型名称]", node.name), encoding="utf-8")
+    dest_zh.write_text(strip(TEMPLATE_ZH.read_text(encoding="utf-8")).replace("[模型名称]", node.name), encoding="utf-8")
     print(f"✅ 写入 notes/{nid}.md 与 notes/{nid}.zh.md（{node.name} · {evo['modalities'][node.raw['mod']]['en']}）")
     return cmd_sync(argparse.Namespace(check=False, accept_tree=False))
 

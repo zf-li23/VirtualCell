@@ -15,7 +15,8 @@ filled: 2026-12-14
 | Architecture | Dense BERT-style transformer encoder; models of 38M, 65M, 104M, 228M and 316M parameters (8 to 18 layers); GF-316M has 18 layers, 1,152 dimensions, 18 heads |
 | Input | Rank value encoding of up to 4,096 protein-coding genes per cell, vocabulary of 20,271 genes plus 4 special tokens |
 | Objective | Masked gene prediction (15% of genes per cell), same as [Geneformer](geneformer.md) |
-| Scale | Genecorpus-104M: ~104M human cells, ~150 billion gene tokens; largest model 316M parameters |
+| Parameters | 38M, 65M, 104M, 228M, 316M |
+| Training data | Genecorpus-104M: ~104M human cells, ~150 billion gene tokens |
 
 ## 1. Problem and motivation
 

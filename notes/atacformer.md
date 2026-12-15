@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Token embedding + stacked Transformer encoder with no positional encoding. Cell embedding = mean pool of token embeddings |
 | Input | Unordered set of a cell's accessible regions, mapped by interval overlap onto an 890,704-region consensus vocabulary; context window 8,192 tokens, randomly subsampled if longer |
 | Objective | Replaced-token detection: 45% of tokens swapped for random vocabulary tokens, binary cross-entropy per token |
-| Scale | scATAC-seq atlas of 1.2 million cells, about 10 billion tokens, 30 tissues. Exact parameter count not reported in the main text, but presented as much smaller than EpiAgent |
+| Parameters | not reported; presented as much smaller than EpiAgent |
+| Training data | scATAC-seq atlas of 1.2 million cells, about 10 billion tokens, 30 tissues |
 
 ## 1. Problem and motivation
 

@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder, 12 layers, 16 heads, d = 512, FFN 1,024 |
 | Input | Genes ranked by expression relative to a technology-specific non-zero mean, prefixed by assay, modality and organism tokens; 1,500-token context |
 | Objective | BERT-style masked token prediction (15% of gene and context tokens) |
-| Scale | 49.3M parameters · SpatialCorpus-110M: 57.06M dissociated + 53.83M spatial cells (MERFISH, Xenium, CosMx, ISS), human and mouse, 73 tissues |
+| Parameters | 49.3M |
+| Training data | SpatialCorpus-110M: 57.06M dissociated + 53.83M spatial cells (MERFISH, Xenium, CosMx, ISS), human and mouse, 73 tissues |
 
 ## 1. Problem and motivation
 

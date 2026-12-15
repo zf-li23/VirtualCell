@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer (12 blocks, 8 heads, embedding size 512) with a custom generative attention mask; FlashAttention |
 | Input | Gene tokens + per-cell binned expression values + optional condition tokens (perturbation, etc.); a `<cls>` token for the cell embedding |
 | Objective | Iterative generation of masked ("unknown") gene expression from known genes (gene prompt) and from the cell embedding (cell prompt), MSE loss |
-| Scale | 33M non-disease human cells from CELLxGENE (51 organs/tissues, 441 studies); plus seven organ-specific models (e.g. blood, 10.3M cells) and a pan-cancer model |
+| Parameters | not reported |
+| Training data | 33M non-disease human cells from CELLxGENE (51 organs/tissues, 441 studies); plus seven organ-specific models (e.g. blood, 10.3M cells) and a pan-cancer model |
 
 ## 1. Problem and motivation
 

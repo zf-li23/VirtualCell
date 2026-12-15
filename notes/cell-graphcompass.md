@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Encoders for node and edge features → 3 message-passing GNN layers → 12-layer transformer (8 heads, hidden 512) → task decoders; a global cell node connected to every gene node |
 | Input | Per-cell graph of up to 1,200 genes sampled from 10,000 HVGs; nodes = gene ID + binned log expression + BioBERT embedding of the NCBI gene summary; edges = TF–TG, co-expression (r > 0.6), chromosome position |
 | Objective | Mask 40% of expression values and predict them from the remaining 60% and the cell node |
-| Scale | 50M human cells (scCompass-h50M); a separate mouse variant pretrained on 20M single cells and then 300k bulk samples for knockout prediction; total parameter count not stated in the main text |
+| Parameters | not reported |
+| Training data | 50M human cells (scCompass-h50M); a separate mouse variant pretrained on 20M single cells and then 300k bulk samples for knockout prediction |
 
 ## 1. Problem and motivation
 

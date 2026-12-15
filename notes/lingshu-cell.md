@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Bidirectional transformer (13 blocks, D = 640, 10 heads, RoPE, SwiGLU, RMSNorm) acting as a mask predictor; random-permutation linear compression of gene tokens into groups of 8 or 32 before the transformer, expanded back afterwards |
 | Input | One token per gene over a fixed 18,080-gene list: raw UMI count quantised into 280 levels (exact up to 99, then about two significant digits per decade up to 9,999) plus an overflow token; optional condition tokens (cell line or donor, perturbation) |
 | Objective | Masked discrete diffusion: mask each token with probability t ~ U(0,1) and predict the original tokens by cross-entropy on the masked positions (a variational bound on the NLL) |
-| Scale | Trained per setting, not as one pretrained model: e.g. 630k PBMC control cells; 2.6M CELLxGENE cells across 8 human tissues; 248k cells from 4 other species; about 0.5M cells for the H1 genetic perturbation task |
+| Parameters | not reported |
+| Training data | Trained per setting, not as one pretrained model: e.g. 630k PBMC control cells; 2.6M CELLxGENE cells across 8 human tissues; 248k cells from 4 other species; about 0.5M cells for the H1 genetic perturbation task |
 
 ## 1. Problem and motivation
 

@@ -7,7 +7,8 @@
 | 架构 | scGPT Transformer（12 层，8 头，d = 512），由 scGPT-human 初始化；外加 modality 嵌入和 4 专家、top-2 的 MoE MLP 解码器 |
 | 输入 | scGPT token：基因 ID + 分箱表达，最多 600 个上下文基因，加 CLS token；一个细胞及其空间近邻组成的 patch 作为一个 mini-batch |
 | 训练目标 | 生成式基因表达预测（MSE），分三个层次：逐基因（GEP）、由自身 CLS 嵌入（intra-spot）、由 k 个最近邻 CLS 嵌入的平均（inter-spot） |
-| 规模 | SpatialHuman30M：约 30M 人类细胞/spot，821 张切片，20 多种组织；Xenium 48%、MERFISH 40%、Visium + Visium HD 12%；75% 为癌症样本；4 张 A100 训练 4 个 epoch |
+| 参数量 | 论文未报告 |
+| 训练数据 | SpatialHuman30M：约 30M 人类细胞/spot，821 张切片，20 多种组织；Xenium 48%、MERFISH 40%、Visium + Visium HD 12%；75% 为癌症样本；4 张 A100 训练 4 个 epoch |
 
 ## 1. 问题与动机
 

@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Off-the-shelf decoder-only LLMs (GPT-2 small/medium/large, Pythia-160m), fully fine-tuned |
 | Input | Cell sentence: gene symbols ranked by decreasing expression (top 100 genes for GPT-2; full sentence up to 9,200 tokens for Pythia-160m), wrapped in natural-language prompt templates |
 | Objective | Standard causal language modeling loss on prompt + cell sentence / label / abstract text |
-| Scale | GPT-2 small to large and Pythia-160m · fine-tuned on an immune tissue atlas (273,502 cells, 35 cell types) and 99 human CELLxGENE datasets (37M cells) plus a cytokine stimulation dataset |
+| Parameters | fine-tuned GPT-2 small / medium / large and Pythia-160m |
+| Training data | Fine-tuning on an immune tissue atlas (273,502 cells, 35 cell types) and 99 human CELLxGENE datasets (37M cells) plus a cytokine stimulation dataset |
 
 ## 1. Problem and motivation
 

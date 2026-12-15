@@ -7,7 +7,8 @@
 | 架构 | ViT-S/16（12 层），通道共享的 patch 嵌入 + 正弦 marker 编码 + 可学习二维位置编码 |
 | 输入 | 多重荧光图块（H×W×M 个 marker）；token = 空间位置 × marker；预训练时每张图取一个核染色通道加两个随机 marker |
 | 训练目标 | DINOv2 自监督：CLS 自蒸馏 + 针对 EMA teacher 的掩码图像建模 |
-| 规模 | SPM-47M：4,700 万单 marker 图块（367 万多通道图块），256×256，175 种 marker、16 种组织、8 个平台（CODEX、MxIF、COMET、IBEX 等）、30 个来源（公开 56%，自有 44%）；batch size 1,024 训练 125k 步 |
+| 参数量 | 论文未报告（ViT-S/16） |
+| 训练数据 | SPM-47M：4,700 万单 marker 图块（367 万多通道图块），256×256，175 种 marker、16 种组织、8 个平台（CODEX、MxIF、COMET、IBEX 等）、30 个来源（公开 56%，自有 44%）；batch size 1,024 训练 125k 步 |
 
 ## 1. 问题与动机
 

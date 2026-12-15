@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | ViT-S/16 (12 blocks) with a shared per-channel patch embedding, sinusoidal marker encoding and learnable 2D position encoding |
 | Input | Multiplex fluorescence image patch (H×W×M markers); tokens = spatial location × marker; pretraining uses a nuclear stain plus two random markers per image |
 | Objective | DINOv2 self-supervision: CLS self-distillation plus masked image modelling against an EMA teacher |
-| Scale | SPM-47M: 47 million single-marker (3.67 million multiplex) 256×256 patches, 175 markers, 16 tissue types, 8 platforms (CODEX, MxIF, COMET, IBEX and others), 30 sources (56% public, 44% in-house); 125k iterations at batch size 1,024 |
+| Parameters | not reported (ViT-S/16) |
+| Training data | SPM-47M: 47 million single-marker (3.67 million multiplex) 256×256 patches, 175 markers, 16 tissue types, 8 platforms (CODEX, MxIF, COMET, IBEX and others), 30 sources (56% public, 44% in-house); 125k iterations at batch size 1,024 |
 
 ## 1. Problem and motivation
 

@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 24-layer bidirectional pre-norm Transformer encoder, hidden size 1280, 20 heads, SwiGLU FFN (5120), RMSNorm, rotary positions, FlashAttention-2. Three summed input embeddings (identity 1, identity 2, value) and three per-position output heads |
 | Input | Per cell, non-zero elements sorted by processed signal and capped at 8192 (ATAC), 4096 (RNA) or 1024 (protein). Each element is a triplet: anchor gene; modality token, or for a cCRE its distance rank to the anchor gene; value binned into 512 levels. Paired cells are concatenated as `[CLS] ATAC [SEP] RNA [SEP] protein [SEP]` |
 | Objective | Dynamic span masking (ratio drawn from U(0,1), spans of 1–16, cross-entropy on all three token fields) + CLS signal reconstruction (BCE for ATAC, MSE for RNA/protein) + cell–element alignment. A post-training stage adds cross-modal generation with an imputation transition token |
-| Scale | 860M+ parameters. HMOC-468M: 67.9M RNA, 11.4M ATAC (over 1.35M cCREs), 383.5M protein (mostly CyTOF), 2.4M paired ATAC–RNA, 2.9M paired RNA–protein cells; over 425B tokens |
+| Parameters | 860M+ |
+| Training data | HMOC-468M: 67.9M RNA, 11.4M ATAC (over 1.35M cCREs), 383.5M protein (mostly CyTOF), 2.4M paired ATAC–RNA, 2.9M paired RNA–protein cells; over 425B tokens |
 
 ## 1. Problem and motivation
 

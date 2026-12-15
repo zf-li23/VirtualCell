@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | RVQ autoencoder (frozen after training) whose 256 codes become new tokens of Qwen3-4B-Thinking-2507; no projector or adapter; 10 tokens per cell (8 codes + 2 delimiters) |
 | Input | Single-cell expression profiles encoded as RVQ codes, alone or as populations of 3 to 48 cells, plus a text instruction |
 | Objective | Tokenizer: standard RVQ reconstruction objectives; LLM: continued pretraining and SFT with next-token prediction, then RL with verifiable rewards (GSPO) using an ontology-aware LLM judge, a gated reasoning score and a saliency-weighted fact-verification reward |
-| Scale | 4B-parameter LLM; data from a 31.5M-cell donor-level ScBank subset; about 225K continued-pretraining records, about 121K SFT conversations (from a roughly 600K-sample synthesised corpus), RL for 2,000 steps per task; 16 H20 GPUs |
+| Parameters | 4B (Qwen3-4B-Thinking LLM) plus the RVQ tokenizer |
+| Training data | Data from a 31.5M-cell donor-level ScBank subset; about 225K continued-pretraining records, about 121K SFT conversations (from a roughly 600K-sample synthesised corpus), RL for 2,000 steps per task; 16 H20 GPUs |
 
 ## 1. Problem and motivation
 

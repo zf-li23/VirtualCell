@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 10 HEIST layers, each: cell-graph transformer + gene-graph transformer (sparse, edge-restricted attention), then directional cross-level attention (genes ← parent cell, cell ← pooled genes); 3-layer GIN decoder; hidden size 128 |
 | Input | Voronoi-adjacency graph of cells with coordinates; per cell type, a mutual-information co-expression network over HVGs (after MAGIC denoising) carrying that cell's expression; nodes initialised with rank-based and sinusoidal positional encodings |
 | Objective | Contrastive (cell–cell, gene–gene, cell–gene; positives = same type within radius r, negatives = different type within r) + masked autoencoding of coordinates and expression + orthogonality regulariser |
-| Scale | 22.3M cells, 124 tissue slices, 15 organs; 13.3M 10x Genomics (Xenium), 8.7M Vizgen (MERFISH), 360K SEA-AD; 4 L40s GPUs, early-stopped around epoch 5–6 |
+| Parameters | not reported |
+| Training data | 22.3M cells, 124 tissue slices, 15 organs; 13.3M 10x Genomics (Xenium), 8.7M Vizgen (MERFISH), 360K SEA-AD; 4 L40s GPUs, early-stopped around epoch 5–6 |
 
 ## 1. Problem and motivation
 

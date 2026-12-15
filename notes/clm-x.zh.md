@@ -7,7 +7,8 @@
 | 架构 | 多路 Transformer，12 个 pre-norm block、8 头、d = 512；共享多头自注意力，外加按输入类型路由的三个 FFN 专家（R-FFN、A-FFN、RA-FFN）；RNA 分箱和 ATAC peak 各用单层解码器 |
 | 输入 | RNA：最多 2,000 个非零基因 token（6 万词表）+ 细胞内保序的表达分箱（B = 50），仿 scGPT；ATAC：115 万 cCRE 参考按基因组顺序切成 1,998 个 patch，每个约 575 个二值化 cCRE（沿用 CLM-Access 的 token 化）；配对细胞两者拼接，最多约 4,000 个 token |
 | 训练目标 | 掩码值重建（RNA 分箱用 MSE，ATAC 逐 peak 用 BCE）：单模态阶段掩码 15%；配对阶段掩码 50%，先由 RNA 重建 ATAC，再由 ATAC 重建 RNA |
-| 规模 | 3,600 万个 scRNA-seq 细胞（CELLxGENE）、280 万个 scATAC-seq 细胞（CLM-Access 语料）、37 万个配对 RNA–ATAC 细胞（来自 scCLIP） |
+| 参数量 | 论文未报告 |
+| 训练数据 | 3,600 万个 scRNA-seq 细胞（CELLxGENE）、280 万个 scATAC-seq 细胞（CLM-Access 语料）、37 万个配对 RNA–ATAC 细胞（来自 scCLIP） |
 
 ## 1. 问题与动机
 

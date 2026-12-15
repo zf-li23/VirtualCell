@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Bidirectional dense Transformer encoder (BERT-style) with LayerNorm and SwiGLU, no dropout; 3M / 10M / 100M / 650M (650M: 32 layers, hidden 1,280, 20 heads) |
 | Input | Full transcriptome, 19,264 genes, no truncation; xTrimoGene auto-discretised value embeddings; plus source (S) and target (T) total-count tokens |
 | Objective | Read-depth-aware masked expression regression (MSE), masking 30% of non-zero and 3% of zero values |
-| Scale | ~50 million human cells from 100+ tissues (963 billion gene tokens), scFoundation's curated list |
+| Parameters | 3M, 10M, 20M, 30M, 50M, 100M, 650M (scaling series; only 100M evaluated downstream) |
+| Training data | ~50 million human cells from 100+ tissues (963 billion gene tokens), scFoundation's curated list |
 
 ## 1. Problem and motivation
 

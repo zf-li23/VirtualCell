@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Fully connected encoder (28,231 genes → 1024 → 1024 → 1024 → 128, unit-normalised) with a decoder used only for the reconstruction loss |
 | Input | Log-normalised expression over a fixed human gene list (10x Chromium sc/snRNA-seq) |
 | Objective | `(1−β)·MSE + β·triplet`, with triplets sampled by Cell Ontology relations; the chosen model uses β = 0.001, margin 0.05 |
-| Scale | Trained on 7.9M cells from 56 studies with 203 Cell Ontology terms; searchable reference of 23.4M cells from 412 studies |
+| Parameters | not reported |
+| Training data | Trained on 7.9M cells from 56 studies with 203 Cell Ontology terms; searchable reference of 23.4M cells from 412 studies |
 
 ## 1. Problem and motivation
 

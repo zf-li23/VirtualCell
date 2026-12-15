@@ -7,7 +7,8 @@
 | 架构 | Transformer encoder（6 个 FlashAttention-2 block，512 维），[CLS] 作为细胞嵌入，预训练时拼接批次嵌入，在基因嵌入上接 MLP 解码器 |
 | 输入 | 二值化 peak × 细胞矩阵中该细胞可及 peak 的集合（peak ID 嵌入 + 染色体嵌入），每个细胞最多 12,000 个 peak |
 | 训练目标 | 每个细胞采样 8,000 个基因（表达与不表达各半），预测其二值表达 |
-| 规模 | MiniAtlas：10 万多个 10x Multiome 细胞（ATAC + RNA 配对），19 种组织、56 种细胞类型，统一 call 出的 peak 集 |
+| 参数量 | 论文未报告 |
+| 训练数据 | MiniAtlas：10 万多个 10x Multiome 细胞（ATAC + RNA 配对），19 种组织、56 种细胞类型，统一 call 出的 peak 集 |
 
 ## 1. 问题与动机
 

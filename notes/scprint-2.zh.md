@@ -7,7 +7,8 @@
 | 架构 | 双向 Transformer encoder（Flash-Attention-3、grouped-query attention）→ XPressor 压缩器，把基因输出压成一组按类别区分的细胞 token（各自用 VAE 正则）→ decoder 以基因身份/位置为 query，对细胞 token 做 cross-attention |
 | 输入 | 基因 token = 带可训练 adapter 的 ESM3 蛋白嵌入 + 基因组位置 + 本细胞表达；GNN 把 0–6 个近邻细胞的表达编码进每个基因 token；预训练最多 3,200 个基因，上下文长度可变 |
 | 训练目标 | 去噪（去掉约 70% 计数）配 ZiNB+MSE 重建损失、基于本体图的九类标签层级分类、由细胞 token 的瓶颈重建、VAE 细胞 token 的 KL，以及细胞 token 之间的相异性损失 |
-| 规模 | 2000 万激活参数 · scPRINT-2 语料：来自 CELLxGENE、Tahoe-100M 和 scBasecount（2 万个重处理的 GEO 数据集）的 3.5 亿以上细胞，16 个物种，约 40 万个基因，25 TB |
+| 参数量 | 2000 万激活参数 |
+| 训练数据 | scPRINT-2 语料：来自 CELLxGENE、Tahoe-100M 和 scBasecount（2 万个重处理的 GEO 数据集）的 3.5 亿以上细胞，16 个物种，约 40 万个基因，25 TB |
 
 ## 1. 问题与动机
 

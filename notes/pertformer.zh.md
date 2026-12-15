@@ -7,7 +7,8 @@
 | 架构 | 两个模块、三个约 10 亿参数的 Transformer block（20 层，d_model 2048）。**Elementary**：1,024 bp 元件按 128 bp 分箱，输入 DNA + 表观信号 → 元件嵌入；**Regulatory**：基因周围最多 150 个元件嵌入，加 TSS 距离嵌入、注意力池化和带 cross-attention 的 Transformer → 基因表达 |
 | 输入 | 每个基因、每个细胞：TSS ±300 kb 内的共识 scATAC peak，各带 DNA 序列和可及性信号；Elementary 预训练还用到 7 种 bulk track（H3K4me3、H3K4me1、H3K27ac、H3K27me3、H3K9ac、DNase、CTCF） |
 | 训练目标 | Elementary：从选出的组学通道自监督地预测保留（Preserved）通道，并做掩码重建；Regulatory：冻结 Elementary，从 DNA + scATAC 回归单细胞基因表达 |
-| 规模 | 约 30 亿参数；bulkMultiomeCorpus-55b（ENCODE，34 种细胞系与组织，>550 亿 bp）与 scMultiomeCorpus-1.5b（10x Multiome，约 100 万个细胞、15 亿个基因 × 细胞配对样本） |
+| 参数量 | 约 30 亿 |
+| 训练数据 | bulkMultiomeCorpus-55b（ENCODE，34 种细胞系与组织，>550 亿 bp）与 scMultiomeCorpus-1.5b（10x Multiome，约 100 万个细胞、15 亿个基因 × 细胞配对样本） |
 
 ## 1. 问题与动机
 

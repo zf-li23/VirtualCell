@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 4 stacked bidirectional Hyena blocks (Hyena order N = 3), built on the Hyena / HyenaDNA code |
 | Input | All 19,306 genes in a fixed order; token = linear projection of the log-normalised value + learned gene embedding |
 | Objective | Masked expression modelling: MSE on masked non-zero values |
-| Scale | Pretrained on two human brain snRNA-seq datasets (Kamath et al. and Wang et al., Parkinson's disease substantia nigra); parameter count not reported |
+| Parameters | not reported |
+| Training data | Two human brain snRNA-seq datasets (Kamath et al. and Wang et al., Parkinson's disease substantia nigra) |
 
 ## 1. Problem and motivation
 

@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Panel-invariant cell embedding (gene embeddings, optionally initialised from scGPT) → graph attention network on local subgraphs → attention pooling → prototype projection |
 | Input | Delaunay graph of cells (edges > 80 µm cut); a subgraph of cells within 2–3 edges of a centre cell (about 15–80 cells), with log-normalised expression as node features |
 | Objective | SwAV: predict the optimal-transport-balanced prototype assignment of one subgraph from a nearby subgraph (swapped cross-entropy) |
-| Scale | About 30M cells, 78 slides, 18 tissues, Xenium / MERSCOPE / CosMx, human and mouse; released model about 128 MB |
+| Parameters | not reported; released model about 128 MB |
+| Training data | About 30M cells, 78 slides, 18 tissues, Xenium / MERSCOPE / CosMx, human and mouse |
 
 ## 1. Problem and motivation
 

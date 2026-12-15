@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder, 12 layers, 12 heads, hidden size 768 (over 100M parameters) |
 | Input | Top 2,048 genes by normalised expression rank; per gene: ID + expression value + GRN / promoter / gene-family / co-expression embeddings, plus a species token; position embedding = rank |
 | Objective | Masked gene modelling (15%): cross-entropy on gene ID + MSE on expression value |
-| Scale | scCompass-126M corpus; 101,768,420 cells after QC (53.6M human, 48.2M mouse); 4 × 8 A800 GPUs for 9 days |
+| Parameters | over 100M |
+| Training data | scCompass-126M corpus; 101,768,420 cells after QC (53.6M human, 48.2M mouse); 4 × 8 A800 GPUs for 9 days |
 
 ## 1. Problem and motivation
 

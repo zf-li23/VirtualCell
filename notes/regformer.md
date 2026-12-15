@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Stack of Mamba blocks (MLP, convolution and selective state-space module), hidden size 256; about 50M parameters |
 | Input | Genes topologically sorted by a directed acyclic GRN prior; each gene = token embedding (identity) + value embedding (log-normalised expression); context 1.2k or 10k genes |
 | Objective | Weighted sum of masked value prediction (40% masked, MSE), GEPC-style expression reconstruction from the cell embedding, and next-gene-token prediction along the topological order ("regulatory role prediction", TOPO) |
-| Scale | 25M human cells from 45 tissues, multiple technologies, developmental and disease contexts |
+| Parameters | about 50M |
+| Training data | 25M human cells from 45 tissues, multiple technologies, developmental and disease contexts |
 
 ## 1. Problem and motivation
 

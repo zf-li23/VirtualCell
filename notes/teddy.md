@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Bidirectional transformer encoder; two variants: TEDDY-G (Geneformer-style rank-ordered gene tokens) and TEDDY-X (scGPT-style expression-level modelling); 70M, 160M, 400M (plus smaller 10M/30M) parameters |
 | Input | Up to 2,048 genes per cell after non-zero median normalisation; vocabulary of 48,308 human and mouse protein-coding and microRNA genes plus special tokens; four prepended annotation tokens (`<disease>`, `<tissue>`, `<cell>`, `<sex>`) |
 | Objective | Masked language modelling (TEDDY-G: identity of the gene at a masked rank position; TEDDY-X: expression level of a masked gene) + cross-entropy on 43 coarse ontology-derived annotation labels, summed with equal weight |
-| Scale | 116M cells (cellxgene, after QC) from about 24,000 donors and 122 diseases; one epoch |
+| Parameters | 70M, 160M, 400M (plus smaller 10M/30M), for both TEDDY-G and TEDDY-X |
+| Training data | 116M cells (cellxgene, after QC) from about 24,000 donors and 122 diseases; one epoch |
 
 ## 1. Problem and motivation
 

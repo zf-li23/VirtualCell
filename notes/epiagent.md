@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Embedding module (~698M parameters) + 18-layer bidirectional Transformer encoder (512-d, 8 heads, FlashAttention v2; ~57M) + single-layer signal decoder (~695M); ~1.4B parameters in total |
 | Input | Cell sentence: [CLS], indices of the cell's accessible cCREs in a fixed vocabulary of 1,355,445 human cCREs sorted by TF-IDF value, [SEP]; cCRE embedding + rank embedding; up to 8,192 tokens |
 | Objective | Cell–cCRE alignment (CCA) and signal reconstruction (SR); replaced language modelling (RLM) as a warm-up in the first two epochs |
-| Scale | Human-scATAC-Corpus: ~5 million cells, >35 billion tokens, 31 tissues (27 curated datasets plus 30 10x PBMC samples); 12 pretraining epochs |
+| Parameters | ~1.4B in total (embedding ~698M, encoder ~57M, signal decoder ~695M) |
+| Training data | Human-scATAC-Corpus: ~5 million cells, >35 billion tokens, 31 tissues (27 curated datasets plus 30 10x PBMC samples); 12 pretraining epochs |
 
 ## 1. Problem and motivation
 

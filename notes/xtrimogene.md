@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Asymmetric encoder-decoder: vanilla Transformer encoder on non-zero tokens, smaller Performer decoder over the full gene length |
 | Input | 19,264 genes; token = auto-discretised expression embedding + learned gene embedding |
 | Objective | Regression of masked expression values (MSE), masking both zero and non-zero positions |
-| Scale | 3M / 10M / 100M-parameter models; ~5 million human cells from GEO (~50 billion effective gene tokens) |
+| Parameters | 3M, 10M, 100M |
+| Training data | About 5 million human cells from GEO (~50 billion effective gene tokens) |
 
 ## 1. Problem and motivation
 

@@ -7,7 +7,8 @@
 | 架构 | 嵌入模块（约 6.98 亿参数）+ 18 层双向 Transformer encoder（512 维、8 头、FlashAttention v2；约 5,700 万）+ 单层信号解码器（约 6.95 亿）；总计约 14 亿参数 |
 | 输入 | 细胞句子：[CLS]、该细胞可及 cCRE 在 1,355,445 个人类 cCRE 固定词表中的索引（按 TF-IDF 值排序）、[SEP]；cCRE 嵌入 + rank 嵌入；最长 8,192 个 token |
 | 训练目标 | 细胞–cCRE 对齐（CCA）和信号重建（SR）；前两个 epoch 额外用 replaced language modeling（RLM）做预热 |
-| 规模 | Human-scATAC-Corpus：约 500 万个细胞、超过 350 亿个 token、31 种组织（27 个整理的数据集加 30 个 10x PBMC 样本）；预训练 12 个 epoch |
+| 参数量 | 共约 14 亿（嵌入模块约 6.98 亿、encoder 约 5,700 万、信号解码器约 6.95 亿） |
+| 训练数据 | Human-scATAC-Corpus：约 500 万个细胞、超过 350 亿个 token、31 种组织（27 个整理的数据集加 30 个 10x PBMC 样本）；预训练 12 个 epoch |
 
 ## 1. 问题与动机
 

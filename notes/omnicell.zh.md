@@ -7,7 +7,8 @@
 | 架构 | 10 层 Transformer encoder（RMSNorm、SwiGLU、由细胞坐标驱动的 2D-RoPE）、基因感知 MoE 数值嵌入器、对称双线性输出模块；约 74M 参数 |
 | 输入 | 基因 ID 嵌入 + soft rank 表达（排名缩放到 [0, 5]）的 MoE 嵌入；scRNA-seq 为单个细胞，坐标设为 (0, 0)；空间数据为中心细胞 + k 个最近邻，每个细胞用 `<RNA_START>`/`<RNA_END>` 包裹 |
 | 训练目标 | 在掩码位置对 soft rank 做 Huber 回归，打分方式为"池化细胞向量 × 对称矩阵 × token 向量"；外加 MoE 负载均衡损失 |
-| 规模 | 约 67M 个表达谱：38M 人类 scRNA-seq 细胞（CELLxGENE，45 种组织）+ Stereo-seq 空间数据（bin20 占 27.2%、cellbin 占 14.8%，大多为 BGI 内部数据，26 种组织）；32 张 A100 |
+| 参数量 | 约 7,400 万 |
+| 训练数据 | 约 67M 个表达谱：38M 人类 scRNA-seq 细胞（CELLxGENE，45 种组织）+ Stereo-seq 空间数据（bin20 占 27.2%、cellbin 占 14.8%，大多为 BGI 内部数据，26 种组织）；32 张 A100 |
 
 ## 1. 问题与动机
 

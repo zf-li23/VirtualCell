@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 6 transformer blocks, each self-attention (centre-cell genes) → cross-attention (to niche ligand genes) → FFN; d = 768, 12 heads, FFN 3,072 |
 | Input | Non-zero genes of the centre cell (symbol + value embeddings from scFoundation's encoders) and non-zero genes among 986 curated ligands in niche cells (separate encoders); for Visium, cell-type-resolved profiles from cell2location plus cell-type proportions |
 | Objective | Mask 15% of centre-cell genes and regress their values with MSE |
-| Scale | About 4.1M cell-type-level samples from 75 human Visium datasets (432 sections, CROST); 2 epochs, about 10 days on 4 RTX 3090s |
+| Parameters | not reported |
+| Training data | About 4.1M cell-type-level samples from 75 human Visium datasets (432 sections, CROST); 2 epochs, about 10 days on 4 RTX 3090s |
 
 ## 1. Problem and motivation
 

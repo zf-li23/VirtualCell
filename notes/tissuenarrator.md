@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Qwen3-4B-Base decoder fine-tuned with LoRA; no spatial encoder or positional embedding, since coordinates are written as numbers in the text |
 | Input | Spatial sentence for an L × L µm neighbourhood: for each cell "(x, y), metadata (such as cell type or region), genes ranked by expression", serialised by a distance-weighted random walk from an anchor |
 | Objective | Next-token cross-entropy over the whole spatial sentence (genes within a cell, then the next cell given the earlier ones); optional further fine-tuning on Q&A data |
-| Scale | 4B LLM, 32k-token context, 3 epochs; data: MERFISH whole mouse brain (129 sections, 2.6M cells, 1,122 genes), Perturb-FISH melanoma (35 perturbations, 500 genes), CosMx ovarian cancer (48 samples, 979 genes) |
+| Parameters | 4B (Qwen3-4B-Base, LoRA fine-tuning) |
+| Training data | 32k-token context, 3 epochs; data: MERFISH whole mouse brain (129 sections, 2.6M cells, 1,122 genes), Perturb-FISH melanoma (35 perturbations, 500 genes), CosMx ovarian cancer (48 samples, 979 genes) |
 
 ## 1. Problem and motivation
 

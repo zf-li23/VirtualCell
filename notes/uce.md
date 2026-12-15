@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 33-layer transformer encoder; cell embedding from the [CLS] token (1,280-d) |
 | Input | 1,024 expressed genes sampled with replacement in proportion to log expression; tokens are ESM2-15B protein embeddings (5,120-d, compressed by an MLP), ordered by genomic position within chromosome blocks |
 | Objective | Masked binary expression prediction: from the cell embedding and a gene's protein embedding, predict whether the gene is expressed (BCE) |
-| Scale | Over 650M parameters · 36M cells from over 300 datasets in eight species (mostly CELLxGENE human and mouse); 24 A100-80GB GPUs for 40 days |
+| Parameters | over 650M |
+| Training data | 36M cells from over 300 datasets in eight species (mostly CELLxGENE human and mouse); 24 A100-80GB GPUs for 40 days |
 
 ## 1. Problem and motivation
 

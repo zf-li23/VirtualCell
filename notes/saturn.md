@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Gene-to-macrogene weight layer + MLP encoder; ZINB autoencoder pretraining, then triplet-loss fine-tuning |
 | Input | Raw counts per species, ESM2 protein embeddings for every gene, within-species cell-type labels or clusters |
 | Objective | ZINB reconstruction + protein-similarity regularizer on macrogene weights; then triplet margin loss with cross-species mutual-nearest-neighbour positives |
-| Scale | Trained per integration task, not a pretrained foundation model; largest demo is a 335,000-cell, three-species mammalian atlas |
+| Parameters | not reported |
+| Training data | Trained per integration task, not a pretrained foundation model; largest demo is a 335,000-cell, three-species mammalian atlas |
 
 ## 1. Problem and motivation
 

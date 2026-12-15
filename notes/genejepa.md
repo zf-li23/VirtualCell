@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Perceiver encoder (cross-attention from 512 latents into the gene set, then 24 latent Transformer blocks, d = 768, 12 heads); student/EMA-teacher pair plus an MLP predictor |
 | Input | Unordered set of (gene, value) pairs; token = learnable gene embedding concatenated with a Fourier-feature embedding of the continuous log-normalized, z-scored expression (no binning) |
 | Objective | Cosine loss between the predicted and the teacher's embedding of a masked target block (~45% of genes), plus VICReg variance and covariance terms |
-| Scale | Pretrained on Tahoe-100M (over 100M cells) with a 58,994-gene vocabulary on 4 H100 GPUs; parameter count not reported |
+| Parameters | not reported |
+| Training data | Tahoe-100M (over 100M cells) with a 58,994-gene vocabulary; 4 H100 GPUs |
 
 ## 1. Problem and motivation
 

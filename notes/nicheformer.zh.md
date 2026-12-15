@@ -7,7 +7,8 @@
 | 架构 | Transformer encoder，12 层，16 头，d = 512，FFN 1,024 |
 | 输入 | 按"相对于技术特异非零均值"的表达量排序的基因 token，前缀 assay、modality、organism 三个上下文 token；上下文长度 1,500 |
 | 训练目标 | BERT 式掩码 token 预测（掩码 15% 的基因与上下文 token） |
-| 规模 | 49.3M 参数 · SpatialCorpus-110M：57.06M 解离细胞 + 53.83M 空间细胞（MERFISH、Xenium、CosMx、ISS），人和小鼠，73 种组织 |
+| 参数量 | 49.3M |
+| 训练数据 | SpatialCorpus-110M：57.06M 解离细胞 + 53.83M 空间细胞（MERFISH、Xenium、CosMx、ISS），人和小鼠，73 种组织 |
 
 ## 1. 问题与动机
 

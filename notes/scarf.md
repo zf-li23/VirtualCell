@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Separate RNA and ATAC encoders built on a modified Mamba backbone, with [CLS] projections into a shared space |
 | Input | RNA: 19,365 protein-coding genes, normalised and divided by corpus-wide gene medians, rank-tokenised (GeneCompass-style), with a [CLS] token. ATAC: peaks of a 1,743,872-peak reference set, binarised and TF-IDF weighted |
 | Objective | Per-modality masked token reconstruction + inter-modality contrastive loss (CLIP-style, with a queue of negatives) + clipping-based regularisation, as a weighted sum |
-| Scale | X-Omics: 2.7 million cells from 454 public 10x Multiome datasets in GEO, 21 human tissues, all reprocessed from raw reads. Parameter count not stated in the paper text |
+| Parameters | not reported (not stated in the paper text) |
+| Training data | X-Omics: 2.7 million cells from 454 public 10x Multiome datasets in GEO, 21 human tissues, all reprocessed from raw reads |
 
 ## 1. Problem and motivation
 

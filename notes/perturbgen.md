@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Encoder-decoder transformer: a pre-trained 12-layer encoder and a condition-aware decoder alternating self-attention and cross-attention, plus a small scVI-style count decoder (ZINB) |
 | Input | Cells as rank-ordered gene tokens (Geneformer-style tokenizer), grouped into discrete states (time points or developmental stages); source state, intermediate context states, and a masked target state |
 | Objective | Masked gene-token prediction (MaskGIT-style); pre-training on single cells without conditioning, then target-state prediction conditioned on context, plus a ZINB count reconstruction from the cell embedding |
-| Scale | Encoder pre-trained on about 107 million single-cell transcriptomes from over 100 tissues; decoder trained per dataset; parameter count not stated in the main text |
+| Parameters | not reported |
+| Training data | Encoder pre-trained on about 107 million single-cell transcriptomes from over 100 tissues; decoder trained per dataset |
 
 ## 1. Problem and motivation
 

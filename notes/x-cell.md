@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer over gene tokens for a set of 64 cells, with a cross-attention block every third layer (and the last) attending to prior-knowledge embeddings. X-Cell: 12 layers, d=512, 55M parameters, initialized from scGPT. X-Cell-Ultra: 34 layers, d=2560, 4.87B parameters, LLaMA-style (RMSNorm, SwiGLU, QK-Norm, tied output embedding), trained from scratch |
 | Input | A set of control cells (log1p CP10K expression, up to 4,000 genes per minibatch from up to 19,408 protein-coding genes), a diffusion mask marking which genes already carry perturbed values, and the perturbed gene as six embeddings (ESM-2, STRING, GenePT, DepMap, JUMP Cell Painting, plus the scGPT-style gene identity embedding) |
 | Objective | Distribution matching of the predicted and observed perturbed cell sets (energy-distance MMD) plus fold-change and per-gene concordance terms, delta-norm penalty, contrastive loss and prior reconstruction; masked-diffusion style training with 25/50/75/100% of genes revealed |
-| Scale | X-Cell: more than 10M cells, 36,816 perturbation-context conditions (4 screens). X-Cell-Ultra: more than 20M cells, 151,180 conditions (7 screens) |
+| Parameters | 55M (X-Cell), 4.87B (X-Cell-Ultra) |
+| Training data | X-Cell: more than 10M cells, 36,816 perturbation-context conditions (4 screens). X-Cell-Ultra: more than 20M cells, 151,180 conditions (7 screens) |
 
 ## 1. Problem and motivation
 

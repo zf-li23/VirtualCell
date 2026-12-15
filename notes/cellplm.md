@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Gene-embedding aggregator → linear-complexity transformer encoder (Flowformer) over cells → Gaussian-mixture latent space → batch-aware MLP decoder |
 | Input | One token per cell: expression-weighted sum of learned gene embeddings (log1p, library-size normalised) + 2D sinusoidal positional encoding for spatial cells (a shared learned vector for scRNA-seq cells) |
 | Objective | Cell-level masked language modelling: mask part of the genes in selected cells, reconstruct with MSE inside a denoising variational lower bound with a Gaussian-mixture prior |
-| Scale | Over 80M parameters (85M in the ablation table) · more than 9M scRNA-seq cells and 2M spatial (SRT) cells; pretrained in under 24 hours on 8 V100 16GB GPUs |
+| Parameters | over 80M (85M in the ablation table) |
+| Training data | More than 9M scRNA-seq cells and 2M spatial (SRT) cells; pretrained in under 24 hours on 8 V100 16GB GPUs |
 
 ## 1. Problem and motivation
 

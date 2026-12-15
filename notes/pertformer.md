@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Two modules, three Transformer blocks of about 1B parameters each (20 layers, d_model 2048). **Elementary**: DNA + epigenomic signals of a 1,024-bp element in 128-bp bins → element embedding. **Regulatory**: up to 150 element embeddings around a gene, with TSS-distance embeddings, attention pooling and a cross-attention Transformer → gene expression |
 | Input | Per gene per cell: consensus scATAC peaks within ±300 kb of the TSS, each with its DNA sequence and accessibility signal. Elementary pretraining also uses 7 bulk tracks (H3K4me3, H3K4me1, H3K27ac, H3K27me3, H3K9ac, DNase, CTCF) |
 | Objective | Elementary: self-supervised prediction of held-out ("Preserved") omic channels from selected ones, plus masked reconstruction. Regulatory: regression of single-cell gene expression from DNA + scATAC (Elementary frozen) |
-| Scale | About 3B parameters. bulkMultiomeCorpus-55b (ENCODE, 34 cell lines and tissues, >55 billion bp) and scMultiomeCorpus-1.5b (10x Multiome, 1.5 billion paired gene × cell samples from about 1 million cells) |
+| Parameters | about 3B |
+| Training data | bulkMultiomeCorpus-55b (ENCODE, 34 cell lines and tissues, >55 billion bp) and scMultiomeCorpus-1.5b (10x Multiome, 1.5 billion paired gene × cell samples from about 1 million cells) |
 
 ## 1. Problem and motivation
 

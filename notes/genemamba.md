@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 24 BiMamba blocks, hidden 512: one shared-weight Conv + selective SSM scans the sequence forwards and backwards, states fused by a learnable gate |
 | Input | Genes ranked by expression normalised by library size and each gene's non-zero median (Geneformer-style); top 2,048 (or 4,096) genes; vocabulary 25,426 |
 | Objective | Next-gene prediction from the forward stream only + InfoNCE pathway loss pulling together genes sharing a pathway (weight γ = 0.1) |
-| Scale | 131.48M parameters; 29,849,897 human cells (from 50.7M raw CELLXGENE profiles); 5 epochs on 4 A100 80 GB GPUs, ~3 weeks |
+| Parameters | 131.48M |
+| Training data | 29,849,897 human cells (from 50.7M raw CELLXGENE profiles); 5 epochs on 4 A100 80 GB GPUs, ~3 weeks |
 
 ## 1. Problem and motivation
 

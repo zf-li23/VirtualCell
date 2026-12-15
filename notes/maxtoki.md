@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Dense transformer decoder with RoPE position embeddings; 217M parameters (11 layers, 1232 dim, 8 heads) and 1B parameters (20 layers, 2304 dim, 16 heads) |
 | Input | Rank value encoding of each cell (protein-coding genes ranked by normalised expression, vocabulary of 20,271 genes); in stage 2 a prompt of 2–3 context cells with timelapses between them, plus a query |
 | Objective | Stage 1: autoregressive next-ranked-gene prediction. Stage 2: generate the query cell (cross-entropy) or regress the query timelapse as a continuous number (MSE) |
-| Scale | Genecorpus-175M (~175M human cells) for stage 1; ~100M simulated aging trajectories from a ~22M-cell population aging corpus for stage 2; nearly 1 trillion gene tokens in total |
+| Parameters | 217M, 1B |
+| Training data | Genecorpus-175M (~175M human cells) for stage 1; ~100M simulated aging trajectories from a ~22M-cell population aging corpus for stage 2; nearly 1 trillion gene tokens in total |
 
 ## 1. Problem and motivation
 

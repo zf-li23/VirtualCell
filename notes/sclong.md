@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Dual Performer contextual encoder: large Performer (42 layers, 32 heads, hidden 1,280) on the top 4,096 genes, mini Performer (2 layers, 8 heads, hidden 200) on the remaining ~23,800, then a full-length Performer (2 layers) over all genes |
 | Input | 27,874-gene vector (≈20,000 protein-coding + 8,000 non-coding); token = MLP expression embedding + GO-GCN gene embedding (initialised from Gene2Vec) |
 | Objective | Masked value reconstruction: 15% of non-zero values masked, regression on masked genes via gene-specific MLPs |
-| Scale | ~1 billion parameters; ~48 million human cells from CELLxGENE, Cell Blast and HCA; 35 GPU-days on A100s |
+| Parameters | about 1B |
+| Training data | About 48 million human cells from CELLxGENE, Cell Blast and HCA; 35 GPU-days on A100s |
 
 ## 1. Problem and motivation
 

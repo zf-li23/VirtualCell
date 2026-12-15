@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder without positional encoding: 6 layers, embedding 256, hidden 512; scGPT-like masked attention where unmasked tokens cannot attend to masked ones |
 | Input | Gene tokens from ~29k tissue-relevant HVGs + scGPT-style binned expression (two-layer MLP value embedding); a mix of expressed and non-expressed genes per cell; `<cls>` token |
 | Objective | Masked expression prediction (25/50/75% masked), MSE, with the decoder conditioned on a sequencing-technology embedding; a parallel `<cls>`-based reconstruction loss |
-| Scale | 10.8M parameters · ~1M malignant cells from the Curated Cancer Cell Atlas: ~1,500 tumours, over 112 studies, 46 cancer types |
+| Parameters | 10.8M |
+| Training data | ~1M malignant cells from the Curated Cancer Cell Atlas: ~1,500 tumours, over 112 studies, 46 cancer types |
 
 ## 1. Problem and motivation
 

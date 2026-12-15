@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Cell encoder (Geneformer, 12 layers, d = 512) → SE(2) Transformer (4 layers, d = 256, Uni-Mol-style pair representation from pairwise distances) |
 | Input | Sub-slice of about 1,000 neighbouring cells (embeddings + 2D coordinates) plus about 50 virtual cells from Leiden clusters of the whole slice |
 | Objective | Domain adaptation: Geneformer masked gene modelling + contrastive loss; main stage: masked cell modelling (regress masked cell embeddings) + pairwise distance recovery (denoise perturbed coordinates) |
-| Scale | SToCorpus-88M: about 2,000 slices, 88M cells, 6 high-resolution technologies (MERFISH, Xenium, CosMx, Stereo-seq, Slide-seqV2, SeekSpace), human and mouse; about 20 days on 4 A100s |
+| Parameters | not reported |
+| Training data | SToCorpus-88M: about 2,000 slices, 88M cells, 6 high-resolution technologies (MERFISH, Xenium, CosMx, Stereo-seq, Slide-seqV2, SeekSpace), human and mouse; about 20 days on 4 A100s |
 
 ## 1. Problem and motivation
 

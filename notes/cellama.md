@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Pretrained general-purpose sentence transformer (all-MiniLM-L12-v2, 384-d output), used as-is or fine-tuned with cell sentence pairs; kNN on cosine similarity for label transfer |
 | Input | "Top genes are G1 G2 ... Gk" (k around 16 to 24, 20 used for pancreas and spatial data) plus optional "[feature] of this cell is [value]" phrases, including nearest-niche cell types for spatial data |
 | Objective | None for zero-shot use; optional fine-tuning on sentence pairs labelled by PCA cosine similarity of expression (set to zero when metadata differ) |
-| Scale | No large-scale training; fine-tuning example uses about 160,000 sentence pairs from a COVID-19 lung dataset |
+| Parameters | no training (uses all-MiniLM-L12-v2); fine-tuning optional |
+| Training data | No large-scale training; fine-tuning example uses about 160,000 sentence pairs from a COVID-19 lung dataset |
 
 ## 1. Problem and motivation
 

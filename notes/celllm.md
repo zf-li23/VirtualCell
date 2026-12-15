@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Performer encoder over non-zero genes, with a [CLS] token |
 | Input | Non-zero genes only; token = binned expression embedding (512-d) + PPI-derived gene embedding (GraphMAE on a protein-protein interaction network) |
 | Objective | Masked expression-bin prediction + SimCSE-style contrastive loss (dropout as augmentation) + tumour-vs-normal [CLS] classification |
-| Scale | Over 50M parameters; ~1.76M cells (1,126,580 PanglaoDB cells from 74 tissues + 638,341 CancerSCEM cells from 208 cancer samples) |
+| Parameters | over 50M |
+| Training data | ~1.76M cells (1,126,580 PanglaoDB cells from 74 tissues + 638,341 CancerSCEM cells from 208 cancer samples) |
 
 ## 1. Problem and motivation
 

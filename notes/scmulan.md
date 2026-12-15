@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Decoder-only transformer (minGPT-based) without positional encoding; entity and value embeddings summed; entity prediction head + value prediction head |
 | Input | c-sentence: (gene, expression) pairs for expressed genes, (metadata term, 0) such as organ, region, cell type, and a task word like `<cell type annotation>` or `<cell generation>` |
 | Objective | Predict the *set* of entities not yet seen at each position (cross-entropy over the vocabulary) + MSE regression of their values |
-| Scale | 368M parameters · hECA-10M: over 10M human cells from heart, brain, lung, liver, bone marrow, blood and thymus, 42,117 genes, with organ, region, age, sex, technology and cell type metadata |
+| Parameters | 368M |
+| Training data | hECA-10M: over 10M human cells from heart, brain, lung, liver, bone marrow, blood and thymus, 42,117 genes, with organ, region, age, sex, technology and cell type metadata |
 
 ## 1. Problem and motivation
 

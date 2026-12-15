@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Dual encoder: cell encoder initialised from Geneformer + text encoder initialised from PubMedBERT, with a cross-attention "multimodal mode" in the text encoder for cell-text matching (BLIP-style) |
 | Input | Cell: rank-value encoded gene sequence (expression normalised per cell and by each gene's non-zero median) with a [CLS] token; text: ontology definitions of the cell's metadata from OBO Foundry |
 | Objective | Masked gene modeling + cell-cell contrastive (dropout views) + cell-text contrastive + cell-text matching |
-| Scale | scLibrary: about 27.5M human 10x cells from CELLxGENE paired with descriptions built from 8 metadata fields; parameter count not given in the main text |
+| Parameters | not reported |
+| Training data | scLibrary: about 27.5M human 10x cells from CELLxGENE paired with descriptions built from 8 metadata fields |
 
 ## 1. Problem and motivation
 

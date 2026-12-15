@@ -7,7 +7,8 @@
 | 架构 | Perceiver encoder（512 个 latent 通过交叉注意力读取基因集合，再接 24 个 latent Transformer 块，d = 768，12 头）；student / EMA teacher 加一个 MLP predictor |
 | 输入 | 无序的（基因，表达值）集合；token = 可学习的基因嵌入 拼接 连续表达值（log1p 后全局 z-score，不分箱）的 Fourier 特征嵌入 |
 | 训练目标 | 预测嵌入与 teacher 对目标块（约 45% 的基因）嵌入之间的余弦损失，加 VICReg 方差项和协方差项 |
-| 规模 | 在 Tahoe-100M（超过 1 亿细胞）上预训练，基因词表 58,994，4 张 H100；未报告参数量 |
+| 参数量 | 论文未报告 |
+| 训练数据 | Tahoe-100M（超过 1 亿细胞），基因词表 58,994；4 张 H100 |
 
 ## 1. 问题与动机
 

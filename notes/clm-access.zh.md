@@ -7,7 +7,8 @@
 | 架构 | Transformer encoder，8 个 block、256 维、8 头，FlashAttention-2；Transformer 部分约 1,200 万参数；单层线性 peak 解码器 |
 | 输入 | 115 万个 cCRE 上的二值可及性，按基因组位置排序后切成 1,998 个 patch（每个约 575 个 cCRE）；token = patch ID 嵌入 + 该 patch 补齐后的二值 peak 向量的线性投影，外加 [CLS] |
 | 训练目标 | 掩码 peak 重建（只掩码 peak 值，不掩码 patch token），在 peak 级别算 BCE |
-| 规模 | Human-scATAC 数据库，约 280 万个细胞，映射到同一套 cCRE 参考 |
+| 参数量 | 约 1,200 万（Transformer 部分） |
+| 训练数据 | Human-scATAC 数据库，约 280 万个细胞，映射到同一套 cCRE 参考 |
 
 ## 1. 问题与动机
 

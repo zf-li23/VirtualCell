@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | VQ-VAE cell tokenizer (MLP encoder/decoder with LayerNorm and PReLU, 256-entry codebook, 32 segments of dimension 8) + Qwen2.5-7B-Instruct with extended vocabulary, fine-tuned with LoRA (about 2% of parameters) |
 | Input | Log-normalised expression on a fixed 5,000-gene panel, tokenised to `<cell_token_start>` + 32 codes + `<cell_token_end>`, interleaved with text |
 | Objective | Tokenizer: MSE reconstruction + codebook and commitment losses. LLM: next-token prediction on cell-to-text (comprehension) and text-to-cell (generation) pairs, then task fine-tuning |
-| Scale | 68M CELLxGENE cells (285 tissues, 660 cell types), split by study into 63.8M train / 4.7M test; 5M code-text pairs mixed 1:1 with general text for the LLM; 340 h on 2 A100s |
+| Parameters | Qwen2.5-7B-Instruct with LoRA (about 2% of parameters) + VQ-VAE tokenizer (size not reported) |
+| Training data | 68M CELLxGENE cells (285 tissues, 660 cell types), split by study into 63.8M train / 4.7M test; 5M code-text pairs mixed 1:1 with general text for the LLM; 340 h on 2 A100s |
 
 ## 1. Problem and motivation
 

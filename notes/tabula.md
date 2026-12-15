@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Shared tabular transformer plus client-specific (per-tissue) embedders; [CLS] token as the cell embedding |
 | Input | 1,200 HVGs per study, zeros included (23,156 gene columns overall); gene-name token + scGPT-style binned value, no gene order |
 | Objective | MSE reconstruction of the original binned values from a corrupted view (60% of entries resampled from the in-batch marginal) + SimCLR contrastive loss between original and corrupted views (weight α = 0.03) |
-| Scale | 15M cells across 8 tissue clients (intestine, pancreas, lung, heart, blood, kidney, brain, others); model size not given in the main text |
+| Parameters | not reported (not given in the main text) |
+| Training data | 15M cells across 8 tissue clients (intestine, pancreas, lung, heart, blood, kidney, brain, others) |
 
 ## 1. Problem and motivation
 

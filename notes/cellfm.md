@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 40 stacked ERetNet blocks, hidden 1,536, 48 heads (head dim 32); linear-complexity gated multi-head attention + SGLU + DeepNorm; LoRA adapters for fine-tuning |
 | Input | Up to 2,048 expressed genes per cell (randomly chosen among highly expressed if more); token = MLP-projected expression value + gene ID embedding (24,079-gene vocabulary); plus a [CLS] token |
 | Objective | Masked expression regression (MSE on 20% of non-padded genes) from gene outputs, plus a second MSE predicting masked values from the [CLS] feature via inner products with gene embeddings |
-| Scale | 800M parameters; 102,304,686 human cells from 19,914 samples; trained on 32 Ascend910 NPUs with MindSpore |
+| Parameters | 800M |
+| Training data | 102,304,686 human cells from 19,914 samples; trained on 32 Ascend910 NPUs with MindSpore |
 
 ## 1. Problem and motivation
 

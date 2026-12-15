@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | 10-layer transformer encoder (RMSNorm, SwiGLU, 2D-RoPE driven by cell coordinates), gene-aware MoE value embedder, symmetric bilinear output module; about 74M parameters |
 | Input | Gene ID embedding + MoE embedding of soft-ranked expression (ranks rescaled to [0, 5]); scRNA-seq: one cell, coordinates (0, 0); spatial: centre cell + k nearest neighbours, each wrapped in `<RNA_START>`/`<RNA_END>` |
 | Objective | Huber regression of soft ranks at masked positions, scored as pooled cell vector × symmetric matrix × token vector; plus MoE load-balancing loss |
-| Scale | About 67M profiles: 38M human scRNA-seq cells (CELLxGENE, 45 tissues) + Stereo-seq spatial data (bin20 27.2%, cellbin 14.8%, mostly BGI internal, 26 tissues); 32 A100s |
+| Parameters | about 74M |
+| Training data | About 67M profiles: 38M human scRNA-seq cells (CELLxGENE, 45 tissues) + Stereo-seq spatial data (bin20 27.2%, cellbin 14.8%, mostly BGI internal, 26 tissues); 32 A100s |
 
 ## 1. Problem and motivation
 

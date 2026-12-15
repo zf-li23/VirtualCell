@@ -7,7 +7,8 @@
 | 架构 | 4 层 Transformer（hidden 512，4 头），用 frame averaging 构造空间注意力偏置；spot 图像用冻结的 Gigapath patch 编码器 |
 | 输入 | 每个 spot 一个 token：Gigapath 图像特征 + 38,984 基因词表上 log1p 表达的线性投影（多数 spot 被掩码）+ 器官与技术嵌入；以及 spot 坐标 |
 | 训练目标 | 对被掩码基因表达做 MSE 回归；掩码率服从 Beta(10,1)，基因目标偏向 HVG |
-| 规模 | 来自 HEST-1K 和 STImage-1k4m 的 928 张预训练 WSI（去重后 983 张，留 5% 做验证）；17 个器官；Visium、Visium HD、Xenium、ST 四种技术 |
+| 参数量 | 论文未报告（Gigapath 冻结；训练一个 4 层小型 Transformer） |
+| 训练数据 | 来自 HEST-1K 和 STImage-1k4m 的 928 张预训练 WSI（去重后 983 张，留 5% 做验证）；17 个器官；Visium、Visium HD、Xenium、ST 四种技术 |
 
 ## 1. 问题与动机
 

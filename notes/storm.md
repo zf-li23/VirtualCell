@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Two levels: spot encoders (H0-mini pathology ViT, Novae ST model) → spatial encoder with shared self-attention and modality-specific feed-forward experts, ALiBi positional bias |
 | Input | 5×5 window of neighbouring spots, each with an H&E patch embedding and/or a Novae expression embedding |
 | Objective | Masked spot modelling: only 5 spots per modality visible in the 25-spot window; lightweight decoders reconstruct masked H&E and ST spots |
-| Scale | 1.2 million spots from 632 paired H&E–ST sections, 18 organs, Visium, Visium HD, Xenium and other platforms; 1,000 epochs on 8 H100 |
+| Parameters | not reported (Novae frozen; H0-mini and the spatial encoder are trained) |
+| Training data | 1.2 million spots from 632 paired H&E–ST sections, 18 organs, Visium, Visium HD, Xenium and other platforms; 1,000 epochs on 8 H100 |
 
 ## 1. Problem and motivation
 

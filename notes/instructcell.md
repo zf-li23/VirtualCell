@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | T5-base encoder-decoder backbone + Q-Former cell encoder (MLP-produced keys/values, 8 learnable queries) + CVAE cell decoder with a ZINB likelihood, triggered by a special `<SIGNAL>` token |
 | Input | Interleaved text instructions and raw expression vectors (unified vocabulary of 18,961 genes, built from the union of per-dataset top 3,600 HVGs), wrapped in `<CELL>` ... `</CELL>` |
 | Objective | Seq2seq text loss for understanding tasks; text loss + CVAE ELBO (ZINB reconstruction + KL) conditioned on the `<SIGNAL>` hidden state for generation; trained end-to-end, multi-task |
-| Scale | 299,155 human and mouse cells across many tissues; about 7,300 GPT-4o-generated instruction-response templates; no large-scale unlabeled pretraining of the cell side |
+| Parameters | not reported (T5-base backbone) |
+| Training data | 299,155 human and mouse cells across many tissues; about 7,300 GPT-4o-generated instruction-response templates; no large-scale unlabeled pretraining of the cell side |
 
 ## 1. Problem and motivation
 

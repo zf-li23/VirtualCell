@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | scGPT cell encoder + LLaMA-2 7B decoder; cell-to-text projector = Q-Former with 32 queries initialised from BiomedBERT; text-to-cell projector = cross-attention layers whose output soft-prompts scGPT |
 | Input | Normalised expression of the top 2,048 expressed genes per cell (gene identities plus values, not a ranked list); text descriptions built from CELLxGENE metadata plus OBO Foundry and Wikipedia definitions |
 | Objective | Stage 1: cell-text InfoNCE + cell-text matching cross-entropy, plus a cell-cell contrastive loss on augmented views; Stage 2: autoregressive cell-to-text loss + MSE text-to-cell expression loss |
-| Scale | 27M human cells (filtered from 60M) with paired text; Stage 1 for 5 epochs, Stage 2 for 1 epoch; LoRA on the LLM |
+| Parameters | LLaMA-2 7B (LoRA) + scGPT encoder + two projectors; total not reported |
+| Training data | 27M human cells (filtered from 60M) with paired text; Stage 1 for 5 epochs, Stage 2 for 1 epoch |
 
 ## 1. Problem and motivation
 

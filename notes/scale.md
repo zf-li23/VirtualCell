@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Hierarchical set encoder (LLaMA-style or basic attention over genes within each cell, then a DeepSets layer across cells) with a set decoder; a conditional DiT transport network over latent cell tokens with condition tokens appended in every block |
 | Input | A set of control cells (2,000 HVGs for the benchmarks) plus condition tokens: perturbation identity, cell type or line, batch, donor; for drugs a 2,048-d molecular fingerprint plus dose; for held-out genes a gene-target fingerprint plus developmental time |
 | Objective | Stage 1: autoencoder with MSE + MMD (cell- and population-level). Stage 2: latent flow-matching-style transport, trained with direct endpoint prediction and endpoint loss (JiT-style x-pred / x-loss) toward the measured treated latent set |
-| Scale | A SCALE-184M model appears in the speed table; the main text gives no other parameter count. Trained on BioNeMo with sparse expression stored per condition |
+| Parameters | 184M (SCALE-184M in the speed table; the main text gives no other count) |
+| Training data | Trained on BioNeMo with sparse expression stored per condition |
 
 ## 1. Problem and motivation
 

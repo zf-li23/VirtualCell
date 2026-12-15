@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | scGPT transformer (12 layers, 8 heads, d = 512) initialised from scGPT-human, plus modality embedding and a 4-expert top-2 MoE MLP decoder |
 | Input | scGPT tokens: gene IDs + binned expression for up to 600 context genes, a CLS token; patches of a cell and its spatial nearest neighbours as a mini-batch |
 | Objective | Generative gene expression prediction (MSE) at three levels: per gene (GEP), from the cell's own CLS embedding (intra-spot), and from the mean CLS embedding of its k nearest neighbours (inter-spot) |
-| Scale | SpatialHuman30M: about 30M human cells/spots, 821 slides, 20+ tissues; Xenium 48%, MERFISH 40%, Visium + Visium HD 12%; 75% cancer samples; 4 epochs on 4 A100s |
+| Parameters | not reported |
+| Training data | SpatialHuman30M: about 30M human cells/spots, 821 slides, 20+ tissues; Xenium 48%, MERFISH 40%, Visium + Visium HD 12%; 75% cancer samples; 4 epochs on 4 A100s |
 
 ## 1. Problem and motivation
 

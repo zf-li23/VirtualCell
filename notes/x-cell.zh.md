@@ -7,7 +7,8 @@
 | 架构 | 以 64 个细胞为一组的基因 token transformer，每隔三层（以及最后一层）有一个 cross-attention 块读取先验知识嵌入。X-Cell：12 层，d=512，55M 参数，用 scGPT 初始化。X-Cell-Ultra：34 层，d=2560，4.87B 参数，LLaMA 风格（RMSNorm、SwiGLU、QK-Norm、输出嵌入权重共享），从零训练 |
 | 输入 | 一组对照细胞（log1p CP10K 表达，每个 minibatch 最多 4,000 个基因，来自至多 19,408 个蛋白编码基因）、标记哪些基因已带有扰动值的 diffusion mask，以及被扰动基因的六个嵌入（ESM-2、STRING、GenePT、DepMap、JUMP Cell Painting，加上 scGPT 式的基因身份嵌入） |
 | 训练目标 | 预测与真实扰动后细胞集合之间的分布匹配（energy distance MMD），加上 fold change 与逐基因一致性项、delta 范数惩罚、对比损失和先验重建；masked diffusion 式训练，揭示 25/50/75/100% 的基因 |
-| 规模 | X-Cell：超过 1,000 万细胞，36,816 个扰动-背景条件（4 个筛选）。X-Cell-Ultra：超过 2,000 万细胞，151,180 个条件（7 个筛选） |
+| 参数量 | 55M（X-Cell）、4.87B（X-Cell-Ultra） |
+| 训练数据 | X-Cell：超过 1,000 万细胞，36,816 个扰动-背景条件（4 个筛选）。X-Cell-Ultra：超过 2,000 万细胞，151,180 个条件（7 个筛选） |
 
 ## 1. 问题与动机
 

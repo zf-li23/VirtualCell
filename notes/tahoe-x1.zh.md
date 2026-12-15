@@ -7,7 +7,8 @@
 | 架构 | Pre-Norm Transformer encoder（Tx1-3B 为 32 层），配基因感知和细胞感知两个表达解码器；有 70M、1.3B、3B 三个规模 |
 | 输入 | 随机采样表达基因组成的定长序列：基因身份嵌入 + 分箱表达嵌入 + 掩码嵌入；`<cls>` token，以及可选的 `<drug>` token（用 Morgan 指纹初始化） |
 | 训练目标 | 在掩码位置（掩码率 50%）用 MSE 回归分箱表达，token 级解码头和只用细胞嵌入的解码头等权相加 |
-| 规模 | 最大 3B 参数；最多 2.66 亿细胞，来自 Tahoe-100M、Arc scBaseCount、CZ CELLxGENE；词表约 67,000 个基因（含非编码基因） |
+| 参数量 | 70M、1.3B、3B |
+| 训练数据 | 最多 2.66 亿细胞，来自 Tahoe-100M、Arc scBaseCount、CZ CELLxGENE；词表约 67,000 个基因（含非编码基因） |
 
 ## 1. 问题与动机
 

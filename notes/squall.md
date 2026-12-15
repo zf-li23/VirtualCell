@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Mixture-of-modality-experts (MoME) Transformer: shared attention, modality-specific feed-forward experts in shallow layers and shared feed-forward in deep fusion layers; shallow modality-specific decoders |
 | Input | 224×224 H&E tile paired with a 56×56 grid of binarized expression over 15,757 human–mouse one-to-one orthologs; resolution-scaled absolute and relative positional encodings |
 | Objective | Complementary masked reconstruction: at each grid cell either the image patch or the molecular unit is visible, and the masked one is reconstructed |
-| Scale | histMol: 3,446 sections, 33 tissues, 12 platforms (Visium, ST, Visium HD, Stereo-seq, Seq-Scope, OpenST, Nova-ST and others), human, mouse and xenograft; 6.4M low-resolution spots and 1.92B high-resolution bins (~0.7M tiles); two-stage training on 32 H100 |
+| Parameters | 555M |
+| Training data | histMol: 3,446 sections, 33 tissues, 12 platforms (Visium, ST, Visium HD, Stereo-seq, Seq-Scope, OpenST, Nova-ST and others), human, mouse and xenograft; 6.4M low-resolution spots and 1.92B high-resolution bins (~0.7M tiles); two-stage training on 32 H100 |
 
 ## 1. Problem and motivation
 

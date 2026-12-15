@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Multiway Transformer, 12 pre-norm blocks, 8 heads, d = 512. Shared multi-head self-attention plus three FFN experts (R-FFN, A-FFN, RA-FFN) routed by input type. Single-layer decoders for RNA bins and ATAC peaks |
 | Input | RNA: up to 2,000 non-zero gene tokens (60k vocabulary) + per-cell rank-preserving expression bins (B = 50), scGPT-style. ATAC: 1,998 genome-ordered patches of about 575 binarised cCREs over a 1.15M-cCRE reference (CLM-Access tokenisation). Paired cells concatenate both, up to about 4,000 tokens |
 | Objective | Masked value reconstruction (MSE on RNA bins, peak-wise BCE on ATAC): 15% masking in unimodal stages; 50% in the paired stage, where ATAC is reconstructed given RNA and then RNA given ATAC |
-| Scale | 36 million scRNA-seq cells (CELLxGENE), 2.8 million scATAC-seq cells (the CLM-Access corpus), 370k paired RNA–ATAC cells (from scCLIP) |
+| Parameters | not reported |
+| Training data | 36 million scRNA-seq cells (CELLxGENE), 2.8 million scATAC-seq cells (the CLM-Access corpus), 370k paired RNA–ATAC cells (from scCLIP) |
 
 ## 1. Problem and motivation
 

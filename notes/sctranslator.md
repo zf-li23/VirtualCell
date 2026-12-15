@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder–decoder with FAVOR+ (Performer) attention: 2 encoder and 2 decoder layers, d_model 128, 8 heads; an MLP converts the 20,000-token encoder output to the 1,000-token decoder length; 117M parameters |
 | Input | Up to 20,000 genes per cell or sample, each token = linear projection of the per-cell min–max-scaled value + re-indexed gene positional encoding (GPE, a learnable lookup over 75,500 NCBI genes plus 10,000 reserved slots); decoder queries: up to 1,000 protein IDs via the same GPE |
 | Objective | Supervised regression of protein abundance with MSE |
-| Scale | Stage 1: 18,227 bulk samples from 72 datasets (TCGA, CPTAC, CCLE, MSKCC; 31 cancer types). Stage 2: 2,405,115 cells from 10 CITE-seq datasets. About 1 month on 32 GPUs |
+| Parameters | 117M |
+| Training data | Stage 1: 18,227 bulk samples from 72 datasets (TCGA, CPTAC, CCLE, MSKCC; 31 cancer types). Stage 2: 2,405,115 cells from 10 CITE-seq datasets. About 1 month on 32 GPUs |
 
 ## 1. Problem and motivation
 

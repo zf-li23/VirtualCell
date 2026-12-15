@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder, 8 blocks, 256-d, 8 heads, FlashAttention-2; about 12 million parameters in the Transformer; single-layer linear peak decoder |
 | Input | Binarised accessibility over 1.15 million cCREs, sorted by genome position and split into 1,998 patches (~575 cCREs each). Token = patch ID embedding + linear projection of the patch's padded binary peak vector, with a [CLS] token |
 | Objective | Masked peak reconstruction (only peak values masked, patch tokens kept), BCE at peak level |
-| Scale | Human-scATAC database of about 2.8 million cells mapped onto one unified cCRE reference |
+| Parameters | about 12M (Transformer) |
+| Training data | Human-scATAC database of about 2.8 million cells mapped onto one unified cCRE reference |
 
 ## 1. Problem and motivation
 

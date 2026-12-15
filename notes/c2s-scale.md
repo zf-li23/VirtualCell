@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Unmodified decoder-only LLMs initialised from Pythia (410M, 1B) and Gemma-2 (2B, 27B); no new tokens, genes tokenised with the native tokenizer |
 | Input | Prompt text + one or more cell sentences (top K genes; K = 1,000 is typical for single-cell annotation, up to 20 cells per multi-cell sample within an 8,192-token context, full sentences for generation) |
 | Objective | Next-token prediction over the whole sequence on multi-task samples; task-specific SFT; GRPO with BioBERTScore (QA) or gene-program-restricted rewards (perturbation) |
-| Scale | Over 50M human and mouse cells from 825 CELLxGENE / HCA datasets, over 1B tokens; 27B model trained about 224 h on 272 TPU v5e |
+| Parameters | 410M, 1B (Pythia); 2B, 27B (Gemma-2) |
+| Training data | Over 50M human and mouse cells from 825 CELLxGENE / HCA datasets, over 1B tokens; 27B model trained about 224 h on 272 TPU v5e |
 
 ## 1. Problem and motivation
 

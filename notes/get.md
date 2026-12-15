@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder (12 layers, 768-d) over regulatory elements, with a linear region-embedding layer and swappable output heads |
 | Input | 200 accessible regions × (282 motif-cluster binding scores + 1 accessibility score), covering roughly 2–4 Mbp |
 | Objective | Pretraining: masked-region reconstruction of motif (and optionally accessibility) scores, mask ratio 0.5. Fine-tuning: Poisson NLL on strand-specific expression per region |
-| Scale | Pseudobulk scATAC-seq from 213 fetal and adult cell types (about 1.3 million nuclei); 153 of them have paired expression for fine-tuning |
+| Parameters | not reported |
+| Training data | Pseudobulk scATAC-seq from 213 fetal and adult cell types (about 1.3 million nuclei); 153 of them have paired expression for fine-tuning |
 
 ## 1. Problem and motivation
 

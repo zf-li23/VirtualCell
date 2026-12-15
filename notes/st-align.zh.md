@@ -7,7 +7,8 @@
 | 架构 | 四个编码器：spot 图像（在 ST 上训练的 ResNet-50）、niche 图像（预训练的 UNI）、spot 基因（预训练 scGPT）、niche 基因（线性层 + 6 层 Transformer）；每个尺度用对称交叉注意力融合 |
 | 输入 | spot 图像块（约 28 × 28 像素，上采样到 224）与 spot 表达；niche = spot + K = 3 个最近 spot，图像取覆盖它们的外接框（84–168 像素），表达取平均 |
 | 训练目标 | spot 级（图像–基因）和 niche 级（图像–基因）的对称 InfoNCE，加上融合表示之间的 spot–niche InfoNCE；权重 0.4 / 0.3 / 0.3 |
-| 规模 | 来自 573 张人类 10x Visium 切片的 1.3M 个 spot 图像–基因对（STimage-1K4M）；3 张 A800 |
+| 参数量 | 论文未报告（复用预训练的 UNI 和 scGPT 作为编码器） |
+| 训练数据 | 来自 573 张人类 10x Visium 切片的 1.3M 个 spot 图像–基因对（STimage-1K4M）；3 张 A800 |
 
 ## 1. 问题与动机
 

@@ -7,7 +7,8 @@
 | 架构 | 双向稠密 Transformer encoder（BERT 式），LayerNorm + SwiGLU，不用 dropout；3M / 10M / 100M / 650M（650M：32 层、隐藏维 1,280、20 头） |
 | 输入 | 完整转录组 19,264 个基因，不截断；xTrimoGene 的 auto-discretization 表达值嵌入；外加源（S）和目标（T）总计数 token |
 | 训练目标 | Read-depth-aware 掩码表达回归（MSE），掩码 30% 的非零值和 3% 的零值 |
-| 规模 | 约 5,000 万个人类细胞，来自 100 多种组织（9,630 亿基因 token），沿用 scFoundation 整理的数据列表 |
+| 参数量 | 3M、10M、20M、30M、50M、100M、650M（规模系列；下游只评估 100M） |
+| 训练数据 | 约 5,000 万个人类细胞，来自 100 多种组织（9,630 亿基因 token），沿用 scFoundation 整理的数据列表 |
 
 ## 1. 问题与动机
 

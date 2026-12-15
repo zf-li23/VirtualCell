@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Four encoders: spot image (ResNet-50 trained on ST), niche image (pretrained UNI), spot gene (pretrained scGPT), niche gene (linear + 6-layer transformer); symmetric cross-attention fusion per scale |
 | Input | Spot patch (about 28 × 28 px, upsampled to 224) and spot expression; niche = spot + K = 3 nearest spots, with a bounding-box image patch (84–168 px) and mean expression |
 | Objective | Symmetric InfoNCE at spot level (image–gene) and niche level (image–gene), plus spot–niche InfoNCE between fused representations; weights 0.4 / 0.3 / 0.3 |
-| Scale | 1.3M spot image–gene pairs from 573 human 10x Visium slides (STimage-1K4M); 3 A800 GPUs |
+| Parameters | not reported (reuses pretrained UNI and scGPT as encoders) |
+| Training data | 1.3M spot image–gene pairs from 573 human 10x Visium slides (STimage-1K4M); 3 A800 GPUs |
 
 ## 1. Problem and motivation
 

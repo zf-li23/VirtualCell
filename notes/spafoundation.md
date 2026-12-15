@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | ViT-B/16 teacher–student network (iBOT), about 80M parameters |
 | Input | 224 × 224 histology patches centred on spatial transcriptomics spots; 2 global + 10 local crops, masked global crops |
 | Objective | Self-distillation on [CLS] tokens across crops + masked image modelling on patch tokens; no gene expression used in pretraining |
-| Scale | HEST-1K-3: 1.84M patches from 1,113 samples, 26 organs, Spatial Transcriptomics / Visium / Visium HD / Xenium, human and mouse; 10 epochs on 8 V100s |
+| Parameters | about 80M (ViT-B/16) |
+| Training data | HEST-1K-3: 1.84M patches from 1,113 samples, 26 organs, Spatial Transcriptomics / Visium / Visium HD / Xenium, human and mouse; 10 epochs on 8 V100s |
 
 ## 1. Problem and motivation
 

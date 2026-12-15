@@ -7,7 +7,8 @@
 | 架构 | 两层：spot 编码器（H0-mini 病理 ViT、Novae ST 模型）→ 空间编码器，自注意力共享、前馈网络按模态分专家，位置用 ALiBi 偏置 |
 | 输入 | 5×5 相邻 spot 窗口，每个 spot 有 H&E 图块嵌入和/或 Novae 表达嵌入 |
 | 训练目标 | 掩码 spot 建模：25 个 spot 中每种模态只露出 5 个，轻量解码器重建被遮住的 H&E 和 ST spot |
-| 规模 | 632 张配对 H&E–ST 切片中的 120 万个 spot，18 个器官，Visium、Visium HD、Xenium 等平台；8 张 H100 训练 1,000 个 epoch |
+| 参数量 | 论文未报告（Novae 冻结；训练 H0-mini 和空间编码器） |
+| 训练数据 | 632 张配对 H&E–ST 切片中的 120 万个 spot，18 个器官，Visium、Visium HD、Xenium 等平台；8 张 H100 训练 1,000 个 epoch |
 
 ## 1. 问题与动机
 

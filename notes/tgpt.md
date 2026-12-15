@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer decoder (causal), 8 blocks, 1024 hidden units, 16 heads |
 | Input | `<s>` + gene symbols of the top 64 or 128 expressed genes in descending order + `<e>`; vocabulary of 20,706 protein-coding genes; position embedding encodes rank |
 | Objective | Autoregressive language modelling over gene ranks |
-| Scale | 22.3 million single-cell transcriptomes (parameter count not stated) |
+| Parameters | not reported |
+| Training data | 22.3 million single-cell transcriptomes |
 
 ## 1. Problem and motivation
 

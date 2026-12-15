@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | BERT-style Transformer encoder: 6 layers, 256-dim embeddings, 4 heads per layer, feed-forward size 512, full dense attention over 2,048 tokens |
 | Input | Rank value encoding: genes ranked by depth-normalised expression divided by their non-zero median across the corpus, up to 2,048 genes per cell; vocabulary of 25,424 protein-coding and miRNA genes |
 | Objective | Masked gene identity prediction (15% of genes masked) |
-| Scale | Genecorpus-30M: 29.9M human cells from 561 droplet-based datasets, 27.4M after QC; pretrained 3 epochs on 12 V100 GPUs in about 3 days |
+| Parameters | not reported |
+| Training data | Genecorpus-30M: 29.9M human cells from 561 droplet-based datasets, 27.4M after QC; pretrained 3 epochs on 12 V100 GPUs in about 3 days |
 
 ## 1. Problem and motivation
 

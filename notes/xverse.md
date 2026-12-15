@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Gene2Cell encoder (per-gene weights from expression, mask and tissue-specific scalars, refined by a cross-gene mixing block, softmax-pooled over gene embeddings, FiLM-modulated by the panel mask) + dual-stream Poisson decoder (with and without sample effect) |
 | Input | log1p expression over a 17,999-gene universe with a measurement mask distinguishing "not expressed" from "not measured"; tissue ID; sample ID (decoder only) |
 | Objective | Poisson NLL on measured genes for both decoder streams + gradient-reversal batch discriminator within each cell type + cell-type classification over 29 broad categories |
-| Scale | ~89 million cells: ~70M droplet sc/snRNA-seq from CELLxGENE Census (64 tissues, 138 disease states) and ~19M imaging spatial cells (Xenium, Xenium Prime, MERFISH, CosMx; 13 tissues) |
+| Parameters | not reported |
+| Training data | ~89 million cells: ~70M droplet sc/snRNA-seq from CELLxGENE Census (64 tissues, 138 disease states) and ~19M imaging spatial cells (Xenium, Xenium Prime, MERFISH, CosMx; 13 tissues) |
 
 ## 1. Problem and motivation
 

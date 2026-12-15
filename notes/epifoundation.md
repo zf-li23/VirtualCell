@@ -13,7 +13,8 @@ filled: 2026-12-14
 | Architecture | Transformer encoder (6 FlashAttention-2 blocks, 512-d), [CLS] cell embedding, batch embedding concatenated during pretraining, MLP decoder over gene embeddings |
 | Input | Set of accessible peaks in a binarised peak × cell matrix (peak ID embedding + chromosome embedding), up to 12,000 peaks per cell |
 | Objective | Binary prediction of gene expression for 8,000 sampled genes per cell, balanced between expressed and unexpressed |
-| Scale | MiniAtlas: 100,000+ 10x Multiome cells (paired ATAC + RNA), 19 tissues, 56 cell types, one jointly called peak set |
+| Parameters | not reported |
+| Training data | MiniAtlas: 100,000+ 10x Multiome cells (paired ATAC + RNA), 19 tissues, 56 cell types, one jointly called peak set |
 
 ## 1. Problem and motivation
 
